@@ -9,6 +9,8 @@
   "scripts": {
     "render": "tsx src/cli.ts",
     "setup": "pip install -r requirements.txt && npm install",
+    "music:download": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/download-music-library.ps1",
+    "music:list": "tsx src/music-list.ts",
     "build": "tsc"
   },
   "keywords": ["video", "shorts", "reels", "ffmpeg", "captions"],

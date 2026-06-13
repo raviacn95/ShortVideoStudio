@@ -49,15 +49,20 @@ npm run render -- --file my-script.txt --output output/my-reel.mp4
 | `--music path.mp3` | Background track |
 | `--duration 52` | Target length hint (seconds) |
 
-## Background music
+## Background music library
 
-Add a royalty-free track:
+**20 royalty-free tracks** included (Kevin MacLeod / incompetech.com, CC BY 4.0).
 
+```powershell
+npm run music:download   # refresh library
+npm run music:list       # list tracks by mood
+npm run render -- --file examples/sample-script.txt --mood upbeat
 ```
-assets/music/upbeat.mp3
-```
 
-Or pass `--music your-track.mp3`.
+Auto-picks a track from the library by mood (`upbeat`, `cinematic`, `funk`, `dance`, `energetic`).  
+See [`MUSIC_CREDITS.md`](MUSIC_CREDITS.md) for attribution (required in video descriptions).
+
+Or pass a custom track: `--music path/to/track.mp3`
 
 ## Requirements
 

@@ -15,7 +15,8 @@ program
   .option('-f, --file <path>', 'Read script from a text file')
   .option('-o, --output <path>', 'Output MP4 path', 'output/short.mp4')
   .option('--voice <id>', 'Edge TTS voice id', process.env.TTS_VOICE || 'en-IN-PrabhatNeural')
-  .option('--music <path>', 'Background music MP3')
+  .option('--music <path>', 'Background music MP3 (default: auto from library)')
+  .option('--mood <mood>', 'Music mood: upbeat, cinematic, funk, dance, energetic', 'upbeat')
   .option('--duration <sec>', 'Target duration hint (45-60)', '52')
   .action(async (opts) => {
     let script = opts.script || '';
@@ -34,6 +35,7 @@ program
       output: opts.output,
       voice: opts.voice,
       musicPath: opts.music,
+      musicMood: opts.mood,
       targetDurationSec: Number(opts.duration) || 52,
     });
   });

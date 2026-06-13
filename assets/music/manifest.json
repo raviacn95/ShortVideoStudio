@@ -1,0 +1,167 @@
+﻿{
+    "license":  "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "attribution":  "Music by Kevin MacLeod (incompetech.com) - Licensed under CC BY 4.0",
+    "source":  "https://incompetech.com/",
+    "tracks":  [
+                   {
+                       "id":  "inspired",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "upbeat",
+                       "license":  "CC BY 4.0",
+                       "title":  "Inspired",
+                       "file":  "library/Inspired.mp3"
+                   },
+                   {
+                       "id":  "upbeat-forever",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "upbeat",
+                       "license":  "CC BY 4.0",
+                       "title":  "Upbeat Forever",
+                       "file":  "library/Upbeat Forever.mp3"
+                   },
+                   {
+                       "id":  "hyperfun",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "upbeat",
+                       "license":  "CC BY 4.0",
+                       "title":  "Hyperfun",
+                       "file":  "library/Hyperfun.mp3"
+                   },
+                   {
+                       "id":  "unity",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "upbeat",
+                       "license":  "CC BY 4.0",
+                       "title":  "Unity",
+                       "file":  "library/Unity.mp3"
+                   },
+                   {
+                       "id":  "groove-grove",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "upbeat",
+                       "license":  "CC BY 4.0",
+                       "title":  "Groove Grove",
+                       "file":  "library/Groove Grove.mp3"
+                   },
+                   {
+                       "id":  "voltaic",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "energetic",
+                       "license":  "CC BY 4.0",
+                       "title":  "Voltaic",
+                       "file":  "library/Voltaic.mp3"
+                   },
+                   {
+                       "id":  "mega-hyper",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "energetic",
+                       "license":  "CC BY 4.0",
+                       "title":  "Mega Hyper Ultrastorm",
+                       "file":  "library/Mega Hyper Ultrastorm.mp3"
+                   },
+                   {
+                       "id":  "laser-groove",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "energetic",
+                       "license":  "CC BY 4.0",
+                       "title":  "Laser Groove",
+                       "file":  "library/Laser Groove.mp3"
+                   },
+                   {
+                       "id":  "funk-game-loop",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "funk",
+                       "license":  "CC BY 4.0",
+                       "title":  "Funk Game Loop",
+                       "file":  "library/Funk Game Loop.mp3"
+                   },
+                   {
+                       "id":  "got-funk",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "funk",
+                       "license":  "CC BY 4.0",
+                       "title":  "Got Funk",
+                       "file":  "library/Got Funk.mp3"
+                   },
+                   {
+                       "id":  "sunflower-dance",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "upbeat",
+                       "license":  "CC BY 4.0",
+                       "title":  "Sunflower Dance Party",
+                       "file":  "library/Sunflower Dance Party.mp3"
+                   },
+                   {
+                       "id":  "stomp-dance",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "dance",
+                       "license":  "CC BY 4.0",
+                       "title":  "StompDance",
+                       "file":  "library/StompDance.mp3"
+                   },
+                   {
+                       "id":  "home-base-groove",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "groove",
+                       "license":  "CC BY 4.0",
+                       "title":  "Home Base Groove",
+                       "file":  "library/Home Base Groove.mp3"
+                   },
+                   {
+                       "id":  "flutey-funk",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "funk",
+                       "license":  "CC BY 4.0",
+                       "title":  "Flutey Funk",
+                       "file":  "library/Flutey Funk.mp3"
+                   },
+                   {
+                       "id":  "brain-dance",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "dance",
+                       "license":  "CC BY 4.0",
+                       "title":  "Brain Dance",
+                       "file":  "library/Brain Dance.mp3"
+                   },
+                   {
+                       "id":  "monkeys",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "playful",
+                       "license":  "CC BY 4.0",
+                       "title":  "Monkeys Spinning Monkeys",
+                       "file":  "library/Monkeys Spinning Monkeys.mp3"
+                   },
+                   {
+                       "id":  "martys-plan",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "cinematic",
+                       "license":  "CC BY 4.0",
+                       "title":  "Marty Gots a Plan",
+                       "file":  "library/Marty Gots a Plan.mp3"
+                   },
+                   {
+                       "id":  "impact-moderato",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "cinematic",
+                       "license":  "CC BY 4.0",
+                       "title":  "Impact Moderato",
+                       "file":  "library/Impact Moderato.mp3"
+                   },
+                   {
+                       "id":  "wallpaper",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "ambient",
+                       "license":  "CC BY 4.0",
+                       "title":  "Wallpaper",
+                       "file":  "library/Wallpaper.mp3"
+                   },
+                   {
+                       "id":  "funky-chunk",
+                       "artist":  "Kevin MacLeod",
+                       "mood":  "funk",
+                       "license":  "CC BY 4.0",
+                       "title":  "Funky Chunk",
+                       "file":  "library/Funky Chunk.mp3"
+                   }
+               ]
+}

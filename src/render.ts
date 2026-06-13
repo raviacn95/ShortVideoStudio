@@ -5,6 +5,7 @@ import { ffmpegPath, probeDurationSeconds, runFfmpeg } from './ffmpeg.js';
 import { parseScript, type Scene } from './script.js';
 import { synthesizeSpeech } from './tts.js';
 import { assPathForFfmpeg, createSceneBackground, ensureDir, projectPath } from './visuals.js';
+import { resolveMusicPath } from './music-library.js';
 
 export interface RenderOptions {
   script: string;
@@ -12,6 +13,7 @@ export interface RenderOptions {
   workDir?: string;
   voice?: string;
   musicPath?: string;
+  musicMood?: string;
   targetDurationSec?: number;
 }
 
@@ -105,13 +107,16 @@ export async function renderShortVideo(opts: RenderOptions): Promise<string> {
   }
   console.log(`Stitched duration: ${totalDur.toFixed(1)}s`);
 
-  const music = opts.musicPath || findDefaultMusic();
+  const music = resolveMusicPath(opts.musicPath, opts.musicMood ?? 'upbeat', opts.script.slice(0, 80));
+  if (music) {
+    console.log(`Background music: ${path.basename(music)}`);
+  }
   const output = path.resolve(opts.output);
 
   if (music && fs.existsSync(music)) {
     mixMusic(stitched, music, output, totalDur);
   } else {
-    console.log('No background music found (add assets/music/upbeat.mp3). Exporting voice-only.');
+    console.log('No background music in library. Run: npm run music:download');
     runFfmpeg(
       [
         '-i', stitched,
@@ -126,14 +131,6 @@ export async function renderShortVideo(opts: RenderOptions): Promise<string> {
   console.log(`\nDone: ${output}`);
   console.log(`Resolution: 1080x1920 | H.264/AAC | ~${totalDur.toFixed(0)}s`);
   return output;
-}
-
-function findDefaultMusic(): string | undefined {
-  const candidates = [
-    projectPath('assets', 'music', 'upbeat.mp3'),
-    projectPath('assets', 'music', 'default.mp3'),
-  ];
-  return candidates.find((p) => fs.existsSync(p));
 }
 
 function mixMusic(video: string, music: string, output: string, duration: number): void {

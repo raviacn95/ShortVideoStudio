@@ -6,4 +6,5 @@ output/
 *.mp4
 *.wav
 *.mp3
-!.gitkeep
+!assets/music/library/**
+!assets/music/manifest.json
