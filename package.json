@@ -1,0 +1,28 @@
+{
+  "name": "short-video-studio",
+  "version": "1.0.0",
+  "description": "Generate 9:16 vertical short videos from text scripts for social media.",
+  "type": "module",
+  "bin": {
+    "short-video": "dist/cli.js"
+  },
+  "scripts": {
+    "render": "tsx src/cli.ts",
+    "setup": "pip install -r requirements.txt && npm install",
+    "build": "tsc"
+  },
+  "keywords": ["video", "shorts", "reels", "ffmpeg", "captions"],
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^13.1.0",
+    "dotenv": "^16.4.7",
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

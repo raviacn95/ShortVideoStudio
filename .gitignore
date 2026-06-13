@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+output/
+.work/
+*.mp4
+*.wav
+*.mp3
+!.gitkeep
