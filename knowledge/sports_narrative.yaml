@@ -1,0 +1,47 @@
+# Sports Story & Prodigy Hero Narrative Engine
+# Specialized template for Vaibhav Suryavanshi and inspiring sports heroes
+
+sports_narrative:
+  archetype: "The 13-Year-Old Prodigy / Underdog Titan"
+  pacing_beats:
+    beat_1_breakthrough_hook:
+      duration_target_seconds: 4.5
+      narrative_role: "The Impossible Feat Hook"
+      visual_style: "Hero macro cut of stadium lights, blazing bat, or headline slam"
+      prompt_keywords: "stadium floodlights, teenage cricket prodigy batting, cinematic dust, motion blur, 8k"
+      formula: "At just [Age], when other kids were [mundane activity], [Subject] did the unthinkable..."
+
+    beat_2_jaw_dropping_numbers:
+      duration_target_seconds: 6.0
+      narrative_role: "The Monumental Records"
+      visual_style: "Full-screen big number monospace callout (140-180px bold typography)"
+      number_examples: ["13 YEARS OLD", "58 BALLS", "₹1.1 CRORE", "204 RUNS"]
+      formula: "Look at the numbers that shattered history: [Record 1], [Record 2]."
+
+    beat_3_village_struggle:
+      duration_target_seconds: 9.0
+      narrative_role: "The Ground Reality & Hardship"
+      visual_style: "Dusty village ground, cracked leather ball, mother/father's quiet sacrifice"
+      prompt_keywords: "dusty rural cricket pitch, patched shoes, afternoon heat haze, father watching from boundary"
+      formula: "Behind the glamour of IPL was a tiny village in Bihar where [Father/Family] sold everything..."
+
+    beat_4_the_coach_crucible:
+      duration_target_seconds: 8.5
+      narrative_role: "The Turning Point & Relentless Grind"
+      visual_style: "5 AM dawn training, nets, sweat, strict coach directing shots"
+      prompt_keywords: "5 AM dawn fog, batting practice in nets, sweat dripping, focused eyes"
+      formula: "Every morning at 5 AM, through freezing fog, facing bowlers twice his age..."
+
+    beat_5_the_climax_moment:
+      duration_target_seconds: 12.0
+      narrative_role: "The Stadium Pressure Crucible"
+      visual_style: "60,000 roaring fans, heartbeat sound effect, bowler running in, soaring six"
+      prompt_keywords: "massive roaring stadium, high tension, slow motion six over long on, fireworks"
+      formula: "When the biggest names in world cricket watched in silence, one shot changed Indian cricket forever."
+
+    beat_6_future_prediction_loop:
+      duration_target_seconds: 7.0
+      narrative_role: "The Destiny Prediction & Infinite Replay Bridge"
+      visual_style: "Young champion raising bat to the sky, stadium echo, seamless bridge"
+      formula: "Remember this face, because the next decade of world sports belongs to..."
+      loop_connector: "And that is exactly why..."

@@ -1,0 +1,34 @@
+{
+  "space": {
+    "best_hooks": {
+      "distance_crisis": 9.4,
+      "impossible_mission": 9.2,
+      "consequence_question": 9.73,
+      "human_survival": 9.3
+    },
+    "best_thumbnail": {
+      "astronaut_earth": 9.6,
+      "rover_lidar": 9.5,
+      "lander_horizon": 9.4
+    },
+    "best_length": 77.9,
+    "best_retention": 9.4,
+    "runs_completed": 18
+  },
+  "history_survival": {
+    "best_hooks": {
+      "distance_crisis": 9.4,
+      "impossible_mission": 9.2,
+      "consequence_question": 9.73,
+      "human_survival": 9.3
+    },
+    "best_thumbnail": {
+      "astronaut_earth": 9.6,
+      "rover_lidar": 9.5,
+      "lander_horizon": 9.4
+    },
+    "best_length": 77.9,
+    "best_retention": 9.4,
+    "runs_completed": 24
+  }
+}

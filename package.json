@@ -13,9 +13,16 @@
     "music:list": "tsx src/music-list.ts",
     "build": "tsc"
   },
-  "keywords": ["video", "shorts", "reels", "ffmpeg", "captions"],
+  "keywords": [
+    "video",
+    "shorts",
+    "reels",
+    "ffmpeg",
+    "captions"
+  ],
   "license": "MIT",
   "dependencies": {
+    "@napi-rs/canvas": "^1.0.13",
     "commander": "^13.1.0",
     "dotenv": "^16.4.7",
     "ffmpeg-static": "^5.2.0",

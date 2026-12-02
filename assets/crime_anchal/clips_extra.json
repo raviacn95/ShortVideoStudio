@@ -1,0 +1,18 @@
+[
+  {
+    "name": "clip_shadi_dance",
+    "src": "assets\\crime_anchal\\clips\\clip_shadi_dance.mp4",
+    "query": "people dancing party celebration",
+    "emotion": "celebration_to_danger",
+    "source": "Mixkit Free License",
+    "duration": 18.96
+  },
+  {
+    "name": "clip_cyber_scan",
+    "src": "assets\\crime_anchal\\clips\\clip_cyber_scan.mp4",
+    "query": "hacker computer screen data",
+    "emotion": "tech_scan",
+    "source": "Mixkit Free License",
+    "duration": 17.1
+  }
+]

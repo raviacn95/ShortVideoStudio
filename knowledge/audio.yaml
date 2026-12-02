@@ -1,0 +1,23 @@
+audio_mastering:
+  target_lufs: -14.0
+  peak_max_db: -1.5
+  mean_volume_target_db: -15.4
+  high_pass_filter_hz: 120
+  ducking:
+    music_attenuation_db: -18.5
+    sidechain_attack_ms: 15
+    sidechain_release_ms: 300
+  ssml_prosody:
+    deliberate_documentary_rate: "+0%"
+    suspense_pause_ms: 250
+    reveal_pause_ms: 350
+    technical_phonetics:
+      "A380": "ए-तीन-सौ-अस्सी"
+      "PSI": "पी-एस-आई"
+      "Jet A-1": "जेट ए-वन"
+      "500kV": "पांच सौ किलोवोल्ट"
+  multi_phase_music_design:
+    phase_1_opening: "0-20s: Minimal piano / ambient tension bed"
+    phase_2_build: "20-50s: Suspense pulse / ticking build-up"
+    phase_3_drop: "50-55s: Music drop / sudden silence on the reveal"
+    phase_4_climax: "55-90s+: Cinematic emotional strings & swelling payoff"

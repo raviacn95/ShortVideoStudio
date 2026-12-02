@@ -1,0 +1,120 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "PuLIDModelLoader",
+    "inputs": {
+      "pulid_file": "pulid_flux_v0.9.1.safetensors"
+    }
+  },
+  "3": {
+    "class_type": "ApplyPuLID",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "pulid": [
+        "2",
+        0
+      ],
+      "weight": 0.85,
+      "start_at": 0.0,
+      "end_at": 0.95
+    }
+  },
+  "4": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "model": [
+        "3",
+        0
+      ],
+      "clip": [
+        "1",
+        1
+      ],
+      "lora_name": "emotion_fear_2_v1.safetensors",
+      "strength_model": 0.85,
+      "strength_clip": 0.85
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "3D animated feature film aesthetic, masterpiece, CU, 30-year-old Indian man Aarav, 3D animated feature film aesthetic, oval face, warm brown eyes, black side-part hair, medium trimmed beard, dark blue shirt, volumetric lighting, <lora:emotion_fear_2_v1:0.85>, sweat glistening on brow, trembling hands, wide fearful eyes, pale complexion, phone screen lighting up with DAD, cinematic volumetric lighting, subsurface scattering, 8k resolution, octane render"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "ugly, deformed eyes, extra fingers, cartoonish flat shading, text, watermark, blurry, lowres, logo, signature, bad anatomy, disfigured face, bad proportions"
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "negative": [
+        "6",
+        0
+      ],
+      "steps": 32,
+      "cfg": 6.0,
+      "sampler_name": "dpmpp_2m_sde_gpu",
+      "scheduler": "karras"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "9": {
+    "class_type": "CodeFormerFaceRestore",
+    "inputs": {
+      "image": [
+        "8",
+        0
+      ],
+      "fidelity": 0.7
+    }
+  },
+  "10": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "viral_short_cut",
+      "images": [
+        "9",
+        0
+      ]
+    }
+  }
+}

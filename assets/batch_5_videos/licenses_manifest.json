@@ -1,0 +1,122 @@
+{
+  "apollo_12_lightning": [
+    {
+      "title": "File:Apollo 12 Saturn V launch.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Apollo_12_Saturn_V_launch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "attribution_required": false,
+      "artist_raw": "NASA",
+      "local_file": "apollo12_launch.jpg"
+    },
+    {
+      "title": "File:Apollo 12 Commander Charles \"Pete\" Conrad and Lunar Module Pilot Alan Bean rehearse lunar surface activities.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Apollo_12_Commander_Charles_%22Pete%22_Conrad_and_Lunar_Module_Pilot_Alan_Bean_rehearse_lunar_surface_activities.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "attribution_required": false,
+      "artist_raw": "NASA",
+      "local_file": "apollo12_surface.jpg"
+    },
+    {
+      "title": "File:Apollo Command Module Block I Abort Panel (50511467856).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Apollo_Command_Module_Block_I_Abort_Panel_%2850511467856%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC BY 2.0",
+      "attribution_required": true,
+      "artist_raw": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/jurvetson/\">jurvetson</a>",
+      "local_file": "apollo12_command.jpg"
+    }
+  ],
+  "bear_ww3_1962": [
+    {
+      "title": "File:20180214 F-106 Delta Dart Air Mobility Command Museum-1.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/20180214_F-106_Delta_Dart_Air_Mobility_Command_Museum-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC0",
+      "attribution_required": false,
+      "artist_raw": "<a href=\"//commons.wikimedia.org/wiki/User:Balon_Greyjoy\" title=\"User:Balon Greyjoy\">Balon Greyjoy</a>",
+      "local_file": "f106_jet.jpg"
+    },
+    {
+      "title": "File:Cuban missiles.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Cuban_missiles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "attribution_required": false,
+      "artist_raw": "see above",
+      "local_file": "cuban_missile_crisis.jpg"
+    },
+    {
+      "title": "File:NORADPowerplantCtrlRoom1.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/NORADPowerplantCtrlRoom1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "attribution_required": false,
+      "artist_raw": "Bob Simons, U.S. Air Force",
+      "local_file": "norad_bunker.jpg"
+    }
+  ],
+  "west_ford_needles": [
+    {
+      "title": "File:Clumps of Project West Ford needles.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Clumps_of_Project_West_Ford_needles.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "attribution_required": false,
+      "artist_raw": "NASA",
+      "local_file": "west_ford_needles.jpg"
+    },
+    {
+      "title": "File:Deepwater Horizon oil spill - May 24, 2010.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Deepwater_Horizon_oil_spill_-_May_24%2C_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "attribution_required": false,
+      "artist_raw": "<a href=\"https://en.wikipedia.org/wiki/NASA\" class=\"extiw\" title=\"en:NASA\">NASA</a>/<a href=\"https://en.wikipedia.org/wi",
+      "local_file": "earth_orbit_space.jpg"
+    },
+    {
+      "title": "File:Atlas Agena Launch - GPN-2000-001019.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Atlas_Agena_Launch_-_GPN-2000-001019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "attribution_required": false,
+      "artist_raw": "NASA/photographer unknown",
+      "local_file": "atlas_agena_launch.jpg"
+    }
+  ],
+  "principia_1_plus_1": [
+    {
+      "title": "File:Bertrand Russell, by J. F. Horrabin.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Bertrand_Russell%2C_by_J._F._Horrabin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "attribution_required": false,
+      "artist_raw": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:J._F._Horrabin\" class=\"extiw\" title=\"w:en:J. F. Horrabin\"><span title=\"ca",
+      "local_file": "bertrand_russell.jpg"
+    },
+    {
+      "title": "Principia Mathematica",
+      "license": "CheckError: HTTP Error 429: Too Many Requests",
+      "attribution_required": true,
+      "local_file": "principia_mathematica.jpg"
+    },
+    {
+      "title": "Stack of vintage books library",
+      "license": "CheckError: HTTP Error 429: Too Many Requests",
+      "attribution_required": true,
+      "local_file": "old_library_books.jpg"
+    }
+  ],
+  "christmas_catalog_1975": [
+    {
+      "title": "Vintage 1970s Christmas tree presents",
+      "license": "CheckError: HTTP Error 429: Too Many Requests",
+      "attribution_required": true,
+      "local_file": "vintage_christmas_tree.jpg"
+    },
+    {
+      "title": "Vintage retro toys 1970s",
+      "license": "CheckError: HTTP Error 429: Too Many Requests",
+      "attribution_required": true,
+      "local_file": "vintage_toys.jpg"
+    },
+    {
+      "title": "Open vintage catalog magazine pages",
+      "license": "CheckError: HTTP Error 429: Too Many Requests",
+      "attribution_required": true,
+      "local_file": "open_book_catalog.jpg"
+    }
+  ]
+}

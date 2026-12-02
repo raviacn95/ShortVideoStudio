@@ -1,0 +1,25 @@
+{
+  "winning_hook_formulas": {
+    "consequence_question": 9.48,
+    "distance_or_time_crisis": 9.2,
+    "impossible_milestone": 9.0,
+    "contrarian_reveal": 8.6,
+    "human_survival": 9.3
+  },
+  "topic_history": [
+    {
+      "topic": "NASA's Moon Base Plan",
+      "winning_hook": "What happens when Artemis lunar base works 384,000 km away with zero human help?",
+      "formula": "consequence_question",
+      "cover_score": 9.8,
+      "predicted_ctr_pct": 35.0,
+      "duration_sec": 73.75
+    }
+  ],
+  "best_visual_elements": [
+    "rover",
+    "astronaut",
+    "earth_view",
+    "big_number"
+  ]
+}

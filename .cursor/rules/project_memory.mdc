@@ -1,0 +1,10 @@
+---
+description: Persistent cross-session project memory rules for ShortVideoStudio (Cursor / Claude / Antigravity)
+alwaysApply: true
+---
+
+# Project-Level Persistent Memory
+
+- At session start, read `.agents/memory/MEMORY.md` (auto-updated ledger) or query the `shortvideostudio-memory` MCP server (`memory_timeline`, `memory_search`, `memory_get_observations`).
+- After fixing non-trivial bugs, performance regressions, or pipeline/render rules, persist a concise lesson via `memory_record_lesson` or `memory_consolidate_fact` (updating existing `fact_key` rather than duplicating facts).
+- Antigravity sessions also capture edits and test results automatically via `.agents/hooks.json` -> `scripts/memory_hook.py` into `.agents/memory/project_memory.sqlite`.

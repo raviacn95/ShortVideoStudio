@@ -1,0 +1,36 @@
+camera_moves:
+  curiosity:
+    motion: "slow_drift_forward"
+    ffmpeg_filter: "scale=eval=frame:w='1166*(1+0.04*t/duration)':h='2074*(1+0.04*t/duration)',crop=1080:1920:(in_w-1080)/2:(in_h-1920)/2"
+    pacing_feel: "intriguing, inviting viewer closer"
+    best_for: ["hook_a", "context_a", "microscopic_zoom"]
+    
+  escalation:
+    motion: "accelerating_push_in"
+    ffmpeg_filter: "scale=eval=frame:w='1166*(1+0.08*(t/duration)^1.3)':h='2074*(1+0.08*(t/duration)^1.3)',crop=1080:1920:(in_w-1080)/2:(in_h-1920)/2"
+    pacing_feel: "building tension, stakes rising"
+    best_for: ["danger", "pressure_buildup", "speed"]
+
+  reveal:
+    motion: "dramatic_pull_back"
+    ffmpeg_filter: "scale=eval=frame:w='1166*(1.08-0.08*t/duration)':h='2074*(1.08-0.08*t/duration)',crop=1080:1920:(in_w-1080)/2:(in_h-1920)/2"
+    pacing_feel: "a-ha moment, uncovering the big picture"
+    best_for: ["system_overview", "mechanism_cross_section", "comet_lesson"]
+
+  punch:
+    motion: "rapid_scale_jump"
+    ffmpeg_filter: "scale=eval=frame:w='1166*(1+0.05*min(1,t/0.25)+0.02*t/duration)':h='2074*(1+0.05*min(1,t/0.25)+0.02*t/duration)',crop=1080:1920:(in_w-1080)/2:(in_h-1920)/2"
+    pacing_feel: "dopamine reset, pattern interrupt"
+    best_for: ["big_number", "hook_slam", "shocking_fact"]
+
+  lateral_scan:
+    motion: "pan_right"
+    ffmpeg_filter: "crop=1080:1920:'min(86, t*(86/duration))':30"
+    pacing_feel: "investigative, timeline progression"
+    best_for: ["process_flow", "internal_mechanics", "timeline"]
+
+  vertical_ascend:
+    motion: "pan_up"
+    ffmpeg_filter: "crop=1080:1920:43:'min(70, t*(70/duration))'"
+    pacing_feel: "scale revelation, skyward lift"
+    best_for: ["lift_force", "flight_altitude", "power_transmission"]

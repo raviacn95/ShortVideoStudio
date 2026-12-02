@@ -1,0 +1,52 @@
+[
+  {
+    "src": "assets\\crime_anchal\\police_photos\\pol_01.jpg",
+    "title": "File:Charging station, Wiesbaden (20250730-LRM 20250730 165738).jpg",
+    "license": "cc_by",
+    "license_raw": "CC BY-SA 4.0",
+    "artist": "Wikimedia Commons",
+    "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+    "beat_tag": "kerala_police",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Charging_station%2C_Wiesbaden_%2820250730-LRM_20250730_165738%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "src": "assets\\crime_anchal\\police_photos\\pol_02.jpg",
+    "title": "File:Classic commercial vehicle - Claymills Victorian Pumping Station - geograph.org.uk - 4347021.jpg",
+    "license": "cc_by",
+    "license_raw": "CC BY-SA 2.0",
+    "artist": "Wikimedia Commons",
+    "attribution": "Wikimedia Commons (CC BY-SA 2.0)",
+    "beat_tag": "kerala_police",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Classic_commercial_vehicle_-_Claymills_Victorian_Pumping_Station_-_geograph.org.uk_-_4347021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "src": "assets\\crime_anchal\\police_photos\\pol_03.jpg",
+    "title": "Kerala State Police Headquarters in the city Thiruvananthapuram",
+    "license": "press_editorial",
+    "license_raw": "Courtesy: in.worldorgs.com",
+    "attribution": "in.worldorgs.com (in.worldorgs.com)",
+    "artist": "in.worldorgs.com",
+    "beat_tag": "kerala_police_hq",
+    "url": "https://lh5.googleusercontent.com/p/AF1QipOOtIo-jaWBExM9mAOj5e_WYd0zraLRscGKz4zj=w1080-k-no"
+  },
+  {
+    "src": "assets\\crime_anchal\\police_photos\\pol_04.jpg",
+    "title": "Kerala Police Cyberdome to crack Telegram app",
+    "license": "press_editorial",
+    "license_raw": "Courtesy: deccanchronicle.com",
+    "attribution": "deccanchronicle.com (deccanchronicle.com)",
+    "artist": "deccanchronicle.com",
+    "beat_tag": "kerala_cyber",
+    "url": "https://dc-cdn.s3-ap-southeast-1.amazonaws.com/dc-Cover-ab24nom6ftl7nimscqb450kpc4-20161005010804.Medi.jpeg"
+  },
+  {
+    "src": "assets\\crime_anchal\\police_photos\\pol_05.jpg",
+    "title": "Youths drive away Kerala police jeep parked on road side, one arrested",
+    "license": "press_editorial",
+    "license_raw": "Courtesy: newindianexpress.com",
+    "attribution": "newindianexpress.com (newindianexpress.com)",
+    "artist": "newindianexpress.com",
+    "beat_tag": "kerala_police_jeep",
+    "url": "https://media.assettype.com/TNIE/import/2023/7/26/original/Kerala_Highway_Police_Toyota_Innova.jpg?w=1200&ar=40:21&auto=format,compress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100"
+  }
+]

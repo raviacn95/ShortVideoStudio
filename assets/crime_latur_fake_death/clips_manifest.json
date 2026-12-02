@@ -1,0 +1,18 @@
+[
+  {
+    "name": "clip_fire_car",
+    "src": "assets\\crime_latur_fake_death\\clips\\clip_fire_car.mp4",
+    "query": "fire flames night dark",
+    "emotion": "danger_siren",
+    "source": "Mixkit Free License",
+    "duration": 16.68
+  },
+  {
+    "name": "clip_dark_highway",
+    "src": "assets\\crime_latur_fake_death\\clips\\clip_dark_highway.mp4",
+    "query": "car driving dark road night",
+    "emotion": "noir_crt",
+    "source": "Mixkit Free License",
+    "duration": 7.38
+  }
+]

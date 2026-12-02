@@ -1,0 +1,72 @@
+# Viral DNA & Engagement Engine Knowledge
+# Comprehensive scoring rules for short-form retention & algorithmic virality
+
+viral_dna:
+  target_pillars:
+    hook_strength:
+      weight: 0.25
+      target_score: 85.0
+      criteria:
+        - "Opening line delivers punch within 0.0 - 1.5s"
+        - "Zero banned greetings ('Hello friends', 'In this video', 'Did you know')"
+        - "Immediate stakes, extreme contrast, or shocking number"
+        - "Visual keyword slam synchronized with first spoken syllable"
+
+    curiosity_gap:
+      weight: 0.20
+      target_score: 85.0
+      criteria:
+        - "Opens an unresolved information loop that cannot be deduced intuitively"
+        - "Promises an answer that requires staying until the final beat"
+        - "Withholds the key explanatory mechanism until Beat 4 (Reveal)"
+
+    shareability:
+      weight: 0.15
+      target_score: 75.0
+      criteria:
+        - "Provides social currency: viewer feels smarter by sharing with a friend"
+        - "Relatable human emotion (underdog triumph, unexpected tragedy, jaw-dropping science)"
+        - "Clear 'Wait till you see this' or 'Did your school teach this?' urge"
+
+    comment_trigger:
+      weight: 0.15
+      target_score: 75.0
+      criteria:
+        - "Contains deliberate debate trigger, counter-intuitive fact, or subtle opinion prompt"
+        - "Invites audience to comment their guess, score, or hometown/viewpoint"
+        - "Avoids cheesy 'comment below'; instead creates genuine cognitive dissonance"
+
+    retention_prediction:
+      weight: 0.15
+      target_score: 85.0
+      criteria:
+        - "Average cut length strictly between 3.2 and 4.8 seconds"
+        - "Pattern interrupt (punch zoom, riser, big number, color invert) every 5-7 seconds"
+        - "No monologue longer than 4.5 seconds on a single camera angle"
+        - "Pacing accelerates in Beat 3 (Escalation) into Beat 4 (Reveal)"
+
+    emotional_intensity:
+      weight: 0.10
+      target_score: 80.0
+      criteria:
+        - "Dynamic emotional valence delta (e.g. Despair -> Hope, Mystery -> Awe)"
+        - "Micro-expression facial prompts matching scene tone"
+        - "Soundtrack and SFX dynamically ducked and master-leveled at -14 LUFS"
+
+  viral_grades:
+    A_PLUS:
+      min_score: 90.0
+      status: "VIRAL_CERTIFIED_EXCEPTIONAL"
+      action: "Immediate production clearance for viral distribution"
+    A:
+      min_score: 80.0
+      status: "PRODUCTION_READY"
+      action: "Clear for standard high-retention rendering"
+    B:
+      min_score: 70.0
+      status: "NEEDS_OPTIMIZATION"
+      action: "Run automated hook rewrite and interrupt injection before rendering"
+    C:
+      min_score: 0.0
+      status: "REJECTED"
+      action: "Halt render; restructure script arc and rebuild opening 3 seconds"

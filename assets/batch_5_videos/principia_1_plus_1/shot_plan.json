@@ -1,0 +1,128 @@
+[
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\principia_1_plus_1\\motion_graphic_01.mp4",
+    "dur": 4.33,
+    "license": "procedural",
+    "beat": "hook"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\batch_5_videos\\principia_1_plus_1\\pd_photos\\pd_01.jpg",
+    "dur": 4.33,
+    "license": "public_domain",
+    "beat": "hook"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\batch_5_videos\\principia_1_plus_1\\pd_photos\\pd_02.jpg",
+    "dur": 4.33,
+    "license": "public_domain",
+    "beat": "hook"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\principia_1_plus_1\\motion_graphic_02.mp4",
+    "dur": 4.33,
+    "license": "procedural",
+    "beat": "hook"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\batch_5_videos\\principia_1_plus_1\\pd_photos\\pd_03.jpg",
+    "dur": 4.33,
+    "license": "public_domain",
+    "beat": "hook"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\batch_5_videos\\principia_1_plus_1\\pd_photos\\pd_04.jpg",
+    "dur": 4.33,
+    "license": "public_domain",
+    "beat": "hook"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\principia_1_plus_1\\motion_graphic_03.mp4",
+    "dur": 4.33,
+    "license": "procedural",
+    "beat": "setup"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\batch_5_videos\\principia_1_plus_1\\pd_photos\\pd_05.jpg",
+    "dur": 4.33,
+    "license": "public_domain",
+    "beat": "setup"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\principia_1_plus_1\\motion_graphic_04.mp4",
+    "dur": 4.33,
+    "license": "procedural",
+    "beat": "setup"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\batch_5_videos\\principia_1_plus_1\\pd_photos\\pd_06.jpg",
+    "dur": 4.33,
+    "license": "public_domain",
+    "beat": "setup"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\principia_1_plus_1\\motion_graphic_05.mp4",
+    "dur": 4.33,
+    "license": "procedural",
+    "beat": "tension"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\batch_5_videos\\principia_1_plus_1\\pd_photos\\pd_07.jpg",
+    "dur": 4.33,
+    "license": "public_domain",
+    "beat": "tension"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\principia_1_plus_1\\motion_graphic_06.mp4",
+    "dur": 4.33,
+    "license": "procedural",
+    "beat": "turn"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\batch_5_videos\\principia_1_plus_1\\pd_photos\\pd_08.jpg",
+    "dur": 4.33,
+    "license": "public_domain",
+    "beat": "turn"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\principia_1_plus_1\\motion_graphic_07.mp4",
+    "dur": 4.33,
+    "license": "procedural",
+    "beat": "turn"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\batch_5_videos\\principia_1_plus_1\\pd_photos\\pd_09.jpg",
+    "dur": 4.33,
+    "license": "public_domain",
+    "beat": "turn"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\principia_1_plus_1\\motion_graphic_08.mp4",
+    "dur": 4.33,
+    "license": "procedural",
+    "beat": "payoff_loop"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\batch_5_videos\\principia_1_plus_1\\pd_photos\\pd_10.jpg",
+    "dur": 4.39,
+    "license": "public_domain",
+    "beat": "payoff_loop"
+  }
+]

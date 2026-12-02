@@ -1,0 +1,127 @@
+# commercial: yes | copyleft (run as separate service/process) | review (custom license, read terms) | no
+# use: candidate (adapter target) | reference (study, don't vendor) | skip
+# verified: license as reported by GitHub API 2026-10-07; false = re-check before vendoring.
+# Pin commit + add to vendor/LICENSES.md when vendoring.
+repos:
+  # assembly / end-to-end short makers
+  - {repo: harry0703/MoneyPrinterTurbo, stage: visuals, license: MIT, commercial: yes, use: candidate, verified: true, pin: 90f77011d7e3b46d382e6d0180dabfb6725ffee4, note: "copied to vendor/MoneyPrinterTurbo. Server not started. Stock still needs PEXELS_API_KEY."}
+  - {repo: gyoridavid/short-video-maker, stage: visuals, license: MIT, commercial: yes, use: candidate, verified: true, pin: 9bb9a212ced86caa7e09099c382da1a44d638760, note: "free with conditions: PEXELS_API_KEY required; Windows npm unsupported; Remotion server not started"}
+  - {repo: RayVentura/ShortGPT, stage: assemble, license: MIT, commercial: yes, use: candidate}
+  - {repo: ATH-MaaS/Pixelle-Video, stage: assemble, license: Apache-2.0, commercial: yes, use: candidate, note: ComfyUI-based}
+  - {repo: FujiwaraChoki/MoneyPrinter, stage: assemble, license: MIT, commercial: yes, use: reference}
+  - {repo: calesthio/OpenMontage, stage: assemble, license: AGPL-3.0, commercial: copyleft, use: reference}
+  - {repo: ddean2009/MoneyPrinterPlus, stage: assemble, license: GPL-3.0, commercial: copyleft, use: reference}
+  - {repo: YILS-LIN/short-video-factory, stage: assemble, license: AGPL-3.0, commercial: copyleft, use: reference}
+  - {repo: Vincentwei1021/video-shotcraft, stage: assemble, license: Apache-2.0, commercial: yes, use: reference, note: Remotion shot recipes}
+  - {repo: nexu-io/html-video, stage: assemble, license: Apache-2.0, commercial: yes, use: reference, note: HTML to video motion graphics}
+  - {repo: heygen-com/hyperframes, stage: assemble, license: Apache-2.0, commercial: yes, use: candidate, verified: true, pin: 84f7965492ce1753f8ddf367e9720978b33e896c, note: "HTML to MP4 locally. Node 22+ and FFmpeg. No HeyGen key for local render. Used for distinct kite scenes instead of one looped photo."}
+  - {repo: Alisa0808/vox-director, stage: assemble, license: MIT, commercial: yes, use: reference}
+  - {repo: SCUTlihaoyu/open-chat-video-editor, stage: assemble, license: none, commercial: no, use: skip}
+  # long-to-short clipping
+  - {repo: modelscope/FunClip, stage: clip, license: MIT, commercial: yes, use: candidate}
+  - {repo: Anil-matcha/AI-Youtube-Shorts-Generator, stage: clip, license: MIT, commercial: yes, use: candidate}
+  # story / agentic production
+  - {repo: HKUDS/ViMax, stage: story, license: MIT, commercial: yes, use: reference}
+  - {repo: LazyAGI/LazyLLM, stage: story, license: Apache-2.0, commercial: yes, use: reference, verified: true, pin: 4d99455e12fa9cb53b0ed100b36c3c2b010a6b79, note: "Multi-agent LLM apps. Image and video modules bill Qwen, Doubao, SiliconFlow, GLM, or MiniMax. Those keys are absent, so it was not used on the kite reel."}
+  - {repo: DietrichGebert/ponytail, stage: story, license: MIT, commercial: yes, use: candidate, verified: true, pin: 09c434ab73ca43761c5d8b0c5d341926c2fba710, note: "Agent rule only. Copied to .cursor/rules/ponytail.mdc. Hooks not installed."}
+  - {repo: f/prompts.chat, stage: story, license: MIT, commercial: yes, use: reference, verified: true, pin: f8fe2385244a6188c976e352ea7ca849e3d20b1e, note: "Code MIT, prompt text CC0. Cloned to vendor/prompts.chat. Server not started."}
+  - {repo: Shubhamsaboo/awesome-llm-apps, stage: story, license: Apache-2.0, commercial: yes, use: reference, verified: true, pin: 6c16b23f1bacd0fdf240bb5141ef45e59e82c306, note: "Example agents and RAG apps. Cloned to vendor/awesome-llm-apps. No app server started."}
+  - {repo: yihui-dev/awesome-opus5-5-videos, stage: assemble, license: MIT, commercial: yes, use: reference, verified: true, pin: 92aee2f586ac0715cb3cbcb6384834f98a33383d, note: "HTML Canvas SVG GSAP prompts. Cloned to vendor/awesome-opus5-5-videos. Skillry not opened."}
+  - {repo: Forget-C/Jellyfish, stage: story, license: Apache-2.0, commercial: yes, use: reference}
+  - {repo: ArcReel/ArcReel, stage: story, license: AGPL-3.0, commercial: copyleft, use: reference}
+  - {repo: HBAI-Ltd/Toonflow-app, stage: story, license: MIT, commercial: yes, use: reference}
+  - {repo: xuanyustudio/LocalMiniDrama, stage: story, license: MIT, commercial: yes, use: reference}
+  - {repo: Stonewuu/ai-fusion-video, stage: story, license: MIT, commercial: yes, use: reference}
+  - {repo: krillinai/OpenCreator, stage: story, license: Apache-2.0, commercial: yes, use: reference}
+  - {repo: showlab/Paper2Video, stage: story, license: MIT, commercial: yes, use: reference}
+  - {repo: waooAI/waoowaoo, stage: story, license: Other, commercial: review, use: skip}
+  - {repo: chatfire-AI/huobao-drama, stage: story, license: Other, commercial: review, use: skip}
+  - {repo: dramaclaw/dramaclaw, stage: story, license: Other, commercial: review, use: skip}
+  # video generation
+  - {repo: huggingface/diffusers, stage: visuals, license: Apache-2.0, commercial: yes, use: candidate, note: runtime for Wan/LTX/CogVideoX/AnimateDiff}
+  - {repo: QwenLM/Qwen-Image, stage: visuals, license: Apache-2.0, commercial: yes, use: candidate, verified: true, pin: 6b5e1f5cec987d404be5ac6657db3b9aacb56a89, note: "Apache-2.0. ZeroGPU space Qwen/Qwen-Image refused the call: 120s requested, 178s left, retry about 24h. No local torch."}
+  - {repo: Qwen/Qwen-Image-2.1, stage: visuals, license: other, commercial: no, use: skip, verified: true, pin: d26bb61231c349cf6b7896fa83353113880e1ba3, note: "Qwen research license, non-commercial only. One preview was generated and was not put in the reel."}
+  - {repo: Wan-Video/Wan2.1, stage: visuals, license: Apache-2.0, commercial: yes, use: candidate, verified: true, pin: 9737cba9c1c3c4d04b33fcad41c111989865d315, note: T2V-1.3B T4/16GB with offload; remote-only}
+  - {repo: Wan-Video/Wan2.2, stage: visuals, license: Apache-2.0, commercial: yes, use: candidate, verified: true, note: "Apache-2.0. TI2V-5B is the current T2V+I2V model. Heavier than a T4 16GB, so the wired remote weights stay Wan2.1 T2V-1.3B."}
+  - {repo: Lightricks/LTX-Video, stage: visuals, license: Apache-2.0, commercial: review, use: candidate, verified: true, pin: 4b2d053057623ddd4d0a1d3e9cd28890e9ef487f, note: "weights have separate license; remote-only"}
+  - {repo: guoyww/AnimateDiff, stage: visuals, license: Apache-2.0, commercial: yes, use: candidate, note: base SD model license applies}
+  - {repo: zai-org/CogVideo, stage: visuals, license: Apache-2.0, commercial: review, use: candidate, note: 5B weights custom license}
+  - {repo: hpcaitech/Open-Sora, stage: visuals, license: Apache-2.0, commercial: yes, use: candidate}
+  - {repo: genmoai/mochi, stage: visuals, license: Apache-2.0, commercial: yes, use: reference, note: high VRAM}
+  - {repo: Tencent-Hunyuan/HunyuanVideo, stage: visuals, license: Other, commercial: review, use: reference, note: territory + MAU limits}
+  - {repo: SkyworkAI/SkyReels-V2, stage: visuals, license: Other, commercial: review, use: reference}
+  - {repo: PKU-YuanGroup/Open-Sora-Plan, stage: visuals, license: MIT, commercial: yes, use: reference}
+  - {repo: nateraw/stable-diffusion-videos, stage: visuals, license: Apache-2.0, commercial: yes, use: reference, note: image-fallback morphs}
+  - {repo: showlab/Tune-A-Video, stage: visuals, license: Apache-2.0, commercial: yes, use: reference}
+  - {repo: AILab-CVC/VideoCrafter, stage: visuals, license: Other, commercial: review, use: skip}
+  - {repo: Picsart-AI-Research/Text2Video-Zero, stage: visuals, license: Other, commercial: review, use: skip}
+  - {repo: Anil-matcha/Open-Generative-AI, stage: visuals, license: MIT, commercial: yes, use: reference, note: hosted-API UI}
+  - {repo: SoraWebui/SoraWebui, stage: visuals, license: Apache-2.0, commercial: yes, use: skip, note: hosted-API client}
+  - {repo: wide-trace/open-higgsfield, stage: visuals, license: none, commercial: no, use: skip, verified: true, pin: b16a0efe4d7e2707b56f8ccb02387fd2a9d2eddf, note: "941 forks since 2026-08-26. No license. Not started."}
+  - {repo: yi1108/printfilm, stage: visuals, license: MIT, commercial: yes, use: reference, verified: true, pin: 81e245f3b9b17beacc8e509dcd9c9aa1f4320c24, note: "572 forks. Short-video platform. Video comes from Seedance, not a free local model."}
+  - {repo: LearnPrompt/awesome-seedance, stage: visuals, license: MIT, commercial: yes, use: reference, verified: true, pin: 72d111cf0bf8341e29c3e3d211b662be7c916734, note: "343 forks. Prompt library, not a generator."}
+  - {repo: letorig/video-generator-client, stage: visuals, license: MIT, commercial: yes, use: reference, verified: true, pin: c337f7fcd13075c0633324a715c62599720cefa6, note: "89 forks. Client for Seedance, Kling, MiniMax, and Wan. Same paid APIs."}
+  - {repo: LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler, stage: visuals, license: MIT, commercial: yes, use: reference, verified: true, pin: 40316cf008b2fd8663263270669eb4da23f89d2c, note: "55 forks. Raises MiniMax H3 latent quality only. Needs that model and a GPU. Not started."}
+  - {repo: hypit-ai/hypit, stage: visuals, license: Other, commercial: review, use: skip, note: face-swap cloning conflicts with consent rules}
+  # talking head / lip-sync
+  - {repo: MeiGen-AI/InfiniteTalk, stage: avatar, license: Apache-2.0, commercial: yes, use: candidate, verified: true, pin: 50aa0a94184315407a991ae804d9b58d6d311ba8, note: "code+HF weights Apache-2.0; base Wan2.1-I2V-14B also Apache; remote-only, 14B does not fit T4"}
+  - {repo: OpenTalker/SadTalker, stage: avatar, license: Apache-2.0, commercial: review, use: skip, verified: true, pin: cd4c0465ae0b54a6f85af57f5c65fec9fe23e7f8, note: "code Apache except unnamed third-party; weights license not stated"}
+  - {repo: duixcom/Duix-Avatar, stage: avatar, license: Other, commercial: review, use: skip, verified: true, pin: 1328feb5871448c8fa3d0e45b3bbc87e7c1d458a, note: "community license with MAU limits"}
+  - {repo: Rudrabha/Wav2Lip, stage: avatar, license: none, commercial: no, use: skip, verified: true, pin: bac9a81e63ecc153202353372e5724b83d9e6322, note: "README non-commercial, LRS2 weights"}
+  - {repo: cubiq/ComfyUI_IPAdapter_plus, stage: visuals, license: GPL-3.0, commercial: copyleft, use: reference, verified: true, pin: a0f451a5113cf9becb0847b92884cb10cbdec0ef, note: "Not vendored. Remote ComfyUI only. This PC has no GPU."}
+  - {repo: cclank/lanshu-create-ai-presenter-video, stage: avatar, license: MIT, commercial: yes, use: reference}
+  # voice / TTS / clone
+  - {repo: myshell-ai/OpenVoice, stage: voice, license: MIT, commercial: yes, use: candidate, verified: true, pin: 74a1d147b17a8c3092dd5430504bd83ef6c7eb23, note: "MIT code+weights V1/V2; tts_clone remote-only (no local torch)"}
+  - {repo: RVC-Boss/GPT-SoVITS, stage: voice, license: MIT, commercial: yes, use: candidate, verified: false}
+  - {repo: SWivid/F5-TTS, stage: voice, license: MIT, commercial: no, use: skip, verified: false, note: pretrained weights CC-BY-NC}
+  - {repo: idiap/coqui-ai-TTS, stage: voice, license: MPL-2.0, commercial: no, use: skip, verified: false, note: XTTS-v2 weights non-commercial}
+  - {repo: rany2/edge-tts, stage: voice, license: GPL-3.0, commercial: review, use: candidate, verified: false, note: draft TTS only; Microsoft online service}
+  # captions
+  - {repo: SYSTRAN/faster-whisper, stage: captions, license: MIT, commercial: yes, use: candidate, verified: false}
+  - {repo: openai/whisper, stage: captions, license: MIT, commercial: yes, use: reference, verified: false}
+  # music (optional)
+  - {repo: ace-step/ACE-Step, stage: music, license: Apache-2.0, commercial: review, use: candidate, verified: false}
+  - {repo: facebookresearch/audiocraft, stage: music, license: MIT, commercial: no, use: skip, verified: false, note: MusicGen weights CC-BY-NC}
+  # publishing / scheduling (official APIs only)
+  - {repo: gitroomhq/postiz-app, stage: publish, license: AGPL-3.0, commercial: copyleft, use: candidate, note: self-hosted service called via API}
+  - {repo: inovector/mixpost, stage: publish, license: MIT, commercial: yes, use: candidate}
+  - {repo: ralphcrisostomo/n8n-nodes-meta-publisher, stage: publish, license: MIT, commercial: yes, use: reference, note: Graph API reels flow}
+  - {repo: pixochi/instagram-content-publishing-react-app, stage: publish, license: none, commercial: no, use: reference, note: Graph API example (read only)}
+  - {repo: darkzOGx/youtube-automation-agent, stage: publish, license: MIT, commercial: yes, use: reference, note: YouTube Shorts}
+  - {repo: gitroomhq/postiz-agent, stage: publish, license: Other, commercial: review, use: reference}
+  - {repo: brightbeanxyz/brightbean-studio, stage: publish, license: AGPL-3.0, commercial: copyleft, use: reference}
+  - {repo: trypostit/trypost, stage: publish, license: AGPL-3.0, commercial: copyleft, use: reference}
+  - {repo: postmill-ai/postmill-app, stage: publish, license: AGPL-3.0, commercial: copyleft, use: reference}
+  - {repo: realchandan/post-scheduler, stage: publish, license: AGPL-3.0, commercial: copyleft, use: reference}
+  - {repo: AstaBlackClove/posthive, stage: publish, license: AGPL-3.0, commercial: copyleft, use: reference}
+  - {repo: cogsend/cogsend, stage: publish, license: MIT, commercial: yes, use: reference}
+  - {repo: prncexe/chronex, stage: publish, license: MIT, commercial: yes, use: reference}
+  - {repo: ClimenteA/imposting, stage: publish, license: MIT, commercial: yes, use: reference}
+  - {repo: ShadowSlayer03/Post4U-Schedule-Social-Media-Posts, stage: publish, license: MIT, commercial: yes, use: reference}
+  - {repo: zernio-dev/latewiz, stage: publish, license: MIT, commercial: yes, use: reference, note: needs Zernio SaaS}
+  - {repo: Visualistic-Studios/Media-Manager, stage: publish, license: GPL-3.0, commercial: copyleft, use: reference}
+  - {repo: gitcoffee-os/postbot, stage: publish, license: Apache-2.0, commercial: yes, use: reference}
+  - {repo: Katzca/AutoSocial, stage: publish, license: MIT, commercial: yes, use: reference, note: verify posting method}
+  - {repo: wanghaisheng/easy-uploader, stage: publish, license: MIT, commercial: yes, use: reference, note: verify posting method}
+  - {repo: langchain-ai/social-media-agent, stage: analytics, license: MIT, commercial: yes, use: reference}
+  - {repo: shankarpandala/lazypredict, stage: analytics, license: MIT, commercial: yes, use: candidate, verified: true, pin: bac5c2d88771230f5067127db15ff7118e417e1c, note: "Core only. No torch or boost extras. Picks a model for post score from hook and topic text."}
+  - {repo: diego3g/video-to-reels, stage: assemble, license: none, commercial: no, use: reference}
+  - {repo: ayrshare/social-api-demo, stage: publish, license: none, commercial: no, use: skip, note: SaaS demo}
+  - {repo: mehmetkirkoca/social-media-manager, stage: publish, license: MIT, commercial: yes, use: skip, note: auto-reposting}
+  - {repo: cporter202/automate-faceless-content, stage: publish, license: none, commercial: no, use: skip}
+  # banned by rules: password login / private API / bots
+  - {repo: subzeroid/instagrapi, stage: publish, license: Other, commercial: review, use: skip, note: private API}
+  - {repo: subzeroid/aiograpi, stage: publish, license: MIT, commercial: yes, use: skip, note: private API}
+  - {repo: jaguar754/instabot.py, stage: publish, license: none, commercial: no, use: skip, note: password login}
+  - {repo: ohld/igbot, stage: publish, license: Apache-2.0, commercial: yes, use: skip, note: private API bot}
+  - {repo: b3nab/instapy-cli, stage: publish, license: MIT, commercial: yes, use: skip, note: password login}
+  - {repo: mifi/instauto, stage: publish, license: none, commercial: no, use: skip, note: automation bot}
+  - {repo: Ademking/InstaPoster, stage: publish, license: none, commercial: no, use: skip, note: password login}
+  - {repo: vasani-arpit/Social-Media-Automation, stage: publish, license: none, commercial: no, use: skip}
+  - {repo: REUMTech/social-manager-tools, stage: publish, license: AGPL-3.0, commercial: copyleft, use: skip, note: bots}
+  - {repo: WillReynolds5/AutoGPT-Social, stage: publish, license: MIT, commercial: yes, use: skip, note: private API bot}
+  - {repo: SakethSripada/Flask-SocialMedia-Automation, stage: publish, license: MIT, commercial: yes, use: skip, note: uses instagrapi}
+  # tools
+  - {repo: ruvnet/ruflo, stage: tools, license: MIT, commercial: yes, use: reference, verified: true, pin: a52ae16e42378299372d6e4f51586bc20369cafe, note: "MIT. Laptop-wide npm ruflo@3.63.2, user MCP slimmed to memory/swarm/agent/hooks, mods+console+core, logon daemon. Not vendored. Not a reel stage."}
+  - {repo: NousResearch/hermes-agent, stage: tools, license: MIT, commercial: yes, use: reference, verified: true, pin: 16fe260a, note: "MIT. Laptop-wide Hermes Agent v0.21.4 at %LOCALAPPDATA%\\hermes. Learning loop + skills. Not vendored. Not a reel stage."}
+  - {repo: morluto/rea, stage: tools, license: MIT, commercial: yes, use: reference, verified: true, pin: 20e4f83097511090205c9f867c62bca0152e6676, note: "REA agent MCP. Not a reel stage. Not installed."}

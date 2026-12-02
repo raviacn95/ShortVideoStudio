@@ -1,0 +1,302 @@
+[
+  {
+    "fact_id": "W-01",
+    "video": "wings",
+    "target_panel": "wing_01_hook_a.jpg",
+    "claim": "Airbus A380 carries 250 tonnes of fuel mostly in its wings",
+    "evidence_asset": "wing_01_hook_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.98,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "W-02",
+    "video": "wings",
+    "target_panel": "wing_02_hollow_b.jpg",
+    "claim": "Wing beams and ribs are sealed to form the fuel tank directly",
+    "evidence_asset": "wing_02_hollow_b.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.95,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "W-03",
+    "video": "wings",
+    "target_panel": "wing_03_relief_b.jpg",
+    "claim": "Aerodynamic lift bends wings upwards while fuel weight counterbalances upward flex",
+    "evidence_asset": "wing_03_relief_b.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.94,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "W-04",
+    "video": "wings",
+    "target_panel": "wing_04_balance_b.jpg",
+    "claim": "Fuel is pumped to horizontal stabilizer in tail to trim balance",
+    "evidence_asset": "wing_04_balance_b.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.9,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "W-05",
+    "video": "wings",
+    "target_panel": "wing_05_safety_a.jpg",
+    "claim": "Wings are kept distant from passenger cabin for emergency safety",
+    "evidence_asset": "wing_05_safety_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.92,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "W-06",
+    "video": "wings",
+    "target_panel": "wing_06_drain_a.jpg",
+    "claim": "Airport fuel bowsers pump fuel into wing tanks leaving centre tank first to burn",
+    "evidence_asset": "wing_06_drain_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.93,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "W-07",
+    "video": "wings",
+    "target_panel": "wing_07_coolant_a.jpg",
+    "claim": "Fuel serves as coolant through engine oil heat exchangers",
+    "evidence_asset": "wing_07_coolant_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.91,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "W-08",
+    "video": "wings",
+    "target_panel": "wing_07_coolant_b.jpg",
+    "claim": "Hot engine oil passes through fuel heat exchangers before burning",
+    "evidence_asset": "wing_07_coolant_b.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.91,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "W-09",
+    "video": "wings",
+    "target_panel": "wing_08_freeze_b.jpg",
+    "claim": "Pilots monitor Jet A-1 temperature approaching -47C in subzero cruise",
+    "evidence_asset": "wing_08_freeze_b.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.89,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "W-10",
+    "video": "wings",
+    "target_panel": "wing_09_outro_b.jpg",
+    "claim": "Infinite loop: airliners store fuel in wings for structure and stability",
+    "evidence_asset": "wing_09_outro_b.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.96,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "WN-01",
+    "video": "windows",
+    "target_panel": "win_01_hook_a.jpg",
+    "claim": "Tiny breather hole in passenger window saves lives at 35,000 ft",
+    "evidence_asset": "win_01_hook_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.97,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "WN-02",
+    "video": "windows",
+    "target_panel": "win_02_panes_a.jpg",
+    "claim": "Airliner passenger windows consist of 3 distinct acrylic panes",
+    "evidence_asset": "win_02_panes_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.93,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "WN-03",
+    "video": "windows",
+    "target_panel": "win_03_pressure_a.jpg",
+    "claim": "At 35,000 feet, pressurized cabin pushes with 8 PSI against near vacuum",
+    "evidence_asset": "win_03_pressure_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.95,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "WN-04",
+    "video": "windows",
+    "target_panel": "win_04_hole_load_a.jpg",
+    "claim": "Breather hole allows cabin pressure to bleed through to outer pane",
+    "evidence_asset": "win_04_hole_load_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.9,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "WN-05",
+    "video": "windows",
+    "target_panel": "win_05_failsafe_a.jpg",
+    "claim": "Middle pane is a redundant backup failsafe that holds full cabin pressure if outer pane fails",
+    "evidence_asset": "win_05_failsafe_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.92,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "WN-06",
+    "video": "windows",
+    "target_panel": "win_06_scratch_a.jpg",
+    "claim": "Inner window touched by passengers is non-structural scratch guard",
+    "evidence_asset": "win_06_scratch_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.92,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "WN-07",
+    "video": "windows",
+    "target_panel": "win_07_moisture_a.jpg",
+    "claim": "Breather hole vents moisture between panes to prevent fogging",
+    "evidence_asset": "win_07_moisture_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.9,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "WN-08",
+    "video": "windows",
+    "target_panel": "win_07_moisture_b.jpg",
+    "claim": "Moisture creates a distinctive ice crystal frost dot at breather hole",
+    "evidence_asset": "win_07_moisture_b.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.98,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "WN-09",
+    "video": "windows",
+    "target_panel": "win_08_comet_a.jpg",
+    "claim": "1954 BOAC Comet square windows suffered catastrophic metal fatigue cracks",
+    "evidence_asset": "win_08_comet_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.99,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "WN-10",
+    "video": "windows",
+    "target_panel": "win_08_comet_b.jpg",
+    "claim": "Farnborough water tank pressure fatigue testing established modern round window standards",
+    "evidence_asset": "win_08_comet_b.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.95,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "B-01",
+    "video": "birds",
+    "target_panel": "bird_01_hook_a.jpg",
+    "claim": "Birds sit unharmed on 100,000V bare transmission lines",
+    "evidence_asset": "bird_01_hook_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.98,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "B-02",
+    "video": "birds",
+    "target_panel": "bird_02_voltage_a.jpg",
+    "claim": "Electricity flows only between different potential voltages",
+    "evidence_asset": "bird_02_voltage_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.93,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "B-03",
+    "video": "birds",
+    "target_panel": "bird_03_same_wire_b.jpg",
+    "claim": "Bird feet touch the exact same conductor with zero voltage drop",
+    "evidence_asset": "bird_03_same_wire_b.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.96,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "B-04",
+    "video": "birds",
+    "target_panel": "bird_04_resistance_a.jpg",
+    "claim": "Aluminum transmission conductor has vastly lower electrical resistance than bird tissue",
+    "evidence_asset": "bird_04_resistance_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.95,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "B-05",
+    "video": "birds",
+    "target_panel": "bird_04_resistance_b.jpg",
+    "claim": "High voltage transmission lines provide minimal resistance path",
+    "evidence_asset": "bird_04_resistance_b.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.94,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "B-06",
+    "video": "birds",
+    "target_panel": "bird_05_ground_a.jpg",
+    "claim": "Air gap insulates perched birds so circuit to ground is not completed",
+    "evidence_asset": "bird_05_ground_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.92,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "B-07",
+    "video": "birds",
+    "target_panel": "bird_06_danger_a.jpg",
+    "claim": "Large birds perching near conductors risk bridging two phases",
+    "evidence_asset": "bird_06_danger_a.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.94,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "B-08",
+    "video": "birds",
+    "target_panel": "bird_09_outro_b.jpg",
+    "claim": "Infinite loop: birds remain safe at 100,000V due to lack of potential difference",
+    "evidence_asset": "bird_09_outro_b.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.98,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "B-09",
+    "video": "birds",
+    "target_panel": "bird_07_spacing_b.jpg",
+    "claim": "Power utilities install bird flight diverters on conductors",
+    "evidence_asset": "bird_07_spacing_b.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.96,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "B-10",
+    "video": "birds",
+    "target_panel": "bird_08_linemen_b.jpg",
+    "claim": "Helicopter linemen in conductive Faraday suits work live on 500kV",
+    "evidence_asset": "bird_08_linemen_b.jpg",
+    "source": "Wikimedia Commons",
+    "confidence": 0.97,
+    "qa_status": "PASS"
+  }
+]

@@ -1,0 +1,656 @@
+{
+  "lottery": [
+    {
+      "sid": "lottery_01_hook_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • FUNERAL GATHERING",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_01_hook_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • OLD LEATHER WALLET",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_01_hook_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • DISCARDED IN TRASH",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_01_hook_d",
+      "kind": "callout_card",
+      "title": "₹28 CRORE",
+      "confidence": 0.98
+    },
+    {
+      "sid": "lottery_02_lonely_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • RAGHAV LIVING ALONE",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_02_lonely_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • DUSTY FAMILY ALBUM",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_02_lonely_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • LONELY BIRTHDAY",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_02_lonely_d",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • UNANSWERED CALLS",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_03_greed_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • RELATIVES ARRIVING",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_03_greed_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • RANSACKING DRAWERS",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_03_greed_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • SEARCHING CUPBOARDS",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_03_greed_d",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • HEIRS DISPUTING",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_04_trash_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • EMPTY VAULT & SAFE",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_04_trash_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • DISAPPOINTED RELATIVES",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_04_trash_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • THROWING WALLET AWAY",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_04_trash_d",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • LOST AMONG TRASH",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_05_will_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • LAWYER'S OFFICE",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_05_will_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • UNSEALING THE WILL",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_05_will_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • SMILING RELATIVES",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_05_will_d",
+      "kind": "callout_card",
+      "title": "LAST WILL",
+      "confidence": 0.98
+    },
+    {
+      "sid": "lottery_06_jackpot_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • WINNING LOTTERY TICKET",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_06_jackpot_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • STUNNED SILENCE",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_06_jackpot_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • OFFICIAL JACKPOT DRAW",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_06_jackpot_d",
+      "kind": "callout_card",
+      "title": "JACKPOT WON",
+      "confidence": 0.98
+    },
+    {
+      "sid": "lottery_07_chaos_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • CITY DUMP SEARCH",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_07_chaos_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • RELATIVES SIFTING DUMP",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_07_chaos_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • BULLDOZERS DEPLOYED",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_07_chaos_d",
+      "kind": "callout_card",
+      "title": "REWARD POSTED",
+      "confidence": 0.98
+    },
+    {
+      "sid": "lottery_08_worker_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • HONEST SANITATION WORKER",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_08_worker_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • MOTHER'S LIFE SAVED",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_08_worker_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • FREE VILLAGE HOSPITAL",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_08_worker_d",
+      "kind": "callout_card",
+      "title": "KARMA PAYOFF",
+      "confidence": 0.98
+    },
+    {
+      "sid": "lottery_09_moral_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • RAGHAV'S TRUE WISH",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_09_moral_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • GREEDY FAMILY LEFT EMPTY",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_09_moral_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • DESERVED BLESSING",
+      "confidence": 0.94
+    },
+    {
+      "sid": "lottery_09_moral_d",
+      "kind": "callout_card",
+      "title": "YOUR OPINION",
+      "confidence": 0.98
+    }
+  ],
+  "voice20": [
+    {
+      "sid": "voice_01_hook_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • PHONE RINGING",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_01_hook_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • GREEN SCREEN LIT",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_01_hook_c",
+      "kind": "callout_card",
+      "title": "INCOMING CALL",
+      "confidence": 0.98
+    },
+    {
+      "sid": "voice_01_hook_d",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • PARALYZING SHOCK",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_02_attic_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • DUSTY ATTIC ROOM",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_02_attic_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • HIDDEN STORAGE BOX",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_02_attic_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • VINTAGE NOKIA PHONE",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_02_attic_d",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • 2004 FAMILY MEMORIES",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_03_battery_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • OLD 3.5MM CHARGER",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_03_battery_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • CONNECTING POWER",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_03_battery_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • LCD SCREEN POWERED ON",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_03_battery_d",
+      "kind": "callout_card",
+      "title": "BATTERY STATUS",
+      "confidence": 0.98
+    },
+    {
+      "sid": "voice_04_incoming_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • PHONE VIBRATING",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_04_incoming_b",
+      "kind": "callout_card",
+      "title": "CALLER DETECTED",
+      "confidence": 0.98
+    },
+    {
+      "sid": "voice_04_incoming_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • GRAVESTONE 2004",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_04_incoming_d",
+      "kind": "callout_card",
+      "title": "CERTIFIED RECORD",
+      "confidence": 0.98
+    },
+    {
+      "sid": "voice_05_terror_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • SHAKING SWEATY HANDS",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_05_terror_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • INTENSE EMOTIONAL SHOCK",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_05_terror_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • FATHER'S PHOTO (2004)",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_05_terror_d",
+      "kind": "callout_card",
+      "title": "BIOMETRIC SPIKE",
+      "confidence": 0.98
+    },
+    {
+      "sid": "voice_06_answer_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • PRESSING ANSWER KEY",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_06_answer_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • LISTENING IN SILENCE",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_06_answer_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • ARCHIVAL AUDIO RECORD",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_06_answer_d",
+      "kind": "callout_card",
+      "title": "VOICE DETECTED",
+      "confidence": 0.98
+    },
+    {
+      "sid": "voice_07_father_msg_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • FATHER & NEWBORN",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_07_father_msg_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • CHILDHOOD LESSONS",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_07_father_msg_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • TIMELESS FAMILY LOVE",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_07_father_msg_d",
+      "kind": "callout_card",
+      "title": "FATHER'S WORDS",
+      "confidence": 0.98
+    },
+    {
+      "sid": "voice_08_lessons_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • CARE FOR MOTHER",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_08_lessons_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • PURSUING DREAMS",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_08_lessons_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • TIME CANNOT ERASE LOVE",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_08_lessons_d",
+      "kind": "callout_card",
+      "title": "FINAL WORDS",
+      "confidence": 0.98
+    },
+    {
+      "sid": "voice_09_loop_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • TEAR ON SCREEN",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_09_loop_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • HEARTFELT CATHARSIS",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_09_loop_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • PEACE & HOPE AT DAWN",
+      "confidence": 0.94
+    },
+    {
+      "sid": "voice_09_loop_d",
+      "kind": "callout_card",
+      "title": "COMMUNITY REEL",
+      "confidence": 0.98
+    }
+  ],
+  "failed_exam": [
+    {
+      "sid": "failed_01_hook_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • TEST SCORES: ZERO",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_01_hook_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • LABELLED THE FAILURE",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_01_hook_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • ST. PETERS HIGH SCHOOL",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_01_hook_d",
+      "kind": "callout_card",
+      "title": "5 YEARS LATER",
+      "confidence": 0.98
+    },
+    {
+      "sid": "failed_02_mockery_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • CONSTANT SCOLDING",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_02_mockery_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • CLASSROOM MOCKERY",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_02_mockery_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • HEAD DOWN IN SHAME",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_02_mockery_d",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • ISOLATED CHILDHOOD",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_03_report_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • REPORT CARD: ALL Fs",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_03_report_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • PARENTAL DESPAIR",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_03_report_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • CRUMPLED PAPERS",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_03_report_d",
+      "kind": "callout_card",
+      "title": "EXAM RECORD",
+      "confidence": 0.98
+    },
+    {
+      "sid": "failed_04_midnight_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • MIDNIGHT CODING ROOM",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_04_midnight_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • ARCHITECTING SOFTWARE",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_04_midnight_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • SELF-TAUGHT MASTERY",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_04_midnight_d",
+      "kind": "callout_card",
+      "title": "CODE BASE",
+      "confidence": 0.98
+    },
+    {
+      "sid": "failed_05_board_fail_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • BOARD RESULTS POSTED",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_05_board_fail_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • LABELLED 'THE LOSER'",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_05_board_fail_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • UNWAVERING RESOLVE",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_05_board_fail_d",
+      "kind": "callout_card",
+      "title": "TOWN VERDICT",
+      "confidence": 0.98
+    },
+    {
+      "sid": "failed_06_exit_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • TECH HEADQUARTERS",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_06_exit_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • FRONT PAGE HEADLINE",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_06_exit_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • MULTI-MILLION SALE",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_06_exit_d",
+      "kind": "callout_card",
+      "title": "EXIT VALUATION",
+      "confidence": 0.98
+    },
+    {
+      "sid": "failed_07_ovation_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • GOLDEN JUBILEE GALA",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_07_ovation_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • 1200 PEOPLE AUDIENCE",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_07_ovation_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • STANDING OVATION",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_07_ovation_d",
+      "kind": "callout_card",
+      "title": "HONOR ROLL",
+      "confidence": 0.98
+    },
+    {
+      "sid": "failed_08_question_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • PRINCIPAL'S QUESTION",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_08_question_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • FORMER TEACHERS SEATED",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_08_question_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • RAHUL TAKING MICROPHONE",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_08_question_d",
+      "kind": "callout_card",
+      "title": "THE QUESTION",
+      "confidence": 0.98
+    },
+    {
+      "sid": "failed_09_punchline_a",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • DELIVERING PUNCHLINE",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_09_punchline_b",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • STUNNED INSPIRATION",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_09_punchline_c",
+      "kind": "real_photo",
+      "badge": "EVIDENCE • A LIFE TRANSFORMED",
+      "confidence": 0.94
+    },
+    {
+      "sid": "failed_09_punchline_d",
+      "kind": "callout_card",
+      "title": "ICONIC QUOTE",
+      "confidence": 0.98
+    }
+  ]
+}

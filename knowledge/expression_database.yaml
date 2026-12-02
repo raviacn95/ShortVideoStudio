@@ -1,0 +1,255 @@
+# Expression Database: 30+ Micro-Emotional States for Animated Storytelling
+# Codifies anatomical facial cues, eye dynamics, mouth shape, and body language.
+
+expressions:
+  curiosity_1:
+    category: "curiosity"
+    intensity: 3
+    brows: "slight asymmetrical arch, left brow raised 3mm"
+    eyes: "focused tracking gaze, pupils slightly widened"
+    mouth: "closed lips with relaxed corners, head tilted 8 degrees"
+    body: "stationary, neck slightly elongated towards focal point"
+    prompt_snippet: "curious head tilt, one raised eyebrow, intently studying object"
+
+  curiosity_2:
+    category: "curiosity"
+    intensity: 6
+    brows: "both brows elevated, smooth forehead"
+    eyes: "dilated pupils catching key light reflections, wide engaged gaze"
+    mouth: "lips parted slightly in anticipation"
+    body: "leaning forward 15 degrees, fingers hovering near subject"
+    prompt_snippet: "eyes wide with curiosity, lips parted in wonder, leaning in closely"
+
+  curiosity_3:
+    category: "curiosity"
+    intensity: 8
+    brows: "intense furrow in center of forehead with elevated outer peaks"
+    eyes: "deep squinting investigation, microscopic focus"
+    mouth: "pursed lips pressed in thought"
+    body: "holding breath, chin cupped or hand poised motionless"
+    prompt_snippet: "intense squint of disbelief, searching eyes, deeply perplexed expression"
+
+  shock_1:
+    category: "shock"
+    intensity: 5
+    brows: "sudden elevation of inner and outer brows"
+    eyes: "blinking frozen, upper eyelids retracted"
+    mouth: "jaw slightly slackened, teeth visible behind lower lip"
+    body: "instant pause in movement, spine straightening"
+    prompt_snippet: "sudden stunned pause, widened eyes, slack jaw"
+
+  shock_2:
+    category: "shock"
+    intensity: 8
+    brows: "fully raised brows creating horizontal forehead lines"
+    eyes: "eyes fully widened showing sclera (whites) above the iris, pupils constricted then rapidly dilating"
+    mouth: "mouth dropped open in a clear oval 'O' of astonishment"
+    body: "head recoiling backward, shoulders raised, chest frozen mid-breath"
+    prompt_snippet: "eyes wide in total shock showing whites above iris, mouth open in stunned O, head pulled back"
+
+  shock_3:
+    category: "shock"
+    intensity: 10
+    brows: "maximally pulled upward and together in agonizing disbelief"
+    eyes: "enormous dilated pupils, veins visible in sclera, glistening with shock moisture"
+    mouth: "trembling lower lip, teeth separated, silent gasp"
+    body: "hands flying up towards face or chest, violent shudder running through shoulders"
+    prompt_snippet: "paralyzing shock, trembling lower lip, dilated terrified pupils, clutching chest"
+
+  fear_1:
+    category: "fear"
+    intensity: 4
+    brows: "pulled flat and tense across brow bone"
+    eyes: "rapidly darting left and right, guarded gaze"
+    mouth: "lips pressed into a hard thin line"
+    body: "hunched shoulders, guarded defensive posture"
+    prompt_snippet: "apprehensive darting eyes, tense jaw, guarded nervous posture"
+
+  fear_2:
+    category: "fear"
+    intensity: 7
+    brows: "inner corners pulled sharply upward into triangle peaks"
+    eyes: "wide staring fear, glistening with cold moisture"
+    mouth: "corners pulled downward and back towards ears"
+    body: "cold sweat bead rolling down temple, trembling hands"
+    prompt_snippet: "sweat glistening on brow, trembling hands, wide fearful eyes, pale complexion"
+
+  fear_3:
+    category: "fear"
+    intensity: 10
+    brows: "severely contorted in panic"
+    eyes: "manic dilated stare, terrified vulnerability"
+    mouth: "open panting breath, visible tremors"
+    body: "shaking uncontrollably, back pressed flat against wall"
+    prompt_snippet: "paralyzing primal terror, gasping for air, shaking uncontrollably, petrified stare"
+
+  sadness_1:
+    category: "sadness"
+    intensity: 3
+    brows: "subtle droop at outer edges"
+    eyes: "heavy lower eyelids, unfocused downward stare"
+    mouth: "corners of lips downturned 2mm"
+    body: "slumped shoulders, head bowed"
+    prompt_snippet: "downcast melancholic eyes, downturned lips, heavy sorrowful posture"
+
+  sadness_2:
+    category: "sadness"
+    intensity: 6
+    brows: "inner corners lifted high in characteristic sorrow arch"
+    eyes: "glassy eyes brimming with unshed tears catching soft highlights"
+    mouth: "quivering lower lip, fighting to hold back crying"
+    body: "chest caved inward, chin pulled in toward throat"
+    prompt_snippet: "glassy eyes brimming with tears, quivering chin, heartbreaking sorrow"
+
+  sadness_3:
+    category: "sadness"
+    intensity: 9
+    brows: "deeply creased central sorrow knot"
+    eyes: "tears spilling over lower lids, red rimmed sclera"
+    mouth: "tightly compressed lips to prevent sobbing, trembling jaw"
+    body: "one hand pressed over face, solitary tear tracing cheek"
+    prompt_snippet: "single crystalline tear running down cheek, deep emotional pain, struggling not to break down"
+
+  crying_1:
+    category: "crying"
+    intensity: 7
+    brows: "creased in grief"
+    eyes: "squinted tight as tears stream down cheeks"
+    mouth: "open mouth catching ragged breaths"
+    body: "shoulders shaking rhythmically with silent sobs"
+    prompt_snippet: "streaming tears across cheeks, eyes squeezed shut in grief, trembling sobs"
+
+  crying_2:
+    category: "crying"
+    intensity: 9
+    brows: "knot of grief above nose bridge"
+    eyes: "red-rimmed eyes open to the light, wet lashes clustered"
+    mouth: "trembling parted lips whispering in disbelief"
+    body: "hands clutching an emotional object to chest"
+    prompt_snippet: "clutching object to chest, tears raining down face, overwhelmed with cathartic weeping"
+
+  crying_3:
+    category: "crying"
+    intensity: 10
+    brows: "softened sorrow resolving into profound tenderness"
+    eyes: "tears glistening in soft golden light, looking upward with reverence"
+    mouth: "tearful gentle smile breaking through grief"
+    body: "deep exhalation, tear-stained face bathed in warm dawn glow"
+    prompt_snippet: "bittersweet smile through streaming tears, looking up in cathartic emotional payoff, transcendent relief"
+
+  relief_1:
+    category: "relief"
+    intensity: 4
+    brows: "returning to natural resting plane"
+    eyes: "soft half-lidded blink, tension leaving the eye area"
+    mouth: "slow audible exhalation through pursed lips"
+    body: "shoulders visibly dropping 2 inches, spine relaxing"
+    prompt_snippet: "long exhale of relief, softened eyes, tension melting away"
+
+  relief_2:
+    category: "relief"
+    intensity: 7
+    brows: "soft relaxed curve"
+    eyes: "warm shining eyes crinkling at corners"
+    mouth: "subtle grateful smile playing on lips"
+    body: "hand instinctively placed over beating heart"
+    prompt_snippet: "hand over heart, grateful gentle smile, eyes shining with profound relief"
+
+  relief_3:
+    category: "relief"
+    intensity: 9
+    brows: "serene and smooth"
+    eyes: "closed eyes with a radiant inner glow"
+    mouth: "deep peaceful smile"
+    body: "head tilted back toward sky, arms opened loosely"
+    prompt_snippet: "serene peaceful face, head tilted back toward warm light, complete spiritual weight lifted"
+
+  joy_1:
+    category: "joy"
+    intensity: 4
+    brows: "relaxed, slightly elevated"
+    eyes: "crows feet crinkling at corners (Duchenne marker), bright pupils"
+    mouth: "warm upturned smile showing top row of teeth"
+    body: "upright buoyant posture"
+    prompt_snippet: "warm genuine smile, crinkling eye corners, affectionate happiness"
+
+  joy_2:
+    category: "joy"
+    intensity: 7
+    brows: "high playful arch"
+    eyes: "wide radiant eyes sparkling with pure delight"
+    mouth: "broad energetic laugh"
+    body: "animated hand gesture, leaning forward enthusiastically"
+    prompt_snippet: "radiant beaming smile, sparkling delighted eyes, lively animated laughter"
+
+  joy_3:
+    category: "joy"
+    intensity: 10
+    brows: "triumphant arch"
+    eyes: "golden glints in eyes, tears of joy welling at corners"
+    mouth: "unrestrained victory smile"
+    body: "chest puffed with pride, arms raised or fist clenched in triumph"
+    prompt_snippet: "triumphant tears of joy, huge victory smile, standing proud in radiant spotlight"
+
+  rage_1:
+    category: "rage"
+    intensity: 5
+    brows: "steep downward 'V' angle towards nose bridge"
+    eyes: "narrowed predatory slits, fixed unblinking stare"
+    mouth: "teeth clenched behind drawn-back lips"
+    body: "clenched fists, rigid squared shoulders"
+    prompt_snippet: "seething narrowed glare, clenched jaw muscles, rigid aggressive posture"
+
+  rage_2:
+    category: "rage"
+    intensity: 8
+    brows: "deeply knotting furrow above nose"
+    eyes: "dilated furious glare, flared nostrils"
+    mouth: "bared teeth in bitter snarling sneer"
+    body: "leaning aggressively forward, pointing finger"
+    prompt_snippet: "furious sneer, bared teeth, flared nostrils, veins pulsing on forehead"
+
+  rage_3:
+    category: "rage"
+    intensity: 10
+    brows: "explosive distortion"
+    eyes: "bloodshot furious stare"
+    mouth: "wide open roaring shout of outrage"
+    body: "violent throwing motion, slamming object in frustration"
+    prompt_snippet: "blinding rage, shouting in fury, throwing object violently into trash"
+
+  panic_1:
+    category: "panic"
+    intensity: 6
+    brows: "high trembling forehead lines"
+    eyes: "frenetic darting eyes scanning surroundings"
+    mouth: "parted panting lips, shallow breath"
+    body: "restless pacing, hands nervously clasping"
+    prompt_snippet: "frantic darting eyes, breathless panic, pacing back and forth"
+
+  panic_2:
+    category: "panic"
+    intensity: 9
+    brows: "creased in utter desperation"
+    eyes: "wild wide-eyed terror, pupils pulsing"
+    mouth: "gasping open mouth, pale lips"
+    body: "hands frantically tearing through belongings, digging through piles"
+    prompt_snippet: "wild manic panic, clasping head in disbelief, desperate frantic frenzy"
+
+  quiet_wisdom:
+    category: "wisdom"
+    intensity: 6
+    brows: "level, calm, dignified"
+    eyes: "deep knowing gaze looking straight down camera lens"
+    mouth: "subtle enigmatic smile of a person who has seen through life's illusions"
+    body: "perfect still dignity, hands resting quietly, unshakeable peace"
+    prompt_snippet: "deep knowing gaze into camera, serene enigmatic smile, timeless dignified peace"
+
+  intense_focus:
+    category: "focus"
+    intensity: 8
+    brows: "drawn together in sharp determination"
+    eyes: "lit by cold blue monitor glow, rapid scanning eye movement"
+    mouth: "tongue slightly resting against top lip, completely silent"
+    body: "hunched forward over glowing keyboard, fingers flying at lightning speed"
+    prompt_snippet: "intense determined focus, eyes illuminated by green and blue code monitor reflection, relentless drive"

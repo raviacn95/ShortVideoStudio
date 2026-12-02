@@ -2,6 +2,8 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { buildWordCues, writeAssFile, type CaptionCue } from './captions.js';
 import { ffmpegPath, probeDurationSeconds, runFfmpeg } from './ffmpeg.js';
+import { FINISH_A, FINISH_V, audioSeconds, run, type Config, type Shot } from './pipeline.js';
+import { kiteParams, RENDERER_VERSION, renderKite } from './renderer.js';
 import { parseScript, type Scene } from './script.js';
 import { synthesizeSpeech } from './tts.js';
 import { assPathForFfmpeg, createSceneBackground, ensureDir, projectPath } from './visuals.js';
@@ -25,6 +27,9 @@ export async function renderShortVideo(opts: RenderOptions): Promise<string> {
 
   const scenes = parseScript(opts.script, opts.targetDurationSec ?? 52);
   console.log(`Scenes: ${scenes.length} (hook + body + CTA)`);
+  if (/\bkite\b/i.test(opts.script)) {
+    return renderKiteVideo(opts, scenes, voice, workDir);
+  }
 
   const sceneFiles: string[] = [];
   const allCues: CaptionCue[] = [];
@@ -120,6 +125,7 @@ export async function renderShortVideo(opts: RenderOptions): Promise<string> {
     runFfmpeg(
       [
         '-i', stitched,
+        '-vf', FINISH_V, '-af', FINISH_A,
         '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p',
         '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart',
         '-y', output,
@@ -130,6 +136,47 @@ export async function renderShortVideo(opts: RenderOptions): Promise<string> {
 
   console.log(`\nDone: ${output}`);
   console.log(`Resolution: 1080x1920 | H.264/AAC | ~${totalDur.toFixed(0)}s`);
+  return output;
+}
+
+async function renderKiteVideo(opts: RenderOptions, scenes: Scene[], voice: string, workDir: string): Promise<string> {
+  const shots: Shot[] = [];
+  const allCues: CaptionCue[] = [];
+  let timeline = 0;
+  const pad = 0.1;
+  for (const scene of scenes) {
+    const audio = path.join(workDir, `scene-${scene.index}.mp3`);
+    console.log(`[${scene.index + 1}/${scenes.length}] TTS: ${scene.text.slice(0, 60)}...`);
+    synthesizeSpeech(scene.text, audio, voice);
+    const duration = audioSeconds(audio) + pad;
+    shots.push({
+      id: `scene-${scene.index}`,
+      line: scene.text,
+      audio,
+      seed: 424242 + scene.index,
+      params: kiteParams(scene.text),
+    });
+    const cues = buildWordCues(scene.text, timeline, timeline + duration, scene.role === 'hook' || scene.role === 'cta');
+    if (scene.role === 'cta') cues.forEach((c) => (c.emphasis = true));
+    allCues.push(...cues);
+    timeline += duration;
+  }
+  const stitched = path.join(workDir, 'stitched.mp4');
+  const cfg: Config = { width: 1080, height: 1920, fps: 30, workDir, out: stitched, pad };
+  await run(shots, cfg, renderKite, RENDERER_VERSION);
+  const ass = path.join(workDir, 'captions.ass');
+  writeAssFile(allCues, ass);
+  const captioned = path.join(workDir, 'captioned.mp4');
+  runFfmpeg(
+    ['-i', stitched, '-vf', `ass='${assPathForFfmpeg(ass)}'`, '-c:a', 'copy', '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p', '-y', captioned],
+    'captions',
+  );
+  const totalDur = probeDurationSeconds(captioned);
+  const music = resolveMusicPath(opts.musicPath, opts.musicMood ?? 'upbeat', opts.script.slice(0, 80));
+  const output = path.resolve(opts.output);
+  if (music && fs.existsSync(music)) mixMusic(captioned, music, output, totalDur);
+  else runFfmpeg(['-i', captioned, '-c', 'copy', '-movflags', '+faststart', '-y', output], 'final copy');
+  console.log(`\nDone: ${output}`);
   return output;
 }
 

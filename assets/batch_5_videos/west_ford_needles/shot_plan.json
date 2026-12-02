@@ -1,0 +1,114 @@
+[
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\west_ford_needles\\motion_graphic_01.mp4",
+    "dur": 4.88,
+    "license": "procedural",
+    "beat": "hook"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\batch_5_videos\\west_ford_needles\\pd_photos\\pd_01.jpg",
+    "dur": 4.88,
+    "license": "public_domain",
+    "beat": "hook"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\west_ford_needles\\motion_graphic_02.mp4",
+    "dur": 4.88,
+    "license": "procedural",
+    "beat": "hook"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\batch_5_videos\\west_ford_needles\\pd_photos\\pd_02.jpg",
+    "dur": 4.88,
+    "license": "public_domain",
+    "beat": "hook"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\west_ford_needles\\motion_graphic_03.mp4",
+    "dur": 4.88,
+    "license": "procedural",
+    "beat": "hook"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\batch_5_videos\\west_ford_needles\\photos\\atlas_agena_launch.jpg",
+    "dur": 4.88,
+    "license": "public_domain",
+    "beat": "hook"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\west_ford_needles\\motion_graphic_04.mp4",
+    "dur": 4.88,
+    "license": "procedural",
+    "beat": "setup"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\west_ford_needles\\motion_graphic_05.mp4",
+    "dur": 4.88,
+    "license": "procedural",
+    "beat": "setup"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\west_ford_needles\\motion_graphic_06.mp4",
+    "dur": 4.88,
+    "license": "procedural",
+    "beat": "setup"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\west_ford_needles\\motion_graphic_07.mp4",
+    "dur": 4.88,
+    "license": "procedural",
+    "beat": "tension"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\west_ford_needles\\motion_graphic_08.mp4",
+    "dur": 4.88,
+    "license": "procedural",
+    "beat": "tension"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\west_ford_needles\\motion_graphic_09.mp4",
+    "dur": 4.88,
+    "license": "procedural",
+    "beat": "turn"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\west_ford_needles\\motion_graphic_10.mp4",
+    "dur": 4.88,
+    "license": "procedural",
+    "beat": "turn"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\west_ford_needles\\motion_graphic_01.mp4",
+    "dur": 4.88,
+    "license": "procedural",
+    "beat": "turn"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\west_ford_needles\\motion_graphic_02.mp4",
+    "dur": 4.88,
+    "license": "procedural",
+    "beat": "payoff_loop"
+  },
+  {
+    "type": "graphic",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\output\\build_5_78s\\west_ford_needles\\motion_graphic_03.mp4",
+    "dur": 4.8,
+    "license": "procedural",
+    "beat": "payoff_loop"
+  }
+]

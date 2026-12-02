@@ -1,0 +1,39 @@
+retention_rules:
+  hook:
+    max_duration_seconds: 1.5
+    visual_rule: "open_on_most_provocative_frame"
+    text_rule: "simultaneous_keyword_slam"
+    banned_elements: ["logos", "channel_stingers", "slow_fades", "intro_greetings"]
+    audio_rule: "punchy_counter_intuitive_premise"
+
+  pattern_interrupt:
+    frequency_seconds_min: 4.5
+    frequency_seconds_max: 7.0
+    allowed_types:
+      - "punch_zoom_0_3s"
+      - "camera_direction_flip"
+      - "color_flash_invert"
+      - "sfx_whoosh_riser"
+      - "full_screen_number_slam"
+
+  loop_ending:
+    target_metric: "replays_and_completion_rate"
+    structure: "syntactic_bridge_to_hook"
+    rules:
+      - "no dead air after final word"
+      - "terminal line must resolve into the subject of beat 1"
+      - "audio cuts on the exact resolving syllable"
+
+  rhythm_by_topic:
+    engineering:
+      avg_cut_seconds: 4.2
+      interrupt_style: "schematic_burst_and_punch"
+      evidence_ratio: 0.35
+    science_biology:
+      avg_cut_seconds: 3.8
+      interrupt_style: "macro_zoom_and_energy_glow"
+      evidence_ratio: 0.30
+    aviation:
+      avg_cut_seconds: 4.5
+      interrupt_style: "cockpit_hud_and_force_arrows"
+      evidence_ratio: 0.35

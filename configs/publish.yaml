@@ -1,0 +1,20 @@
+login: instagram
+api_version_instagram: v25.0
+api_version_facebook: v26.0
+host_instagram: https://graph.instagram.com
+host_facebook: https://graph.facebook.com
+upload_host: https://rupload.facebook.com
+max_posts_per_day: 2
+share_to_feed: true
+first_comment: true
+first_comment_text: ""
+ai_label: true
+poll_interval_s: 60
+poll_timeout_s: 300
+timezone: Asia/Kolkata
+best_times: ["12:30", "19:30"]
+storage:
+  endpoint: ""
+  bucket: ""
+  region: auto
+  presign_seconds: 7200

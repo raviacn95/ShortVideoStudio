@@ -1,0 +1,86 @@
+---
+description: VideoStudio project rules
+alwaysApply: true
+---
+
+# Token discipline
+- Think briefly. Plan in max 5 bullets, then write code.
+- Edit with minimal diffs. Never reprint unchanged files.
+- Read only the files you need (use exact paths). Never scan the whole repo or node_modules/models.
+- No docs, READMEs, or summaries unless I ask. Final message: max 5 lines.
+- Run the dry-run test after each stage. Fix errors without asking.
+- Cache every stage output to disk; skip stages whose output exists (checkpoint resume).
+
+# Architecture
+- Python 3.11 core, FFmpeg for media, YAML config, SQLite for job state. Optional Node/Remotion for motion graphics.
+- Folder layout:
+  /studio/{story,voice,visuals,avatar,assemble,qa,publish,analytics}
+  /adapters   (one thin wrapper per external repo, same interface)
+  /vendor     (git submodules of external repos)
+  /configs/{brand.yaml,series.yaml,pipeline.yaml}
+  /jobs/<job_id>/{script.json,lyrics.json,audio/,clips/,final.mp4,report.json}
+- Every stage implements: run(job) -> artifacts, with idempotent retries, timeouts, backoff.
+- Provider interface per stage so a model or repo can be swapped by editing pipeline.yaml only.
+- Flags: --dry-run (no GPU, no posting), --stage <name>, --resume, --budget <gpu_minutes>.
+
+# Repos to reuse (verify license + maintenance on GitHub before adding; skip if non-commercial and I plan to earn)
+- Short-video assembly: MoneyPrinterTurbo, short-video-maker, ShortGPT
+- Long-to-short clipping: FunClip, AI-Youtube-Shorts-Generator
+- Video generation: Wan2.1/2.2, LTX-Video, HunyuanVideo, AnimateDiff (via diffusers or ComfyUI)
+- Talking head / lip-sync: Wav2Lip, SadTalker, Duix-Avatar, InfiniteTalk
+- Voice clone + TTS: evaluate XTTS-style, OpenVoice, F5-TTS, GPT-SoVITS (pick one by license + quality)
+- Song/lyrics audio: evaluate open music-generation and singing-voice repos; keep optional
+- Captions: Whisper / faster-whisper (word-level timestamps)
+- Posting/scheduling: Postiz (self-hosted) OR direct Instagram Graph API
+For each adapter: pin commit hash, note license in /vendor/LICENSES.md.
+
+# Story + structure (non-negotiable quality bar)
+- Input: niche, audience, goal, tone from series.yaml. Keep a "series bible": recurring characters, look, voice, catchphrases, so episodes stay consistent.
+- Script JSON schema: hook (first 1.5s), beats[] (each: line, visual prompt, camera, duration, emotion), twist/payoff, CTA, caption, hashtags[], cover_text.
+- Structure for 20-45s: Hook -> Tension -> Escalation -> Payoff -> CTA (loop-friendly ending).
+- Generate 3 hook variants, auto-pick best by a rubric (curiosity, clarity, <12 words).
+- Lyrics mode: original lyrics only. Schema: theme, verse/chorus/bridge, rhyme scheme, syllable count per line matched to tempo. Never imitate or quote existing copyrighted songs.
+- Reading level simple, one idea per scene, no scene shorter than 1.2s or longer than 4s.
+
+# Graphics quality bar
+- 1080x1920, 30fps, H.264, loudness -14 LUFS, safe zones for UI (keep text 150px from top/bottom, 60px sides).
+- Brand kit in brand.yaml: palette (max 4), 2 fonts, logo, caption style.
+- Kinetic captions from word timestamps (highlight active word, max 2 lines, 3-5 words per beat).
+- Visual consistency: fixed style prompt + seed + negative prompt per series; reuse character reference images.
+- Upscale/denoise final clips; add subtle grain, color grade LUT, smooth cuts (0.15s), whoosh/impact SFX on beat changes.
+- Auto-generate cover frame with title text.
+- Ducking: music at -22 dB under voice.
+
+# Voice and video clone (consent required)
+- Clone ONLY my own voice/face, or people who gave written consent stored in /consents/<name>.pdf. Refuse to run otherwise.
+- No impersonation of real or public figures. No fake endorsements.
+- Add an "AI-generated" label in caption and use Instagram's AI-content label setting where the API allows.
+- Voice profile: 30-120s clean reference audio, noise removal, store embedding in /voice/profiles/.
+- Lip-sync only on avatars with consent; add invisible metadata tag (C2PA if available) in output.
+
+# QA gate (block publish if any fails)
+- Duration 15-60s, resolution/fps correct, audio loudness in range, no silence >0.8s.
+- Captions match audio (WER < 8%).
+- Frame checks: faces not distorted, text not clipped, no black frames.
+- Safety/copyright check: no copyrighted music or footage, no real-person likeness without consent, no claims that are false or medical/financial advice.
+- Produce report.json with pass/fail per check. Fail -> auto-regenerate the failing stage once, then flag for me.
+
+# Instagram publishing
+- Use official Instagram Graph API content publishing (Business/Creator account), Reels via media container -> publish. Never use password-login or private-API bots.
+- Secrets only in .env (never committed). Token refresh job. Respect rate limits; max posts/day from config.
+- Features: schedule queue, best-time slots, caption + hashtags + cover, first-comment, retry with backoff, dry-run that validates but does not post.
+- Optional cross-post to YouTube Shorts via official API.
+
+# Analytics + growth loop
+- Pull reach, plays, watch time, shares, saves per post. Store in SQLite.
+- Weekly job: rank hooks/topics/times by performance; feed top patterns back into story prompts.
+- Content calendar generator: 7 days, 3 pillars, mix of series episodes and trend-based topics.
+
+# Hardware
+- Default to free GPU (Colab/Kaggle) or local GPU via a "remote runner" adapter; CPU-only dry-run must always work.
+- Quantized/low-VRAM settings by default; expose --quality {draft,final}. Draft = low-res fast preview, final = full render.
+
+# Coding rules
+- Type hints, small functions, structured logging, no print debugging, config over constants.
+- Tests: one dry-run smoke test per stage only.
+- Never commit model weights or API keys.

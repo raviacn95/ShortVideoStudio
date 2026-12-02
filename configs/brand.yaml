@@ -1,0 +1,40 @@
+name: VideoStudio
+handle: "@yourhandle"
+disclosure: "AI-generated"
+
+palette: ["#0F0F14", "#FFFFFF", "#FFD400", "#FF3D7F"]
+
+fonts:
+  heading: {family: Montserrat ExtraBold, file: assets/fonts/Montserrat-ExtraBold.ttf}
+  body: {family: Inter SemiBold, file: assets/fonts/Inter-SemiBold.ttf}
+
+logo: assets/brand/logo.png
+
+captions:
+  font: heading
+  size: 72
+  color: "#FFFFFF"
+  highlight: "#FFD400"
+  stroke: "#0F0F14"
+  stroke_width: 8
+  shadow: 3
+  fade_ms: 160
+  contrast_min: 4.5
+  max_lines: 2
+  words_min: 3
+  words_max: 5
+
+safe_zone: {top: 150, bottom: 150, sides: 60}
+
+look:
+  lut: null
+  grain: 0.04
+  transition_s: 0.15
+  sfx: {whoosh: null, impact: null}
+
+cover:
+  font: heading
+  size: 110
+
+music:
+  manifest: assets/music/manifest.json

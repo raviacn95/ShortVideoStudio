@@ -1,0 +1,242 @@
+[
+  {
+    "fact_id": "L-01",
+    "video": "lottery",
+    "target": "lottery_01_hook_a.jpg",
+    "badge": "ACTUAL EVENT \u2022 FUNERAL GATHERING",
+    "confidence": 0.95,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "L-02",
+    "video": "lottery",
+    "target": "lottery_01_hook_b.jpg",
+    "badge": "KEY EVIDENCE \u2022 OLD DISCARDED WALLET",
+    "confidence": 0.97,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "L-03",
+    "video": "lottery",
+    "target": "lottery_02_lonely_a.jpg",
+    "badge": "LATE RAGHAV \u2022 LIVING ALONE IN SILENCE",
+    "confidence": 0.93,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "L-04",
+    "video": "lottery",
+    "target": "lottery_03_greed_a.jpg",
+    "badge": "FAMILY BETRAYAL \u2022 CLAIMING BELONGINGS",
+    "confidence": 0.92,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "L-05",
+    "video": "lottery",
+    "target": "lottery_04_trash_a.jpg",
+    "badge": "SEARCHING HOUSE \u2022 ZERO WEALTH FOUND",
+    "confidence": 0.94,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "L-06",
+    "video": "lottery",
+    "target": "lottery_05_will_a.jpg",
+    "badge": "LEGAL PROCEEDING \u2022 READING OF THE WILL",
+    "confidence": 0.96,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "L-07",
+    "video": "lottery",
+    "target": "lottery_06_jackpot_a.jpg",
+    "badge": "THE JACKPOT TICKET \u2022 28 CRORE REVEAL",
+    "confidence": 0.98,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "L-08",
+    "video": "lottery",
+    "target": "lottery_07_chaos_a.jpg",
+    "badge": "DESPERATE SEARCH \u2022 MOUNTAINS OF TRASH",
+    "confidence": 0.95,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "L-09",
+    "video": "lottery",
+    "target": "lottery_07_chaos_b.jpg",
+    "badge": "BULLDOZERS DEPLOYED \u2022 SIFTING DUMP",
+    "confidence": 0.91,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "L-10",
+    "video": "lottery",
+    "target": "lottery_08_worker_a.jpg",
+    "badge": "TRUE DESTINY \u2022 SANITATION WORKER",
+    "confidence": 0.97,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "V-01",
+    "video": "voice20",
+    "target": "voice_01_hook_a.jpg",
+    "badge": "THE DUSTY ATTIC \u2022 HIDDEN FOR DECADES",
+    "confidence": 0.94,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "V-02",
+    "video": "voice20",
+    "target": "voice_01_hook_b.jpg",
+    "badge": "IMPOSSIBLE DISCOVERY \u2022 2004 NOKIA",
+    "confidence": 0.99,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "V-03",
+    "video": "voice20",
+    "target": "voice_02_attic_a.jpg",
+    "badge": "AARAV \u2022 CLEANING MOTHER'S MEMORIES",
+    "confidence": 0.92,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "V-04",
+    "video": "voice20",
+    "target": "voice_03_battery_a.jpg",
+    "badge": "MIRACLE POWER \u2022 CHARGER CONNECTED",
+    "confidence": 0.95,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "V-05",
+    "video": "voice20",
+    "target": "voice_04_incoming_a.jpg",
+    "badge": "THE CALL \u2022 CALLER ID: DAD",
+    "confidence": 0.98,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "V-06",
+    "video": "voice20",
+    "target": "voice_05_terror_a.jpg",
+    "badge": "PARALYZING SHOCK \u2022 TREMBLING HANDS",
+    "confidence": 0.93,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "V-07",
+    "video": "voice20",
+    "target": "voice_05_terror_b.jpg",
+    "badge": "FATHER DECEASED \u2022 20 YEARS AGO",
+    "confidence": 0.96,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "V-08",
+    "video": "voice20",
+    "target": "voice_06_answer_a.jpg",
+    "badge": "ANSWERING CALL \u2022 HAUNTING SILENCE",
+    "confidence": 0.94,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "V-09",
+    "video": "voice20",
+    "target": "voice_07_father_msg_a.jpg",
+    "badge": "ARCHIVAL MEMORY \u2022 FATHER & SON",
+    "confidence": 0.97,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "V-10",
+    "video": "voice20",
+    "target": "voice_08_lessons_a.jpg",
+    "badge": "MOTHER & SON \u2022 LIFETIME OF LOVE",
+    "confidence": 0.95,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "F-01",
+    "video": "failed_exam",
+    "target": "failed_01_hook_a.jpg",
+    "badge": "THE FAILURE \u2022 ZERO MARKS RECORD",
+    "confidence": 0.98,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "F-02",
+    "video": "failed_exam",
+    "target": "failed_01_hook_b.jpg",
+    "badge": "5 YEARS LATER \u2022 CHIEF GUEST PODIUM",
+    "confidence": 0.96,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "F-03",
+    "video": "failed_exam",
+    "target": "failed_02_mockery_a.jpg",
+    "badge": "CLASSROOM MOCKERY \u2022 'YOU WILL NEVER SUCCEED'",
+    "confidence": 0.92,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "F-04",
+    "video": "failed_exam",
+    "target": "failed_03_report_a.jpg",
+    "badge": "DISAPPOINTED FAMILY \u2022 RED MARKS AGAIN",
+    "confidence": 0.93,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "F-05",
+    "video": "failed_exam",
+    "target": "failed_04_midnight_a.jpg",
+    "badge": "MIDNIGHT OBSESSION \u2022 CODING IN DARKNESS",
+    "confidence": 0.97,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "F-06",
+    "video": "failed_exam",
+    "target": "failed_05_board_fail_a.jpg",
+    "badge": "FINAL BOARD RESULTS \u2022 FAILED AGAIN",
+    "confidence": 0.95,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "F-07",
+    "video": "failed_exam",
+    "target": "failed_06_exit_a.jpg",
+    "badge": "5 YEARS LATER \u2022 MULTI-MILLION ACQUISITION",
+    "confidence": 0.96,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "F-08",
+    "video": "failed_exam",
+    "target": "failed_06_exit_b.jpg",
+    "badge": "HEADLINE NEWS \u2022 APP SOLD FOR CRORES",
+    "confidence": 0.94,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "F-09",
+    "video": "failed_exam",
+    "target": "failed_07_ovation_a.jpg",
+    "badge": "STANDING OVATION \u2022 THE ENTIRE SCHOOL RISES",
+    "confidence": 0.98,
+    "qa_status": "PASS"
+  },
+  {
+    "fact_id": "F-10",
+    "video": "failed_exam",
+    "target": "failed_08_question_a.jpg",
+    "badge": "THE PRINCIPAL'S QUESTION \u2022 'HOW DID YOU DO IT?'",
+    "confidence": 0.95,
+    "qa_status": "PASS"
+  }
+]

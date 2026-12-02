@@ -1,0 +1,31 @@
+next_viral_production_queue:
+  - id: "story_04_locker"
+    title: "The Last Letter In The Bank Locker"
+    hook: "The locker was empty. Except for one envelope."
+    theme: "Inheritance mystery, hidden family sacrifice"
+    estimated_viral_score: 9.6
+
+  - id: "story_05_missing30"
+    title: "The Man Missing For 30 Years"
+    hook: "A village thought he was dead. Then someone saw him on TV."
+    theme: "Disappearance, mistaken identity, emotional reunion"
+    estimated_viral_score: 9.7
+
+  - id: "story_06_soldier"
+    title: "The Soldier's Final Delivery"
+    hook: "Twenty years after his death... a package finally arrived."
+    theme: "Patriotism, wartime promise, delayed gratitude"
+    estimated_viral_score: 9.8
+
+  - id: "story_07_wrong_number"
+    title: "The Wrong Number"
+    hook: "She texted the wrong person. It changed her life forever."
+    theme: "Serendipity, loneliness, lifesaver connection"
+    estimated_viral_score: 9.4
+
+  - id: "story_08_ticket_collector"
+    title: "The Ticket Collector's Secret"
+    hook: "For 40 years, he bought the same train ticket."
+    reveal: "It was the route where he last saw his wife."
+    theme: "Eternal love, silent tragedy, devotion"
+    estimated_viral_score: 9.9

@@ -1,0 +1,316 @@
+[
+  {
+    "type": "graphic",
+    "src": "apollo13_schematic_01",
+    "dur": 1.0,
+    "license": "procedural",
+    "beat": "hook",
+    "beat_idx": 0,
+    "scene_idx": 0,
+    "credit_override": "NASA Johnson Space Center Public Domain"
+  },
+  {
+    "type": "video_clip",
+    "is_split_hook": true,
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\clips\\clip_apollo_stage_sep.mp4",
+    "photo_src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\press_photos\\nasa_02_damaged_sm_alt.jpg",
+    "dur": 1.39,
+    "license": "public_domain",
+    "attribution": "NASA Public Domain (Apollo 4 / AS13-58-8473)",
+    "beat": "hook",
+    "beat_idx": 0,
+    "emotion": "space_crisis",
+    "seek_s": 0.4,
+    "badge": "B-ROLL \u2022 APOLLO STAGE VS WRECK"
+  },
+  {
+    "type": "video_clip",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\clips\\clip_apollo_stage_sep.mp4",
+    "dur": 1.48,
+    "license": "public_domain",
+    "attribution": "NASA Scientific Visualization Studio / Apollo Archive",
+    "beat": "hook",
+    "beat_idx": 0,
+    "emotion": "space_crisis",
+    "seek_s": 0.2,
+    "badge": "B-ROLL \u2022 APOLLO STAGE SEPARATION"
+  },
+  {
+    "type": "video_clip",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\clips\\clip_apollo13_earthrise.mp4",
+    "dur": 1.99,
+    "license": "public_domain",
+    "attribution": "NASA Scientific Visualization Studio / Apollo Archive",
+    "beat": "hook",
+    "beat_idx": 0,
+    "emotion": "cosmic_awe",
+    "seek_s": 0.2,
+    "badge": "ILLUSTRATION \u2022 321,860 KM FROM EARTH"
+  },
+  {
+    "type": "photo",
+    "photo_name": "nasa_03_mailbox_lm.jpg",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\press_photos\\nasa_03_mailbox_lm.jpg",
+    "dur": 3.82,
+    "license": "public_domain",
+    "beat": "hook",
+    "beat_idx": 0,
+    "attribution": "NASA / Wikimedia Commons (Apollo_13_LM_with_Mailbox.jpg: created by NASA\nderivative work: LAW (talk))"
+  },
+  {
+    "type": "photo",
+    "photo_name": "nasa_07_launch_saturn5.jpg",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\press_photos\\nasa_07_launch_saturn5.jpg",
+    "dur": 4.19,
+    "license": "public_domain",
+    "beat": "setup",
+    "beat_idx": 1,
+    "attribution": "NASA / Wikimedia Commons (NASA)"
+  },
+  {
+    "type": "photo",
+    "photo_name": "nasa_11_crew_portrait.jpg",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\press_photos\\nasa_11_crew_portrait.jpg",
+    "dur": 4.27,
+    "license": "public_domain",
+    "beat": "setup",
+    "beat_idx": 1,
+    "attribution": "NASA / Wikimedia Commons (NASA)"
+  },
+  {
+    "type": "graphic",
+    "src": "apollo13_schematic_02",
+    "dur": 4.57,
+    "license": "procedural",
+    "beat": "setup",
+    "beat_idx": 2,
+    "scene_idx": 1,
+    "credit_override": "NASA Johnson Space Center Public Domain"
+  },
+  {
+    "type": "photo",
+    "photo_name": "nasa_02_damaged_sm_alt.jpg",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\press_photos\\nasa_02_damaged_sm_alt.jpg",
+    "dur": 4.43,
+    "license": "public_domain",
+    "beat": "setup",
+    "beat_idx": 2,
+    "attribution": "NASA / Wikimedia Commons (Project Apollo Archive)"
+  },
+  {
+    "type": "photo",
+    "photo_name": "nasa_06_lm_undocking.jpg",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\press_photos\\nasa_06_lm_undocking.jpg",
+    "dur": 4.32,
+    "license": "public_domain",
+    "beat": "tension",
+    "beat_idx": 3,
+    "attribution": "NASA / Wikimedia Commons (Project Apollo Archive)"
+  },
+  {
+    "type": "photo",
+    "photo_name": "nasa_05_lm_aquarius.jpg",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\nasa_05_lm_aquarius_1f18016c88231084_hd.jpg",
+    "dur": 4.4,
+    "license": "public_domain",
+    "beat": "tension",
+    "beat_idx": 3,
+    "attribution": "NASA / Wikimedia Commons (NASA)"
+  },
+  {
+    "type": "graphic",
+    "src": "apollo13_schematic_03",
+    "dur": 4.49,
+    "license": "procedural",
+    "beat": "tension",
+    "beat_idx": 4,
+    "scene_idx": 2,
+    "credit_override": "NASA Johnson Space Center Public Domain"
+  },
+  {
+    "type": "photo",
+    "photo_name": "nasa_13_earth_space.jpg",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\press_photos\\nasa_13_earth_space.jpg",
+    "dur": 4.58,
+    "license": "public_domain",
+    "beat": "tension",
+    "beat_idx": 4,
+    "attribution": "NASA / Wikimedia Commons (National Aeronautics and Space Administration. Lyndon B. Johnson Space Center. 2/17/1973)"
+  },
+  {
+    "type": "graphic",
+    "src": "apollo13_schematic_04",
+    "dur": 4.25,
+    "license": "procedural",
+    "beat": "tension",
+    "beat_idx": 5,
+    "scene_idx": 3,
+    "credit_override": "NASA Johnson Space Center Public Domain"
+  },
+  {
+    "type": "photo",
+    "photo_name": "nasa_12_moon_farside.jpg",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\press_photos\\nasa_12_moon_farside.jpg",
+    "dur": 3.94,
+    "license": "public_domain",
+    "beat": "tension",
+    "beat_idx": 5,
+    "attribution": "NASA / Wikimedia Commons (National Aeronautics and Space Administration. Lyndon B. Johnson Space Center. 2/17/1973)"
+  },
+  {
+    "type": "graphic",
+    "src": "apollo13_schematic_05",
+    "dur": 4.06,
+    "license": "procedural",
+    "beat": "turn",
+    "beat_idx": 6,
+    "scene_idx": 4,
+    "credit_override": "NASA Johnson Space Center Public Domain"
+  },
+  {
+    "type": "photo",
+    "photo_name": "nasa_05_lm_aquarius.jpg",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\nasa_05_lm_aquarius_1f18016c88231084_hd.jpg",
+    "dur": 4.42,
+    "license": "public_domain",
+    "beat": "turn",
+    "beat_idx": 6,
+    "attribution": "NASA / Wikimedia Commons (NASA)"
+  },
+  {
+    "type": "photo",
+    "photo_name": "nasa_03_mailbox_lm.jpg",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\press_photos\\nasa_03_mailbox_lm.jpg",
+    "dur": 3.29,
+    "license": "public_domain",
+    "beat": "turn",
+    "beat_idx": 7,
+    "attribution": "NASA / Wikimedia Commons (Apollo_13_LM_with_Mailbox.jpg: created by NASA\nderivative work: LAW (talk))"
+  },
+  {
+    "type": "graphic",
+    "src": "apollo13_schematic_06",
+    "dur": 3.35,
+    "license": "procedural",
+    "beat": "turn",
+    "beat_idx": 7,
+    "scene_idx": 5,
+    "credit_override": "NASA Johnson Space Center Public Domain"
+  },
+  {
+    "type": "photo",
+    "photo_name": "nasa_04_swigert_mailbox.jpg",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\press_photos\\nasa_04_swigert_mailbox.jpg",
+    "dur": 3.23,
+    "license": "public_domain",
+    "beat": "turn",
+    "beat_idx": 7,
+    "attribution": "NASA / Wikimedia Commons (NASA / Fred W. Haise, Jr.)"
+  },
+  {
+    "type": "video_clip",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\clips\\clip_apollo13_moon_flyover.mp4",
+    "dur": 2.68,
+    "license": "public_domain",
+    "attribution": "NASA Scientific Visualization Studio / Apollo Archive",
+    "beat": "turn",
+    "beat_idx": 8,
+    "emotion": "cosmic_awe",
+    "seek_s": 0.2,
+    "badge": "ILLUSTRATION \u2022 LUNAR FAR SIDE"
+  },
+  {
+    "type": "graphic",
+    "src": "apollo13_schematic_07",
+    "dur": 2.81,
+    "license": "procedural",
+    "beat": "turn",
+    "beat_idx": 8,
+    "scene_idx": 6,
+    "credit_override": "NASA Johnson Space Center Public Domain"
+  },
+  {
+    "type": "video_clip",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\clips\\clip_apollo13_earthrise.mp4",
+    "dur": 2.73,
+    "license": "public_domain",
+    "attribution": "NASA Scientific Visualization Studio / Apollo Archive",
+    "beat": "turn",
+    "beat_idx": 8,
+    "emotion": "cosmic_awe",
+    "seek_s": 0.2,
+    "badge": "ILLUSTRATION \u2022 EARTH FROM 321,860 KM"
+  },
+  {
+    "type": "video_clip",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\clips\\clip_apollo13_moon_craters.mp4",
+    "dur": 2.96,
+    "license": "public_domain",
+    "attribution": "NASA Scientific Visualization Studio / Apollo Archive",
+    "beat": "payoff_loop",
+    "beat_idx": 9,
+    "emotion": "cosmic_awe",
+    "seek_s": 0.2,
+    "badge": "ARCHIVE \u2022 LUNAR RETURN TRAJECTORY"
+  },
+  {
+    "type": "photo",
+    "photo_name": "nasa_14_reentry_earth.jpg",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\nasa_14_reentry_earth_6a4de05f5aead10f_hd.jpg",
+    "dur": 3.01,
+    "license": "public_domain",
+    "beat": "payoff_loop",
+    "beat_idx": 9,
+    "attribution": "NASA / Wikimedia Commons (National Museum of the U.S. Navy)"
+  },
+  {
+    "type": "graphic",
+    "src": "apollo13_schematic_08",
+    "dur": 3.03,
+    "license": "procedural",
+    "beat": "payoff_loop",
+    "beat_idx": 9,
+    "scene_idx": 7,
+    "credit_override": "NASA Johnson Space Center Public Domain"
+  },
+  {
+    "type": "photo",
+    "photo_name": "nasa_09_splashdown_chutes.jpg",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\press_photos\\nasa_09_splashdown_chutes.jpg",
+    "dur": 3.34,
+    "license": "public_domain",
+    "beat": "payoff_loop",
+    "beat_idx": 10,
+    "attribution": "NASA / Wikimedia Commons (NASA Johnson Space Center)"
+  },
+  {
+    "type": "photo",
+    "photo_name": "nasa_10_recovery_ship.jpg",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\apollo13_survival\\press_photos\\nasa_10_recovery_ship.jpg",
+    "dur": 3.37,
+    "license": "public_domain",
+    "beat": "payoff_loop",
+    "beat_idx": 10,
+    "attribution": "NASA / Wikimedia Commons (NASA Johnson Space Center)"
+  },
+  {
+    "type": "photo",
+    "photo_name": "nasa_08_mission_control.jpg",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\nasa_08_mission_control_73c8445bb4939044_hd.jpg",
+    "dur": 3.25,
+    "license": "public_domain",
+    "beat": "payoff_loop",
+    "beat_idx": 10,
+    "attribution": "NASA / Wikimedia Commons (NASA)"
+  },
+  {
+    "type": "graphic",
+    "src": "apollo13_schematic_09",
+    "dur": 1.35,
+    "license": "procedural",
+    "beat": "payoff_loop",
+    "beat_idx": 10,
+    "scene_idx": 8,
+    "credit_override": "NASA Johnson Space Center Public Domain"
+  }
+]

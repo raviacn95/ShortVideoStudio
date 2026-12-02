@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "code-grounding-engine": {
+      "command": "python",
+      "args": [
+        "/ABSOLUTE/PATH/TO/code-grounding-mcp/grounding_mcp.py"
+      ]
+    }
+  }
+}

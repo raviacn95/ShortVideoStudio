@@ -1,0 +1,31 @@
+{
+  "project-memory-lifecycle": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python ../scripts/memory_hook.py session-start",
+        "timeout": 5
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ../scripts/memory_hook.py post-tool",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python ../scripts/memory_hook.py stop",
+        "timeout": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,185 @@
+default_series: job-hunt-hacks
+
+series:
+  cute-baby:
+    title: "Tiny Chaos"
+    niche: cute baby shorts
+    audience: parents and anyone who saves baby videos
+    goal: watch-through, shares, follows
+    tone: warm whisper-narrator, one gag per scene
+    language: en-US
+    monetized: false
+    pillars: [cute, surprise, giggle]
+    structure:
+      min_s: 20
+      max_s: 45
+      hook_s: 1.5
+      hook_variants: 3
+      hook_max_words: 11
+      scene_min_s: 1.2
+      scene_max_s: 4.0
+      beats: [hook, tension, escalation, payoff, cta]
+    bible:
+      characters:
+        - id: baby
+          name: the baby
+          description: "one fictional nine-month baby alone, round cheeks, short wispy dark hair, cream duck onesie, wooden high chair, tiny hands, not a real child, no second person"
+          reference_images: []
+          voice_profile: null
+          consent: null
+      look:
+        style_prompt: photoreal 9:16, warm kitchen light, one baby, one prop, shallow depth of field
+        negative_prompt: extra person, parent, text, watermark, cartoon, scary, real celebrity baby
+        seed: 77
+      catchphrases: []
+      cta: "The banana never stood a chance."
+    hashtags:
+      core: ["#cutebaby", "#babylaugh", "#bananababy"]
+      max: 5
+    disclosure: "AI-generated"
+    avatar:
+      roles: []
+    hook_test_days: 7
+    monetisation:
+      brand_deals: false
+      affiliate_first_comment: false
+      templates: false
+      lead_magnet: null
+  little-kite:
+    title: "The Little Kite"
+    niche: children's picture-book shorts
+    audience: kids 4-8 and parents
+    goal: watch-through and follows
+    tone: warm narrator, simple words, one idea per scene
+    language: en-US
+    monetized: false
+    pillars: [courage, wonder, outdoor play]
+    structure:
+      min_s: 20
+      max_s: 45
+      hook_s: 1.5
+      hook_variants: 3
+      hook_max_words: 11
+      scene_min_s: 1.2
+      scene_max_s: 4.0
+      beats: [hook, tension, escalation, payoff, cta]
+    bible:
+      characters:
+        - id: boy
+          name: the boy
+          description: "exactly one boy alone, seen from behind, short straight brown hair, olive green hoodie, brown shorts, white socks, one tiny red diamond paper kite, no second person"
+          reference_images: []
+          voice_profile: null
+          consent: null
+      look:
+        style_prompt: children's picture-book paper cutout, layered colored paper, soft grain, vertical 9:16, one focal point
+        negative_prompt: photoreal face, extra person, text, watermark, 3d cgi, messy collage
+        seed: 21
+      catchphrases: []
+      cta: "The little kite danced freely above the world."
+    hashtags:
+      core: ["#kidsstory", "#bedtimestory", "#picturebook"]
+      max: 5
+    disclosure: "AI-generated"
+    avatar:
+      roles: []
+    hook_test_days: 7
+    monetisation:
+      brand_deals: false
+      affiliate_first_comment: false
+      templates: false
+      lead_magnet: null
+  soney-do:
+    title: "Soney Do"
+    niche: cinematic lyric videos for YouTube
+    audience: listeners who save emotional lyric visuals
+    goal: watch time and subscribers on YouTube
+    tone: dreamcore cinematic, no spoken VO; lyrics on screen
+    language: en-US
+    monetized: true
+    format: motion_comic_lyric
+    pillars: [dreamcore, emotion, retention cuts]
+    structure:
+      min_s: 20
+      max_s: 60
+      hook_s: 1.5
+      hook_variants: 1
+      hook_max_words: 11
+      scene_min_s: 2.0
+      scene_max_s: 3.0
+      beats: [hook, beat, cta]
+    hero_scenes:
+      - {title: Rooftop dreamer, subject: "lonely dreamer on moonlit rooftop, city bokeh"}
+      - {title: Moon in hand, subject: "hands holding a glowing moon orb, night sky"}
+      - {title: Running shadow, subject: "lone runner shadow on wet street, neon reflections"}
+      - {title: Lonely crowd, subject: "single figure still in blurred rushing crowd"}
+      - {title: Flying bird, subject: "bird crossing violet storm clouds, backlit wings"}
+      - {title: River of light, subject: "bioluminescent river through dark canyon"}
+      - {title: Two lanterns, subject: "two paper lanterns meeting over water"}
+      - {title: Sunrise finale, subject: "golden sunrise horizon, silhouette exhale"}
+    bible:
+      characters: []
+      look:
+        style_prompt: Hollywood cinematic dreamcore, moonlit, emotional storytelling, vertical 9:16
+        negative_prompt: text, watermark, logo, cartoon, low quality, extra limbs, distorted face
+        seed: 909090
+      catchphrases: []
+      cta: "Subscribe for the next lyric visual."
+    hashtags:
+      core: ["#lyrics", "#lyricvideo", "#dreamcore", "#cinematic"]
+      max: 6
+    disclosure: "AI-generated visuals"
+    avatar:
+      roles: []
+    hook_test_days: 7
+    monetisation:
+      brand_deals: false
+      affiliate_first_comment: false
+      templates: false
+      lead_magnet: null
+  job-hunt-hacks:
+    title: "Day {n} of Job Hunt Hacks"
+    niche: job search and career growth
+    audience: Indian job seekers and early-career professionals, 20-30
+    goal: followers, saves, and bio-link clicks to a free resume checklist
+    tone: spoken, first person, warm, like a friend who has done this. Short sentences. No slogans.
+    language: en-IN
+    monetized: true
+    pillars: [resume and LinkedIn, interview prep, job search systems]
+    structure:
+      min_s: 20
+      max_s: 45
+      hook_s: 1.5
+      hook_variants: 3
+      hook_max_words: 11
+      scene_min_s: 1.2
+      scene_max_s: 4.0
+      beats: [hook, tension, escalation, payoff, cta]
+    bible:
+      characters:
+        - id: host
+          name: Coach
+          description: friendly career coach, late 20s, smart-casual, warm studio light
+          reference_images: []
+          voice_profile: host
+          consent: null
+      look:
+        style_prompt: clean modern office, soft cinematic light, shallow depth of field, vertical framing
+        negative_prompt: text, watermark, logo, distorted hands, extra fingers, blurry face, low quality
+        seed: 424242
+      catchphrases: ["I tried this. It actually worked.", "Save it for the next application."]
+      cta: "Follow along. Tomorrow is the next piece."
+    hashtags:
+      core: ["#jobsearch", "#careertips", "#resumetips", "#interviewtips", "#jobsinindia"]
+      max: 8
+    disclosure: "AI-generated"
+    avatar:
+      roles: [hook, cta]
+    voice:
+      prosody: {hook: 2, tension: 0, escalation: 2, payoff: -2, cta: 1}
+    hook_test_days: 7
+    monetisation:
+      brand_deals: true
+      affiliate_first_comment: true
+      templates: true
+      lead_magnet: resume-checklist

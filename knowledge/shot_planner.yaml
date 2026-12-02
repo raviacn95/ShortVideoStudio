@@ -1,0 +1,84 @@
+# Shot Planner & Viral Frame Density Engine
+# Codifies the 7 cinematic shot types and the 40-30-20-10 viral retention formula.
+
+shot_types:
+  extreme_closeup:
+    code: "ECU"
+    focal_length: "85mm - 105mm macro"
+    depth_of_field: "ultra shallow (f/1.4)"
+    composition: "Fills 80-90% of screen with micro emotional detail (dilated pupil, trembling lip, tear drop, phone screen caller ID)"
+    retention_purpose: "Peak dopamine trigger; forces viewer eye contact and creates intense intimacy"
+
+  reaction_closeup:
+    code: "RCU"
+    focal_length: "70mm portrait"
+    depth_of_field: "shallow (f/1.8)"
+    composition: "Head and collarbone framing capturing instant facial reaction to a narrative reveal or auditory shock"
+    retention_purpose: "Emotional mirror neuron activation; audience mirrors the character's shock or awe"
+
+  closeup:
+    code: "CU"
+    focal_length: "50mm - 65mm"
+    depth_of_field: "moderate shallow (f/2.0)"
+    composition: "Head and shoulders with surrounding environmental context slightly blurred in background"
+    retention_purpose: "Primary dialogue and narrative progression framing"
+
+  over_shoulder:
+    code: "OTS"
+    focal_length: "50mm"
+    depth_of_field: "selective focus on subject (f/2.2)"
+    composition: "Looking past the shoulder/nape of one character toward the focal character or object"
+    retention_purpose: "Establishes spatial relationships, confrontations, and interpersonal tension"
+
+  medium_shot:
+    code: "MS"
+    focal_length: "35mm - 40mm"
+    depth_of_field: "balanced (f/2.8)"
+    composition: "Waist-up framing showing character gestures, hands holding objects, and physical actions"
+    retention_purpose: "Action clarity; shows what the character is doing with their hands"
+
+  insert_shot:
+    code: "INS"
+    focal_length: "50mm macro"
+    depth_of_field: "isolated subject (f/2.0)"
+    composition: "Key plot-critical prop filling the frame (vintage Nokia phone, ₹28 crore ticket, failed report card)"
+    retention_purpose: "Evidence and plot validation; grounds narrative in tactile physical reality"
+
+  cinematic_wide:
+    code: "CW"
+    focal_length: "24mm wide angle"
+    depth_of_field: "deep cinematic staging (f/4.0)"
+    composition: "Expansive environmental view capturing lighting, atmospheric haze, architecture, and mood scale"
+    retention_purpose: "Atmosphere, scale, and emotional breathing room before the next punch"
+
+frame_density_rules:
+  target_cuts_per_reel: 36
+  ratios:
+    story_scene:
+      percent: 40.0
+      count: 14
+      description: "Narrative actions, confrontations, environmental context (MS, CW, OTS)"
+    facial_expressions:
+      percent: 30.0
+      count: 11
+      description: "Direct character emotional reaction shots and micro-expressions (RCU, ECU, CU)"
+    environmental_detail:
+      percent: 20.0
+      count: 7
+      description: "Tactile insert shots of props, dusty attics, machinery, code monitors (INS)"
+    typography_cards:
+      percent: 10.0
+      count: 4
+      description: "High-contrast bold Devanagari/English big numbers and punchline callouts"
+
+  rhythm_alternation_pattern:
+    # Human brains track faces; never keep faces off-screen for > 2 consecutive shots!
+    sequence:
+      - "story_scene"           # 1. Establish context
+      - "facial_expression"      # 2. Human face mirror
+      - "environmental_detail"   # 3. Prop / Evidence
+      - "facial_expression"      # 4. Reaction to prop
+      - "typography_card"        # 5. Big Number / Hook slam
+      - "story_scene"           # 6. Escalation
+      - "facial_expression"      # 7. Escalated emotion
+      - "environmental_detail"   # 8. New revelation

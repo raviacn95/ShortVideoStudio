@@ -1,0 +1,52 @@
+[
+  {
+    "src": "assets\\crime_anchal\\pd_photos\\wiki_01.jpg",
+    "title": "File:Interior Nave Roof Antonys Church Kollam Kerala Mar22 A7C 01679.jpg",
+    "license": "cc_by",
+    "license_raw": "CC BY-SA 4.0",
+    "artist": "Wikimedia Commons",
+    "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+    "beat_tag": "kollam_kerala",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Interior_Nave_Roof_Antonys_Church_Kollam_Kerala_Mar22_A7C_01679.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "src": "assets\\crime_anchal\\pd_photos\\wiki_02.jpg",
+    "title": "File:Beach Promenade, Pondicherry, India.jpg",
+    "license": "cc_by",
+    "license_raw": "CC BY 3.0",
+    "artist": "Wikimedia Commons",
+    "attribution": "Wikimedia Commons (CC BY 3.0)",
+    "beat_tag": "puducherry",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Beach_Promenade%2C_Pondicherry%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "src": "assets\\crime_anchal\\pd_photos\\wiki_03.jpg",
+    "title": "File:Kerala Police (4681333757).jpg",
+    "license": "cc_by",
+    "license_raw": "CC BY-SA 2.0",
+    "artist": "Wikimedia Commons",
+    "attribution": "Wikimedia Commons (CC BY-SA 2.0)",
+    "beat_tag": "kerala_police",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Kerala_Police_%284681333757%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "src": "assets\\crime_anchal\\pd_photos\\wiki_04.jpg",
+    "title": "File:Kerala High Court building in Ernakulam 01.jpg",
+    "license": "cc_by",
+    "license_raw": "CC BY 4.0",
+    "artist": "Wikimedia Commons",
+    "attribution": "Wikimedia Commons (CC BY 4.0)",
+    "beat_tag": "ernakulam_court",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Kerala_High_Court_building_in_Ernakulam_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "src": "assets\\crime_anchal\\pd_photos\\ov_05.jpg",
+    "title": "Courtroom One Gavel",
+    "license": "cc0",
+    "license_raw": "CC0",
+    "artist": "Joe Gratz",
+    "attribution": "",
+    "beat_tag": "court_gavel",
+    "url": "https://live.staticflickr.com/54/117048243_7cc6bb0b87_b.jpg"
+  }
+]

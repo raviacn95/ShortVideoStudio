@@ -1,0 +1,303 @@
+[
+  {
+    "type": "graphic",
+    "src": "procedural_scene_01",
+    "dur": 1.65,
+    "license": "procedural",
+    "beat": "hook",
+    "beat_idx": 0,
+    "scene_idx": 0,
+    "credit_override": "Times of India / India Today / ABP Live"
+  },
+  {
+    "type": "video_clip",
+    "is_split_hook": true,
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\clip_fire_car_b8337ad14eddc5_hd916.mp4",
+    "photo_src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\press_12_41076cdb0907e193_hd.jpg",
+    "dur": 1.65,
+    "license": "mixkit_free",
+    "attribution": "Mixkit Free License + news18marathi.com (news18marathi.com)",
+    "beat": "hook",
+    "beat_idx": 0,
+    "emotion": "danger_siren",
+    "seek_s": 0.5,
+    "badge": "DRAMATIZATION \u2022 LIVE FIRE VS ACCUSED"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\press_01_c4bd46d615154798_hd.jpg",
+    "dur": 1.65,
+    "license": "press_editorial",
+    "beat": "hook",
+    "beat_idx": 0,
+    "is_police": false,
+    "attribution": "The Times of India (timesofindia.indiatimes.com)"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\press_14_clean_54cd506e7217c09f_hd.jpg",
+    "dur": 2.23,
+    "license": "press_editorial",
+    "beat": "hook",
+    "beat_idx": 0,
+    "is_police": false,
+    "attribution": "marathi.abplive.com (marathi.abplive.com)"
+  },
+  {
+    "type": "video_clip",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\clip_fire_car_b8337ad14eddc5_hd916.mp4",
+    "dur": 2.23,
+    "license": "mixkit_free",
+    "attribution": "Mixkit Free License (Dramatization)",
+    "beat": "hook",
+    "beat_idx": 0,
+    "emotion": "danger_siren",
+    "seek_s": 1.2,
+    "badge": "DRAMATIZATION \u2022 CAR FIRE"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\press_03_05adc8595cac25e0_hd.jpg",
+    "dur": 2.68,
+    "license": "press_editorial",
+    "beat": "setup",
+    "beat_idx": 1,
+    "is_police": false,
+    "attribution": "India Today (indiatoday.in)"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_02",
+    "dur": 2.68,
+    "license": "procedural",
+    "beat": "setup",
+    "beat_idx": 1,
+    "scene_idx": 1,
+    "credit_override": ""
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\press_13_clean_b94a3d2f6315708c_hd.jpg",
+    "dur": 2.69,
+    "license": "press_editorial",
+    "beat": "setup",
+    "beat_idx": 1,
+    "is_police": false,
+    "attribution": "marathi.abplive.com (marathi.abplive.com)"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\press_10_c49afc8ad3106eb2_hd.jpg",
+    "dur": 3.15,
+    "license": "press_editorial",
+    "beat": "setup",
+    "beat_idx": 2,
+    "is_police": true,
+    "attribution": "timesnownews.com (timesnownews.com)"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\press_07_54a6bfe58f6916fe_hd.jpg",
+    "dur": 3.15,
+    "license": "press_editorial",
+    "beat": "setup",
+    "beat_idx": 2,
+    "is_police": false,
+    "attribution": "india.com (india.com)"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_03",
+    "dur": 3.65,
+    "license": "procedural",
+    "beat": "tension",
+    "beat_idx": 3,
+    "scene_idx": 2,
+    "credit_override": ""
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\press_08_2c7c08bc95fdf100_hd.jpg",
+    "dur": 3.66,
+    "license": "press_editorial",
+    "beat": "tension",
+    "beat_idx": 3,
+    "is_police": false,
+    "attribution": "moneycontrol.com (moneycontrol.com)"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\press_05_7eb2f7cd26cf77c5_hd.jpg",
+    "dur": 3.64,
+    "license": "press_editorial",
+    "beat": "tension",
+    "beat_idx": 4,
+    "is_police": false,
+    "attribution": "India TV Hindi (indiatv.in)"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_04",
+    "dur": 3.65,
+    "license": "procedural",
+    "beat": "tension",
+    "beat_idx": 4,
+    "scene_idx": 3,
+    "credit_override": ""
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\press_04_ca0aeff85abcd8c3_hd.jpg",
+    "dur": 3.16,
+    "license": "press_editorial",
+    "beat": "tension",
+    "beat_idx": 5,
+    "is_police": true,
+    "attribution": "The420 (the420.in)"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\press_02_e344a4b1603d0af5_hd.jpg",
+    "dur": 3.16,
+    "license": "press_editorial",
+    "beat": "tension",
+    "beat_idx": 5,
+    "is_police": false,
+    "attribution": "Gulf News (gulfnews.com)"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_05",
+    "dur": 3.39,
+    "license": "procedural",
+    "beat": "turn",
+    "beat_idx": 6,
+    "scene_idx": 4,
+    "credit_override": ""
+  },
+  {
+    "type": "video_clip",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\clip_cyber_scan_a27387cb21bc1a_hd916.mp4",
+    "dur": 3.39,
+    "license": "mixkit_free",
+    "attribution": "Mixkit Free License (Dramatization)",
+    "beat": "turn",
+    "beat_idx": 6,
+    "emotion": "tech_scan",
+    "seek_s": 1.0,
+    "badge": "B-ROLL \u2022 CYBER CELL"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_09",
+    "dur": 3.37,
+    "license": "procedural",
+    "beat": "turn",
+    "beat_idx": 7,
+    "scene_idx": 8,
+    "credit_override": ""
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\press_12_41076cdb0907e193_hd.jpg",
+    "dur": 3.37,
+    "license": "press_editorial",
+    "beat": "turn",
+    "beat_idx": 7,
+    "is_police": true,
+    "attribution": "news18marathi.com (news18marathi.com)"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_06",
+    "dur": 1.93,
+    "license": "procedural",
+    "beat": "turn",
+    "beat_idx": 8,
+    "scene_idx": 5,
+    "credit_override": ""
+  },
+  {
+    "type": "video_clip",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\clip_dark_highway_51d0a5947a364a_hd916.mp4",
+    "dur": 1.93,
+    "license": "mixkit_free",
+    "attribution": "Mixkit Free License (Dramatization)",
+    "beat": "turn",
+    "beat_idx": 8,
+    "emotion": "noir_crt",
+    "seek_s": 0.5,
+    "badge": "CRT TRACE \u2022 ESCAPE ROUTE"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\press_09_c39b7785b0d7f279_hd.jpg",
+    "dur": 1.94,
+    "license": "press_editorial",
+    "beat": "turn",
+    "beat_idx": 8,
+    "is_police": false,
+    "attribution": "deccanherald.com (deccanherald.com)"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_07",
+    "dur": 2.12,
+    "license": "procedural",
+    "beat": "payoff_loop",
+    "beat_idx": 9,
+    "scene_idx": 6,
+    "credit_override": ""
+  },
+  {
+    "type": "video_clip",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\clip_police_siren_4b67b848881ff1_hd916.mp4",
+    "dur": 2.12,
+    "license": "mixkit_free",
+    "attribution": "Mixkit Free License (Dramatization)",
+    "beat": "payoff_loop",
+    "beat_idx": 9,
+    "emotion": "danger_siren",
+    "seek_s": 2.0,
+    "badge": "DRAMATIZATION \u2022 POLICE RAID"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\press_06_d5cde43dc2031091_hd.jpg",
+    "dur": 2.13,
+    "license": "press_editorial",
+    "beat": "payoff_loop",
+    "beat_idx": 9,
+    "is_police": true,
+    "attribution": "freepressjournal.in (freepressjournal.in)"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_08",
+    "dur": 3.5,
+    "license": "procedural",
+    "beat": "payoff_loop",
+    "beat_idx": 10,
+    "scene_idx": 7,
+    "credit_override": ""
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\press_15_d9c8049022926b05_hd.jpg",
+    "dur": 3.5,
+    "license": "press_editorial",
+    "beat": "payoff_loop",
+    "beat_idx": 10,
+    "is_police": false,
+    "attribution": "timesnownews.com (timesnownews.com)"
+  },
+  {
+    "type": "photo",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\cache\\hd_cache\\ov_05_911f1a494aa65529_hd.jpg",
+    "dur": 3.5,
+    "license": "cc0",
+    "beat": "payoff_loop",
+    "beat_idx": 10,
+    "is_police": false
+  }
+]

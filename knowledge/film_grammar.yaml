@@ -1,0 +1,74 @@
+# Film Grammar & Direction Rules
+# Based on Universal AI Film Director & Narrative Film Direction methodologies
+
+film_grammar:
+  rules:
+    master_shot_and_coverage:
+      description: "Establish physical space and orientation before cutting into close coverage"
+      hierarchy:
+        - "master_establishing_wide: Establishes geography, spatial relationships, and light direction"
+        - "medium_coverage: Captures two-shots and torso gestures"
+        - "close_up_coverage: Captures emotional micro-expressions and dialogue"
+        - "insert_cutaway: Highlights key props, numbers, documents, and physical proof"
+      max_duration_without_cut_seconds: 5.0
+      recommended_sub_shot_split: "Dual sub-shot pattern (_a wide/medium, _b close/macro)"
+
+    rule_180_degrees:
+      description: "Enforces spatial continuity by keeping all cameras on one side of the axis of action"
+      axis_definition: "Imaginary vector connecting two subjects or tracing the primary line of motion"
+      rules:
+        - "All coverage cameras must remain in the same 180-degree half-circle"
+        - "Crossing the line without an establishing neutral shot or camera move causes disorienting jump flips"
+        - "Subject gaze vector (left-to-right vs right-to-left) must remain consistent between complementary shots"
+
+    eyeline_matching:
+      description: "Ensures gaze angles match when cutting between interacting characters or subject and object"
+      pairs:
+        looking_screen_right: "paired_shot_must_look_screen_left"
+        looking_screen_left: "paired_shot_must_look_screen_right"
+        looking_down: "paired_object_or_person_shot_must_be_angled_up"
+        looking_up: "paired_object_or_person_shot_must_be_angled_down"
+
+    camera_angles:
+      extreme_close_up:
+        code: "ECU"
+        focal_length_equiv: "85mm - 105mm"
+        emotional_purpose: "Extreme intensity, pupil dilation, trembling hand, tear drop, macro detail"
+      close_up:
+        code: "CU"
+        focal_length_equiv: "50mm - 85mm"
+        emotional_purpose: "Intimacy, truth reveal, shock, primary emotion"
+      medium_shot:
+        code: "MS"
+        focal_length_equiv: "35mm - 50mm"
+        emotional_purpose: "Action with context, body language, social interaction"
+      over_the_shoulder:
+        code: "OTS"
+        focal_length_equiv: "50mm"
+        emotional_purpose: "Conversational depth, confrontation, perspective connection"
+      birds_eye_view:
+        code: "BEV"
+        focal_length_equiv: "24mm"
+        emotional_purpose: "Total scale, divine overview, vulnerability of subject in landscape"
+      dutch_angle:
+        code: "DUTCH"
+        tilt_degrees: "8 - 15 degrees"
+        emotional_purpose: "Psychological instability, crisis, disorientation, suspense"
+      low_angle:
+        code: "LOW"
+        tilt_degrees: "-15 to -30 degrees"
+        emotional_purpose: "Dominance, heroism, awe, monumental scale"
+      high_angle:
+        code: "HIGH"
+        tilt_degrees: "15 to 30 degrees"
+        emotional_purpose: "Diminishment, defeat, entrapment, objective observation"
+
+    editing_grammar:
+      cut_on_action:
+        rule: "Cut precisely mid-motion (e.g. bat swing, door push, head turn) to conceal the cut edit"
+      contrast_cut:
+        rule: "Follow a slow quiet wide frame with an instantaneous loud macro punch to shock dopamine"
+      sound_bridge_j_cut:
+        rule: "Audio of incoming shot begins 200-400ms before visual cut occurs"
+      sound_bridge_l_cut:
+        rule: "Audio of current shot continues 200-400ms into incoming visual frame"

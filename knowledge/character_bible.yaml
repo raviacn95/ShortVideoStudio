@@ -1,0 +1,166 @@
+# Character Bible Knowledge Base
+# Codifies persistent character anchors, style tokens, and emotional spectrums.
+# Fully compliant with Commercial Open-Source AI Video Standards (No trademarked character tags).
+
+characters:
+  # STORY 2: The Voice From 20 Years Ago
+  aarav_v1:
+    id: aarav_v1
+    name: "Aarav"
+    age: 30
+    style: "3D animated feature film aesthetic, expressive stylized eyes, subsurface scattering skin, cinematic lighting"
+    face:
+      shape: "oval"
+      eyes: "warm expressive brown eyes, large soulful pupils"
+      features: "medium trimmed dark beard, subtle jawline, expressive brows"
+    hair:
+      color: "black"
+      style: "neat side-part with subtle textured strands"
+    clothes:
+      top: "dark blue chambray collared shirt, rolled up sleeves"
+      bottom: "dark gray denim jeans"
+    emotion_range:
+      - curiosity_2
+      - shock_2
+      - fear_2
+      - sadness_3
+      - crying_3
+      - relief_2
+    visual_anchor: "30-year-old Indian man Aarav, 3D animated feature film aesthetic, oval face, warm brown eyes, black side-part hair, medium trimmed beard, dark blue shirt, volumetric lighting"
+
+  father_v1:
+    id: father_v1
+    name: "Aarav's Father"
+    age: 35
+    style: "3D animated feature film aesthetic, warm golden-hour memory flashback, soft atmospheric glow"
+    face:
+      shape: "rounded kind jaw"
+      eyes: "crinkling warm eyes with laughter lines"
+      features: "gentle mustache, radiant compassionate smile"
+    hair:
+      color: "thick dark wavy hair"
+    clothes:
+      top: "vintage 2000s striped warm cotton polo"
+    emotion_range:
+      - joy_2
+      - tender_affection
+      - quiet_wisdom
+    visual_anchor: "Aarav's father in 2004 memory, 3D animated feature film aesthetic, gentle kind face, crinkling eyes, vintage polo, warm golden glow, subsurface scattering"
+
+  # STORY 1: The Lottery Ticket Nobody Wanted
+  raghav_v1:
+    id: raghav_v1
+    name: "Raghav"
+    age: 78
+    style: "3D animated feature film aesthetic, poignant emotional realism, masterclass character design"
+    face:
+      shape: "gaunt weathered face"
+      eyes: "deep-set gentle brown eyes, sorrowful warmth"
+      features: "silver stubble, deep laugh and sorrow lines around eyes"
+    hair:
+      color: "receding wispy silver-white hair"
+    clothes:
+      top: "faded beige handspun khadi kurta"
+    emotion_range:
+      - loneliness
+      - quiet_wisdom
+      - gentle_smile
+    visual_anchor: "78-year-old elderly Indian man Raghav, 3D animated feature film aesthetic, weathered kind face, silver wispy hair, faded beige kurta, melancholic warmth, shallow depth of field"
+
+  nephew_v1:
+    id: nephew_v1
+    name: "Vikram (Greedy Nephew)"
+    age: 32
+    style: "3D animated feature film aesthetic, sharp stylized antagonist expression, dynamic rim light"
+    face:
+      shape: "sharp angular jaw"
+      eyes: "narrow piercing greedy eyes, arched thin brows"
+      features: "arrogant smirk turning to frantic terror"
+    hair:
+      color: "slicked-back glossy black hair"
+    clothes:
+      top: "cheap shiny maroon collared dress shirt"
+    emotion_range:
+      - contempt
+      - rage_2
+      - panic_2
+    visual_anchor: "32-year-old arrogant nephew Vikram, 3D animated feature film aesthetic, sharp angular face, slicked black hair, greedy expression, maroon shirt, high contrast lighting"
+
+  worker_v1:
+    id: worker_v1
+    name: "Ramesh (Honest Sanitation Worker)"
+    age: 42
+    style: "3D animated feature film aesthetic, noble humble hero, dramatic volumetric sunlight"
+    face:
+      shape: "square honest jawline"
+      eyes: "large sincere brown eyes, humility and honesty"
+      features: "weathered sun-tanned skin, gentle smile"
+    hair:
+      color: "short dusty black hair with silver temples"
+    clothes:
+      top: "bright fluorescent orange municipal safety vest over faded blue work shirt"
+    emotion_range:
+      - exhaustion
+      - shock_1
+      - crying_3
+      - joy_3
+    visual_anchor: "42-year-old sanitation worker Ramesh, 3D animated feature film aesthetic, kind humble face, orange reflective safety vest, blue shirt, noble sincerity, warm golden light"
+
+  # STORY 3: The Boy Who Failed Every Exam
+  rahul_young:
+    id: rahul_young
+    name: "Rahul (Student)"
+    age: 16
+    style: "3D animated feature film aesthetic, underdog protagonist, emotional depth"
+    face:
+      shape: "youthful round face"
+      eyes: "large soulful curious eyes, round dark acetate spectacles"
+      features: "slumped vulnerable posture, shy determined chin"
+    hair:
+      color: "messy tousled black hair falling over forehead"
+    clothes:
+      top: "oversized St. Peters school white uniform shirt, crooked navy tie"
+    emotion_range:
+      - shame
+      - sadness_2
+      - intense_focus
+      - quiet_resolve
+    visual_anchor: "16-year-old student Rahul, 3D animated feature film aesthetic, round glasses, messy hair, oversized white school uniform, soulful determined eyes, cinematic mood lighting"
+
+  rahul_founder:
+    id: rahul_founder
+    name: "Rahul (Tech Founder)"
+    age: 24
+    style: "3D animated feature film aesthetic, inspiring visionary, key light with soft fill"
+    face:
+      shape: "chiseled mature jaw"
+      eyes: "same signature round glasses, sharp visionary sparkle"
+      features: "confident relaxed smile, upright poised posture"
+    hair:
+      color: "clean modern scissor-cut black hair"
+    clothes:
+      top: "tailored midnight-navy blazer over premium black crewneck tee"
+    emotion_range:
+      - quiet_wisdom
+      - humble_smile
+      - triumphant_presence
+    visual_anchor: "24-year-old tech founder Rahul, 3D animated feature film aesthetic, signature round glasses, stylish navy blazer, black crewneck, confident inspiring smile, theatrical spotlight"
+
+  principal_v1:
+    id: principal_v1
+    name: "Principal Sharma"
+    age: 62
+    style: "3D animated feature film aesthetic, stern academic authority, dramatic shadows"
+    face:
+      shape: "imposing square face"
+      eyes: "wire-rimmed half-moon spectacles perched on nose"
+      features: "bushy gray mustache, furrowed brow softening to awe"
+    hair:
+      color: "neat combed gray hair"
+    clothes:
+      top: "formal beige Nehru jacket over crisp white kurta"
+    emotion_range:
+      - strict_scold
+      - bewildered_shock
+      - humble_reverence
+    visual_anchor: "62-year-old school principal Sharma, 3D animated feature film aesthetic, wire spectacles, gray mustache, beige Nehru jacket, imposing yet awestruck"

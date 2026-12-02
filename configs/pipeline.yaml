@@ -1,0 +1,205 @@
+version: 1
+
+paths:
+  jobs: jobs
+  db: data/studio.db
+  consents: consents
+  voice_profiles: voice/profiles
+  vendor: vendor
+
+defaults:
+  quality: draft
+  require_approval_for_final: true
+  dry_run_provider: placeholder
+  timeout_s: 900
+  retries: 2
+  backoff_s: 2.0
+  backoff_max_s: 60.0
+
+render:
+  final: {width: 1080, height: 1920, fps: 30, codec: h264, crf: 16, preset: slow}
+  draft: {width: 540, height: 960, fps: 30, codec: h264, crf: 23, preset: fast}
+  loudness_lufs: -14
+  music_duck_db: -22
+
+qa:
+  min_s: 15
+  max_s: 60
+  loudness_tolerance_lu: 1.5
+  max_silence_s: 0.8
+  max_caption_wer: 0.08
+  auto_regenerate: 1
+
+publish:
+  max_posts_per_day: 2
+  ai_label: true
+  first_comment: true
+  platforms: [instagram]
+  youtube_shorts: false
+
+clip:
+  enabled: false
+  source: null
+
+hooks:
+  variants: 3
+  test_days: 7
+  reuse_winner: true
+
+runner:
+  default: local
+  kind: colab
+  notebook: runner/colab_runner.ipynb
+  providers:
+    story_local: local
+    tts_basic: local
+    mock: local
+    kenburns: local
+    stock: local
+    freestock: local
+    short_video_maker: local
+    pixlr: local
+    placeholder: local
+    tts_clone: remote
+    wan: remote
+    ltx: remote
+    sung_vocals: remote
+    none: local
+    captions_avatar: local
+    mock_avatar: local
+    assemble_ffmpeg: local
+    qa_local: local
+    graph_api: local
+    publish_mock: local
+    postiz: local
+    lipsync_remote: remote
+
+analytics:
+  weekly: true
+  rank: [hooks, topics, times]
+  calendar_days: 7
+  calendar_pillars: 3
+
+lyrics:
+  provider: sung_vocals
+  enabled: false
+
+# Free lyric-video stack: Flux stills + KenBurns/LTX locally + CapCut finish (import your own master).
+lyrics_pipeline:
+  enabled: true
+  stages:
+    voice:
+      enabled: true
+      provider: mock
+      dry_run_provider: mock
+    avatar:
+      enabled: false
+    visuals:
+      provider: kenburns
+      dry_run_provider: kenburns
+    publish:
+      provider: publish_mock
+      dry_run_provider: placeholder
+
+order: [story, voice, visuals, avatar, assemble, qa, publish]
+
+stages:
+  story:
+    provider: story_local
+    dry_run_provider: story_local
+    gpu_minutes: {draft: 0, final: 0}
+  voice:
+    provider: tts_basic
+    dry_run_provider: mock
+    gpu_minutes: {draft: 0.5, final: 1}
+    options: {gap_s: 0.1, rate_slack: 0.12, tone: neutral, voices: {neutral: en-US-AndrewNeural, dramatic: en-US-GuyNeural, childlike: en-US-AnaNeural}}
+  visuals:
+    provider: freestock
+    dry_run_provider: freestock
+    timeout_s: 3600
+    gpu_minutes: {draft: 0, final: 0}
+    options:
+      remote_roles: [hook, tension, escalation, payoff, cta]
+      zoom: 1.12
+      fallback: [freestock]
+      scene_providers: {}
+      ai_clips: [veo, kling, pollinations, higgsfield]
+      framing: extend
+      source: stock_still
+      default_motion: drift
+      role_motion: {hook: drift, tension: hold, escalation: soar, payoff: drift, cta: soar}
+      motion_presets:
+        drift: {zoom: 0.05, sway: 4, sky_shift: 18, ground_shift: 10}
+        hold: {zoom: 0.02, sway: 2, sky_shift: 8, ground_shift: 4}
+        soar: {zoom: 0.08, sway: 6, sky_shift: 26, ground_shift: 8}
+        room: {zoom: 0.04, sway: 2, sky_shift: 8, ground_shift: 4, pan: -22, glow: 0.4, sync: room}
+        clouds: {zoom: 0.03, sway: 8, sky_shift: 28, ground_shift: 6, glow: 0.7, sync: sky}
+        grass: {zoom: 0.08, sway: 3, sky_shift: 10, ground_shift: 16, glow: 0.5, sync: park}
+        trees: {zoom: 0.03, sway: 2, sky_shift: 12, ground_shift: 6, tilt: -28, glow: 0.3, sync: trees}
+        high: {zoom: -0.06, sway: 3, sky_shift: 14, ground_shift: 4, tilt: -18, glow: 0.4, sync: soared}
+        birds: {zoom: 0.02, sway: 2, sky_shift: 30, ground_shift: 8, pan: 26, glow: 0.2, sync: birds}
+        smile: {zoom: 0.04, sway: 8, sky_shift: 10, ground_shift: 6, glow: 1.8, sync: joy}
+        world: {zoom: 0.04, sway: 4, sky_shift: 16, ground_shift: 6, tilt: -16, glow: 0.9, wash: 0.8, sync: danced}
+  avatar:
+    enabled: true
+    provider: none
+    dry_run_provider: mock_avatar
+    timeout_s: 3600
+    gpu_minutes: {draft: 0, final: 0}
+    options: {roles: [hook, cta], drift_s: 0.12}
+  assemble:
+    provider: assemble_ffmpeg
+    dry_run_provider: assemble_ffmpeg
+    retries: 0
+    gpu_minutes: {draft: 0, final: 0}
+    options:
+      music: original
+      ambience: [wind, birds]
+      lufs: -14
+      warmth: true
+      teaser_s: 5
+      mix: {narration_lufs: -14, music_lufs: -20, effects_lufs: -18, duck_db: -22, effects_floor_db: -30, duck: true}
+      exports: [square, wide]
+      whoosh: true
+      grain: true
+      captions: {fade_ms: 160, shadow: 3, stroke_width: 8, contrast_min: 4.5}
+  qa:
+    provider: qa_local
+    dry_run_provider: qa_local
+    retries: 0
+    gpu_minutes: {draft: 0, final: 0}
+  publish:
+    provider: graph_api
+    dry_run_provider: placeholder
+    retries: 0
+    gpu_minutes: {draft: 0, final: 0}
+
+providers:
+  placeholder: {class: "adapters.placeholder:Placeholder", runner: local}
+  story_local: {class: "adapters.story_local:StoryLocal", runner: local}
+  mock: {class: "adapters.tts_mock:MockTTS", runner: local}
+  tts_basic: {class: "adapters.tts_basic:BasicTTS", runner: local}
+  kenburns: {class: "adapters.kenburns:KenBurns", runner: local}
+  stock: {class: "adapters.stock_footage:StockFootage", repo: harry0703/MoneyPrinterTurbo, runner: local}
+  freestock: {class: "adapters.freestock:FreeStock", runner: local}
+  higgsfield: {class: "adapters.higgsfield:HiggsfieldVideo", runner: local}
+  veo: {class: "adapters.veo:VeoVideo", runner: local}
+  kling: {class: "adapters.kling:KlingVideo", runner: local}
+  pollinations: {class: "adapters.pollinations:PollinationsVideo", runner: local}
+  ipadapter: {class: "adapters.ipadapter:IpAdapter", repo: cubiq/ComfyUI_IPAdapter_plus, commit: a0f451a5113cf9becb0847b92884cb10cbdec0ef, license: GPL-3.0, runner: remote}
+  pixlr: {class: "adapters.pixlr:PixlrVideo", runner: local}
+  short_video_maker: {class: "adapters.stock_footage:StockFootage", repo: gyoridavid/short-video-maker, runner: local}
+  tts_clone: {class: "adapters.tts_clone:CloneTTS", repo: myshell-ai/OpenVoice, runner: remote}
+  wan: {class: "adapters.wan:WanRemote", repo: Wan-Video/Wan2.1, hf: Wan-AI/Wan2.1-T2V-1.3B, runner: remote, model: T2V-1.3B}
+  wan_hf: {class: "adapters.wan_hf:WanHF", repo: Wan-Video/Wan2.1, runner: local}
+  ltx: {class: "adapters.ltx:LtxRemote", repo: Lightricks/LTX-Video, runner: remote}
+  sung_vocals: {class: "adapters.sung_vocals:SungVocals", runner: remote}
+  none: {class: "adapters.avatar_none:NoneAvatar", runner: local}
+  captions_avatar: {class: "adapters.captions_avatar:CaptionsAvatar", runner: local}
+  mock_avatar: {class: "adapters.avatar_mock:MockAvatar", runner: local}
+  assemble_ffmpeg: {class: "adapters.assemble_ffmpeg:AssembleFFmpeg", runner: local}
+  qa_local: {class: "adapters.qa_local:LocalQA", runner: local}
+  graph_api: {class: "adapters.publish_graph:GraphPublish", runner: local}
+  publish_mock: {class: "adapters.publish_mock:MockPublish", runner: local}
+  postiz: {class: "adapters.publish_postiz:PostizPublish", runner: local}
+  lipsync_remote: {class: "adapters.lipsync_remote:LipSyncRemote", repo: MeiGen-AI/InfiniteTalk, runner: remote}

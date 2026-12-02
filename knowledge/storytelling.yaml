@@ -1,0 +1,24 @@
+story_arc_validation:
+  banned_structure: "Fact -> Fact -> Fact -> Fact (Flat information dump)"
+  required_arc:
+    beat_1_mystery:
+      function: "Hook viewer with counter-intuitive paradox"
+      target_time: "0.0 - 1.5s"
+    beat_2_context:
+      function: "Ground the physical environment & basic anatomy"
+      target_time: "2.0 - 15.0s"
+    beat_3_escalation:
+      function: "Introduce the danger, force, or high-stakes physical limit"
+      target_time: "15.0 - 45.0s"
+    beat_4_reveal:
+      function: "Uncover the non-obvious engineering or physical solution"
+      target_time: "45.0 - 85.0s"
+    beat_5_payoff:
+      function: "Synthesis, historical lesson, and infinite loop resolution"
+      target_time: "85.0 - end"
+
+  script_validator:
+    check_mystery: true
+    check_stakes: true
+    check_counter_intuitive_reveal: true
+    check_loop_ending: true

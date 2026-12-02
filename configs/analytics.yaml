@@ -1,0 +1,13 @@
+min_group: 10
+windows_hours:
+  24h: 24
+  72h: 72
+  7d: 168
+# Mosseri, 2026: watch time everywhere; sends (IG labels them shares) for non-followers; likes for followers.
+weights:
+  avg_watch_time: 0.45
+  shares: 0.30
+  likes: 0.15
+  saves: 0.10
+  reach: 0.00
+experiment_share: 0.2

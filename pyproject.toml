@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "videostudio"
+version = "1.0.0"
+description = "AI-powered video generation platform with unified LLM, RAG, automation, and analytics layers"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+    "Pillow>=10",
+    "boto3>=1.34",
+    "pydantic>=2.0",
+    "requests>=2.31",
+    "numpy>=1.24",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+llm = ["google-genai>=1.0", "openai>=1.0", "groq>=0.4", "anthropic>=0.18"]
+video = ["edge-tts>=6.1.19", "opencv-python-headless>=4.8", "moviepy>=1.0", "pysubs2>=1.6", "srt>=3.5"]
+speech = ["soundfile>=0.12", "pyloudnorm>=0.1", "librosa>=0.10"]
+rag = ["faiss-cpu>=1.7", "chromadb>=0.4", "sentence-transformers>=2.2"]
+automation = ["playwright>=1.40", "selenium>=4.15", "beautifulsoup4>=4.12"]
+data = ["pandas>=2.0", "scikit-learn>=1.3"]
+api = ["fastapi>=0.100", "uvicorn>=0.23"]
+research = ["yt-dlp>=2023.10", "duckduckgo-search>=4.0"]
+all = [
+    "videostudio[llm,video,speech,rag,automation,data,api,research]",
+]
+
+[project.scripts]
+studio = "studio.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["studio*", "adapters*", "ai_platform*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

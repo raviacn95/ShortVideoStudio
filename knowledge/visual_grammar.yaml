@@ -1,0 +1,37 @@
+visual_grammar:
+  canvas:
+    width: 1080
+    height: 1920
+    aspect_ratio: "9:16"
+
+  safe_zones:
+    top_clearance_px: 230
+    bottom_clearance_px: 380
+    right_margin_px: 125
+    left_margin_px: 75
+    card_max_width_px: 880
+    card_vertical_anchor_px: 1240
+
+  color_harmonies:
+    aviation:
+      primary: "#0284C7"     # Sky blue
+      accent: "#38BDF8"      # Light cyan
+      slate_vignette: "#0B131E"
+      status_dot: "#38BDF8"
+    engineering_electrical:
+      primary: "#CA8A04"     # Deep gold
+      accent: "#FACC15"      # Volt yellow
+      slate_vignette: "#0B0E14"
+      status_dot: "#FEF08A"
+    materials_pressure:
+      primary: "#0369A1"     # Aero deep
+      accent: "#7DD3FC"      # Frost ice
+      slate_vignette: "#060F1A"
+      status_dot: "#7DD3FC"
+
+  big_numbers:
+    font_family: "'JetBrains Mono', monospace"
+    font_size_px: 160
+    line_weight: 900
+    letter_spacing_px: -3
+    glow_radius_px: 480

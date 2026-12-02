@@ -1,0 +1,139 @@
+# Open-Source Diffusion Architecture Knowledge Base
+# Codifies models, LoRAs, adapters, and prompt templates for commercial, royalty-free, local AI video generation.
+
+architecture_overview:
+  name: "Open Diffusion Local Pipeline"
+  compliance: "Strict Commercial IP Safety - No Disney, Pixar, Marvel, DC, or trademarked character tokens"
+  stack:
+    base_generation: "FLUX.1-dev / SDXL 1.0 / DreamShaper XL"
+    identity_consistency: "PuLID / IP-Adapter-FaceID-PlusV2"
+    composition_control: "ControlNet (OpenPose, Depth, Canny)"
+    facial_micro_expressions: "Dedicated Emotion LoRAs (Shock, Crying, Fear, Joy, Anger, Grief)"
+    face_restoration: "CodeFormer (fidelity 0.7) / GFPGAN"
+    upscaling: "RealESRGAN_x4plus / 4x-UltraSharp"
+    video_motion: "Dynamic crop/pan-zoom hardware compositor (QSV/NVENC)"
+
+base_models:
+  flux_1_dev:
+    repo_id: "black-forest-labs/FLUX.1-dev"
+    type: "12B Flow Transformer (Rectified Flow)"
+    strengths:
+      - "Unmatched prompt adherence"
+      - "Exceptional hand & micro-facial geometry"
+      - "High dynamic range cinematic photorealism & stylized rendering"
+      - "Flawless volumetric lighting and subsurface scattering"
+    recommended_guidance: 3.5
+    recommended_steps: 28
+    prompt_style: "Natural language descriptive paragraphs with focal length, lighting, and emotional cues"
+
+  juggernaut_xl:
+    repo_id: "RunDiffusion/Juggernaut-XL-v9"
+    type: "SDXL 1.0 Checkpoint"
+    strengths:
+      - "Cinematic movie scene lighting"
+      - "Deep dramatic shadows and rich textures"
+      - "Realistic human facial closeups and emotional expressions"
+    recommended_guidance: 6.0
+    recommended_steps: 32
+
+  realvis_xl:
+    repo_id: "SG161222/RealVisXL_V4.0"
+    type: "SDXL 1.0 Checkpoint"
+    strengths:
+      - "Documentary realism and naturalistic skin pores"
+      - "Authentic aging wrinkles, tear glints, and sweat beads"
+      - "Zero plastic AI skin texture"
+    recommended_guidance: 5.5
+    recommended_steps: 30
+
+  dreamshaper_xl:
+    repo_id: "Lykon/dreamshaper-xl-v2-turbo"
+    type: "SDXL Turbo / Stylized"
+    strengths:
+      - "Top-tier 3D stylized character aesthetic"
+      - "Storybook warmth, vivid saturation, emotional appeal"
+      - "High speed generation (8-14 steps)"
+    recommended_guidance: 2.0
+    recommended_steps: 12
+
+  animagine_xl:
+    repo_id: "cagliostrolab/animagine-xl-3.1"
+    type: "SDXL Anime / Stylized Illustration"
+    strengths:
+      - "High fidelity illustrative lineart and cell-shading"
+      - "Dynamic action anime poses and dramatic angles"
+
+  toonyou:
+    repo_id: "ToonYou SDXL Edition"
+    type: "3D Cartoon / Stylized Feature Film"
+    strengths:
+      - "Expressive stylized feature film aesthetic without copyright infringement"
+      - "Subsurface skin glow, soulful eyes, expressive mouths"
+
+identity_consistency:
+  pulid:
+    name: "Pure and Lightning ID (PuLID)"
+    method: "Contrastive alignment between face feature space and UNet/DiT cross-attention"
+    strength: 0.85
+    advantage: "Maintains facial identity while allowing extreme emotional distortion (crying, yawning, shock)"
+
+  ip_adapter_faceid:
+    name: "IP-Adapter-FaceID-PlusV2"
+    method: "InsightFace embedding projection into cross-attention layers"
+    weight: 0.75
+    adapter_scale: 0.80
+    reference_turnaround:
+      - "Neutral frontal portrait"
+      - "45-degree angle profile"
+      - "Extreme smile / laughter"
+      - "Distressed / sorrowful expression"
+
+composition_controlnet:
+  openpose:
+    model: "controlnet-openpose-sdxl-1.0"
+    scale: 0.80
+    use_case: "Locks character stance, hand position, and neck posture during dramatic reveals"
+  depth:
+    model: "controlnet-depth-zoe-sdxl"
+    scale: 0.65
+    use_case: "Preserves cinematic depth-of-field separation between subject and atmospheric background"
+  canny:
+    model: "controlnet-canny-sdxl-1.0"
+    scale: 0.50
+    use_case: "Hard surface prop geometry (Nokia phone, safe drawers, certificate)"
+
+emotion_loras:
+  shock_terror:
+    lora_id: "emotion_shock_extreme_v2"
+    weight: 0.90
+    triggers: "wide eyes, fully dilated pupils, parted lips, gasping breath, frozen disbelief"
+  crying_grief:
+    lora_id: "emotion_crying_heartbreak_v2"
+    weight: 0.95
+    triggers: "tears streaming down cheeks, glistening tear tracks, sorrowful brows, trembling lips, wet eyelashes"
+  fear_panic:
+    lora_id: "emotion_fear_panic_v1"
+    weight: 0.85
+    triggers: "furrowed raised inner eyebrows, cold sweat on temples, defensive recoil, pale skin"
+  joy_triumph:
+    lora_id: "emotion_joy_ecstatic_v1"
+    weight: 0.75
+    triggers: "radiant crinkling laugh lines, authentic wide smile, sparkling iris reflections, relaxed brow"
+  rage_fury:
+    lora_id: "emotion_rage_furious_v1"
+    weight: 0.85
+    triggers: "clenched jaw, bared teeth, flared nostrils, downward-angled intense furrowed brows"
+  quiet_wisdom:
+    lora_id: "emotion_quiet_wisdom_v1"
+    weight: 0.70
+    triggers: "gentle melancholic warmth, serene slight smile, knowing crinkles around eyes, peaceful poise"
+
+post_processing:
+  face_enhancement:
+    tool: "CodeFormer"
+    fidelity_weight: 0.70
+    description: "Restores anatomical micro-details in pupils, irises, and lips without altering character identity"
+  upscaling:
+    tool: "RealESRGAN_x4plus"
+    scale: 2.0
+    output_res: "1080x1920 (9:16 vertical cinema standard)"

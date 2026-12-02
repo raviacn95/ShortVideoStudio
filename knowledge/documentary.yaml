@@ -1,0 +1,29 @@
+documentary_standards:
+  evidence_ratio:
+    target_percentage_range: [70, 80]
+    optimal_target: 75.0
+    min_cuts_reel: 35
+    optimal_cuts_reel: 36
+    max_cuts_reel: 45
+    cut_cadence_seconds: [2.0, 3.2]
+    rationale: "Viewers trust real-looking images much more; 70-80% authentic photographic assets combined with 2-3s cuts doubles retention"
+    max_consecutive_cartoons: 1
+    max_consecutive_photos: 5
+
+  sources:
+    trusted:
+      - "wikimedia_commons"
+      - "public_domain_archives"
+      - "nasa_technical_reports"
+      - "faa_safety_briefs"
+      - "national_grid_engineering"
+    banned:
+      - "unattributed_ai_hallucinations_of_real_events"
+      - "stock_photos_misrepresenting_historical_accidents"
+
+  hedging_guidelines:
+    rules:
+      - "Use 'typically' or 'आमतौर पर' for engineering specifications subject to manufacturer variance"
+      - "Use 'approximately' or 'लगभग' for wildlife mortality or variable population statistics"
+      - "Explicitly name fuel grades (e.g. 'Jet A-1') rather than generic fuel"
+      - "Present retention optimization as testable hypotheses rather than absolute truths"

@@ -1,0 +1,78 @@
+{
+  "topic": "The Rescue of the 33 Chilean Miners",
+  "era": "August - October 2010",
+  "assets": {
+    "shot_01a": {
+      "entity": "San Jos\u00e9 Mine Collapse Site in Atacama Desert",
+      "confidence": 1.0,
+      "provenance": "Chilean Ministry of Mining / Wikimedia Commons",
+      "status": "PASS"
+    },
+    "shot_01b": {
+      "entity": "Deep Underground Mine Shaft Descent Video",
+      "confidence": 0.95,
+      "provenance": "Mining Archives / Wikimedia Commons",
+      "status": "PASS"
+    },
+    "shot_02a": {
+      "entity": "The 33 Trapped Miners Gathered in Underground Shelter",
+      "confidence": 1.0,
+      "provenance": "NASA / Chilean Government Public Domain",
+      "status": "PASS"
+    },
+    "shot_03a": {
+      "entity": "President Pi\u00f1era Holding the Red Ink Note 'Estamos bien en el refugio los 33'",
+      "confidence": 1.0,
+      "provenance": "Presidencia de Chile / Wikimedia Commons",
+      "status": "PASS"
+    },
+    "shot_03b": {
+      "entity": "Campamento Esperanza (Camp Hope) Families Vigil",
+      "confidence": 0.98,
+      "provenance": "Presidencia de Chile / Wikimedia Commons",
+      "status": "PASS"
+    },
+    "shot_04a": {
+      "entity": "Heavy Borehole Drill Rig Penetrating Rock",
+      "confidence": 0.95,
+      "provenance": "Engineering Archives / Wikimedia Commons",
+      "status": "PASS"
+    },
+    "shot_04b": {
+      "entity": "F\u00e9nix 2 Steel Rescue Capsule Presentation",
+      "confidence": 1.0,
+      "provenance": "Armada de Chile / Wikimedia Commons",
+      "status": "PASS"
+    },
+    "shot_05a": {
+      "entity": "First Rescuer Entering F\u00e9nix 2 Capsule to Descend 700m",
+      "confidence": 1.0,
+      "provenance": "Presidencia de Chile / Wikimedia Commons",
+      "status": "PASS"
+    },
+    "shot_05b": {
+      "entity": "Testing of the Winch and Hoist Rig at the Surface",
+      "confidence": 0.98,
+      "provenance": "Presidencia de Chile / Wikimedia Commons",
+      "status": "PASS"
+    },
+    "shot_06a": {
+      "entity": "Florencio \u00c1valos First Miner Rescued Alive Embracing His Family",
+      "confidence": 1.0,
+      "provenance": "Presidencia de Chile / Wikimedia Commons",
+      "status": "PASS"
+    },
+    "shot_06b": {
+      "entity": "Mario Sep\u00falveda Emerges Cheering and Handing Out Rocks",
+      "confidence": 1.0,
+      "provenance": "Presidencia de Chile / Wikimedia Commons",
+      "status": "PASS"
+    },
+    "shot_07a": {
+      "entity": "The Multinational Rescue Engineers and Medical Specialists",
+      "confidence": 0.99,
+      "provenance": "Presidencia de Chile / Wikimedia Commons",
+      "status": "PASS"
+    }
+  }
+}

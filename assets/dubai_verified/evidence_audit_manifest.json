@@ -1,0 +1,84 @@
+{
+  "topic": "How Dubai Went From Desert to Global City",
+  "era": "1960 - Present",
+  "assets": {
+    "shot_01a": {
+      "entity": "Deira Clock Tower Under Construction in 1960s Empty Desert",
+      "confidence": 0.98,
+      "provenance": "Dubai Municipality Archives / Wikimedia Commons",
+      "status": "PASS"
+    },
+    "shot_01b": {
+      "entity": "Google Earth Satellite Timelapse - 40 Years of Dubai Urban Growth",
+      "confidence": 1.0,
+      "provenance": "Google Earth / NASA Landsat Public Domain",
+      "status": "PASS"
+    },
+    "shot_02a": {
+      "entity": "Modern Downtown Dubai Skyline & Financial Center",
+      "confidence": 0.98,
+      "provenance": "Wikimedia Commons CC-BY-SA",
+      "status": "PASS"
+    },
+    "shot_03a": {
+      "entity": "His Highness Sheikh Rashid bin Saeed Al Maktoum Official Portrait",
+      "confidence": 1.0,
+      "provenance": "Government of Dubai / Wikimedia Commons",
+      "status": "PASS"
+    },
+    "shot_03b": {
+      "entity": "Traditional Wooden Trading Dhows on Dubai Creek",
+      "confidence": 0.96,
+      "provenance": "Wikimedia Commons CC-BY-SA",
+      "status": "PASS"
+    },
+    "shot_04a": {
+      "entity": "Jebel Ali Port Container Terminal & Cranes",
+      "confidence": 0.97,
+      "provenance": "DP World / Wikimedia Commons",
+      "status": "PASS"
+    },
+    "shot_05b": {
+      "entity": "Sheikh Zayed Road High-Speed Skyscraper Artery at Night",
+      "confidence": 0.95,
+      "provenance": "Wikimedia Commons CC-BY-SA",
+      "status": "PASS"
+    },
+    "shot_06a": {
+      "entity": "Emirates Airline Flagship Aircraft",
+      "confidence": 0.98,
+      "provenance": "Aviation Photography / Wikimedia Commons",
+      "status": "PASS"
+    },
+    "shot_07a": {
+      "entity": "Burj Al Arab 7-Star Sail Hotel on Island",
+      "confidence": 0.99,
+      "provenance": "Wikimedia Commons CC-BY-SA",
+      "status": "PASS"
+    },
+    "shot_07b": {
+      "entity": "Palm Jumeirah Artificial Island Aerial From Above",
+      "confidence": 0.99,
+      "provenance": "Wikimedia Commons CC-BY-SA",
+      "status": "PASS"
+    },
+    "shot_08a": {
+      "entity": "Burj Khalifa Tower Under Construction with Cranes (2008)",
+      "confidence": 0.99,
+      "provenance": "Wikimedia Commons CC-BY-SA",
+      "status": "PASS"
+    },
+    "shot_09a": {
+      "entity": "Burj Khalifa Skyscraper & Downtown Dubai Illumination Video",
+      "confidence": 0.98,
+      "provenance": "Wikimedia Commons Video Collection",
+      "status": "PASS"
+    },
+    "shot_09b": {
+      "entity": "Panoramic Modern Dubai Skyline at Twilight",
+      "confidence": 0.98,
+      "provenance": "Wikimedia Commons CC-BY-SA",
+      "status": "PASS"
+    }
+  }
+}

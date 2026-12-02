@@ -1,0 +1,107 @@
+{
+  "target_duration_sec": 74.0,
+  "max_subshot_sec": 4.5,
+  "hook_window_sec": 2.0,
+  "history": [
+    {
+      "topic": "Apollo 12 Lightning Strike (SCE to AUX)",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "The Night a Bear Nearly Started World War III",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "480 Million Copper Needles in Orbit",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "Why It Took 300+ Pages to Prove 1+1=2",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "The Christmas Catalog Era (Pages 247-263)",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "Apollo 12 Lightning Strike (SCE to AUX)",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "The Night a Bear Nearly Started World War III",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "480 Million Copper Needles in Orbit",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "Why It Took 300+ Pages to Prove 1+1=2",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "The Christmas Catalog Era (Pages 247-263)",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "The Christmas Catalog Era (Pages 247-263)",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "480 Million Copper Needles in Orbit",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "Why It Took 300+ Pages to Prove 1+1=2",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "The Night a Bear Nearly Started World War III",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "Apollo 12 Lightning Strike (SCE to AUX)",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "The Christmas Catalog Era (Pages 247-263)",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "480 Million Copper Needles in Orbit",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "Why It Took 300+ Pages to Prove 1+1=2",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "The Night a Bear Nearly Started World War III",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    },
+    {
+      "topic": "Apollo 12 Lightning Strike (SCE to AUX)",
+      "duration_sec": 78.0,
+      "target_sec": 74.0
+    }
+  ]
+}

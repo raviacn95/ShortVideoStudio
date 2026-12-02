@@ -1,0 +1,268 @@
+[
+  {
+    "type": "graphic",
+    "src": "procedural_scene_01",
+    "dur": 3.13,
+    "license": "procedural",
+    "beat": "hook",
+    "beat_idx": 0,
+    "scene_idx": 0
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_anchal\\police_photos\\pol_05.jpg",
+    "dur": 3.13,
+    "license": "press_editorial",
+    "beat": "hook",
+    "beat_idx": 0,
+    "is_police": true,
+    "attribution": "newindianexpress.com (newindianexpress.com)"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_anchal\\press_photos\\press_12.jpg",
+    "dur": 3.13,
+    "license": "press_editorial",
+    "beat": "hook",
+    "beat_idx": 0,
+    "is_police": false,
+    "attribution": "anandabazar.com (anandabazar.com)"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_02",
+    "dur": 2.72,
+    "license": "procedural",
+    "beat": "setup",
+    "beat_idx": 1,
+    "scene_idx": 1
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_anchal\\press_photos\\press_01.jpg",
+    "dur": 2.72,
+    "license": "press_editorial",
+    "beat": "setup",
+    "beat_idx": 1,
+    "is_police": false,
+    "attribution": "onmanorama.com (onmanorama.com)"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_anchal\\press_photos\\press_06.jpg",
+    "dur": 2.71,
+    "license": "press_editorial",
+    "beat": "setup",
+    "beat_idx": 1,
+    "is_police": false,
+    "attribution": "newindianexpress.com (newindianexpress.com)"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_anchal\\press_photos\\press_02.jpg",
+    "dur": 4.32,
+    "license": "press_editorial",
+    "beat": "setup",
+    "beat_idx": 2,
+    "is_police": false,
+    "attribution": "people.com (people.com)"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_03",
+    "dur": 4.33,
+    "license": "procedural",
+    "beat": "setup",
+    "beat_idx": 2,
+    "scene_idx": 2
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_anchal\\police_photos\\pol_03.jpg",
+    "dur": 3.74,
+    "license": "press_editorial",
+    "beat": "tension",
+    "beat_idx": 3,
+    "is_police": true,
+    "attribution": "in.worldorgs.com (in.worldorgs.com)"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_anchal\\press_photos\\press_14.jpg",
+    "dur": 3.75,
+    "license": "press_editorial",
+    "beat": "tension",
+    "beat_idx": 3,
+    "is_police": true,
+    "attribution": "storage.googleapis.com (storage.googleapis.com)"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_04",
+    "dur": 4.35,
+    "license": "procedural",
+    "beat": "tension",
+    "beat_idx": 4,
+    "scene_idx": 3
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_anchal\\press_photos\\press_17.jpg",
+    "dur": 4.34,
+    "license": "press_editorial",
+    "beat": "tension",
+    "beat_idx": 4,
+    "is_police": false,
+    "attribution": "villagebackwaters.com (villagebackwaters.com)"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_05",
+    "dur": 3.29,
+    "license": "procedural",
+    "beat": "tension",
+    "beat_idx": 5,
+    "scene_idx": 4
+  },
+  {
+    "type": "video_clip",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\crime_anchal\\clips\\clip_ai_scan.webm",
+    "dur": 3.29,
+    "license": "cc_by",
+    "attribution": "Wikimedia Commons (CC BY 3.0)",
+    "beat": "tension",
+    "beat_idx": 5,
+    "emotion": "noir_crt",
+    "seek_s": 1.0,
+    "badge": "CRT SURVEILLANCE \u2022 19-YR COVER"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_anchal\\press_photos\\press_20.jpg",
+    "dur": 3.29,
+    "license": "press_editorial",
+    "beat": "tension",
+    "beat_idx": 5,
+    "is_police": false,
+    "attribution": "tamil.timesnownews.com (tamil.timesnownews.com)"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_anchal\\police_photos\\pol_04.jpg",
+    "dur": 3.63,
+    "license": "press_editorial",
+    "beat": "turn",
+    "beat_idx": 6,
+    "is_police": true,
+    "attribution": "deccanchronicle.com (deccanchronicle.com)"
+  },
+  {
+    "type": "video_clip",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\crime_anchal\\clips\\clip_cyber_scan.mp4",
+    "dur": 3.63,
+    "license": "mixkit_free",
+    "attribution": "Mixkit Free License (Dramatization)",
+    "beat": "turn",
+    "beat_idx": 6,
+    "emotion": "tech_scan",
+    "seek_s": 1.0,
+    "badge": "B-ROLL \u2022 AI TECH WING"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_09",
+    "dur": 4.0,
+    "license": "procedural",
+    "beat": "turn",
+    "beat_idx": 7,
+    "scene_idx": 8
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_anchal\\press_photos\\press_13.jpg",
+    "dur": 3.99,
+    "license": "press_editorial",
+    "beat": "turn",
+    "beat_idx": 7,
+    "is_police": false,
+    "attribution": "in.mashable.com (in.mashable.com)"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_06",
+    "dur": 2.77,
+    "license": "procedural",
+    "beat": "turn",
+    "beat_idx": 8,
+    "scene_idx": 5
+  },
+  {
+    "type": "video_clip",
+    "src": "C:\\Users\\ravir\\OneDrive\\Music\\ShortVideoStudio\\assets\\crime_anchal\\clips\\clip_police_siren.mp4",
+    "dur": 2.77,
+    "license": "mixkit_free",
+    "attribution": "Mixkit Free License (Dramatization)",
+    "beat": "turn",
+    "beat_idx": 8,
+    "emotion": "danger_siren",
+    "seek_s": 2.0,
+    "badge": "REENACTMENT \u2022 POLICE RAID"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_anchal\\press_photos\\press_03.jpg",
+    "dur": 2.76,
+    "license": "press_editorial",
+    "beat": "turn",
+    "beat_idx": 8,
+    "is_police": true,
+    "attribution": "timesnownews.com (timesnownews.com)"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_07",
+    "dur": 3.88,
+    "license": "procedural",
+    "beat": "payoff_loop",
+    "beat_idx": 9,
+    "scene_idx": 6
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_anchal\\pd_photos\\ov_05.jpg",
+    "dur": 3.87,
+    "license": "cc0",
+    "beat": "payoff_loop",
+    "beat_idx": 9,
+    "is_police": false
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_08",
+    "dur": 2.99,
+    "license": "procedural",
+    "beat": "payoff_loop",
+    "beat_idx": 10,
+    "scene_idx": 7
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_anchal\\press_photos\\press_11.jpg",
+    "dur": 2.99,
+    "license": "press_editorial",
+    "beat": "payoff_loop",
+    "beat_idx": 10,
+    "is_police": false,
+    "attribution": "hindustantimes.com (hindustantimes.com)"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_anchal\\press_photos\\press_04.jpg",
+    "dur": 2.98,
+    "license": "press_editorial",
+    "beat": "payoff_loop",
+    "beat_idx": 10,
+    "is_police": false,
+    "attribution": "hindustantimes.com (hindustantimes.com)"
+  }
+]

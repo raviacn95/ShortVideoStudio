@@ -1,0 +1,16 @@
+evidence_validation:
+  min_confidence_score: 0.85
+  rule_14_asset_match:
+    require_provenance: true
+    rejection_condition: "No verifiable evidence asset available for factual claim"
+  rule_17_priority:
+    principle: "Correct image > Beautiful image"
+    guideline: "A real archival black-and-white grainy photo of the exact 1954 Comet crash is vastly superior to a sleek AI hallucinated cartoon of an airplane crash"
+
+  verification_schema:
+    fact_id: "string"
+    claim_text: "string"
+    evidence_asset: "string"
+    source_origin: "string"
+    confidence_score: "float (0.0 - 1.0)"
+    qa_status: "PASS | FAIL"

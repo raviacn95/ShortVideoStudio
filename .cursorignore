@@ -1,0 +1,14 @@
+vendor/
+models/
+jobs/
+data/
+node_modules/
+.venv/
+__pycache__/
+*.mp4
+*.wav
+*.safetensors
+*.ckpt
+*.pth
+*.onnx
+*.bin

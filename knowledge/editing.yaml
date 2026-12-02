@@ -1,0 +1,30 @@
+editing_mastery:
+  murch_rule_of_six:
+    1_emotion: 0.51      # Is the cut true to the emotion of the moment?
+    2_story: 0.23        # Does the cut advance the story?
+    3_rhythm: 0.10       # Does it fall at a rhythmically right moment?
+    4_eye_trace: 0.07    # Does it respect the viewer's focal position across the cut?
+    5_planarity: 0.05    # Does it respect 2D screen grammar (180-degree rule)?
+    6_3d_space: 0.04     # Does it respect 3D continuity of space?
+    priority_rule: "Never trade emotion for continuity. If you must sacrifice, sacrifice from the bottom up."
+
+  short_form_cadence:
+    first_10_seconds:
+      min_visual_changes: 4
+      target_asl_seconds: 2.5
+    middle_sections:
+      target_asl_seconds: 4.2
+      pattern_interrupt_frequency_seconds: 5.5
+    climax_and_reveal:
+      motion: "dramatic_hold_or_slow_push"
+      target_asl_seconds: 5.0
+    last_frame:
+      rule: "infinite_loop_mirror"
+
+  sound_picture_linkage:
+    j_cuts:
+      lead_time_ms: 180
+      purpose: "Sound leads picture to create subliminal forward curiosity"
+    l_cuts:
+      lingering_time_ms: 220
+      purpose: "Sound lingers to smooth visual contrast and preserve emotional resonance"

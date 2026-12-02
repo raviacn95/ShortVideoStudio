@@ -1,0 +1,26 @@
+[
+  {
+    "name": "clip_shadi_dance",
+    "src": "assets\\crime_anchal\\clips\\clip_shadi_dance.mp4",
+    "query": "wedding dance",
+    "emotion": "celebration_to_danger",
+    "source": "Mixkit Free License",
+    "duration": 15.0
+  },
+  {
+    "name": "clip_police_siren",
+    "src": "assets\\crime_anchal\\clips\\clip_police_siren.mp4",
+    "query": "police lights night",
+    "emotion": "danger_siren",
+    "source": "Mixkit Free License",
+    "duration": 14.62
+  },
+  {
+    "name": "clip_ai_scan",
+    "src": "assets\\crime_anchal\\clips\\clip_ai_scan.webm",
+    "query": "face recognition",
+    "emotion": "tech_scan",
+    "source": "Wikimedia Commons (CC BY 3.0)",
+    "duration": 18.31
+  }
+]

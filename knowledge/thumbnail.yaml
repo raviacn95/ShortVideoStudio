@@ -1,0 +1,28 @@
+thumbnail_intelligence:
+  export_count: 5
+  naming_pattern: "cover_{idx:02d}.jpg"
+  scoring_dimensions:
+    curiosity:
+      weight: 0.35
+      criteria: "Unexplained anomaly, dramatic question, or visual paradox"
+    object_prominence:
+      weight: 0.25
+      criteria: "Clear single focal point occupying >35% of frame"
+    contrast:
+      weight: 0.20
+      criteria: "High dynamic range between subject and dark background"
+    readability:
+      weight: 0.20
+      criteria: "Instant comprehension at mobile feed size (120x213 thumbnail)"
+
+  strategies:
+    aviation:
+      preferred_visuals:
+        - "Extreme close-up of tiny breather hole with ice crystals"
+        - "Massive 250 TONNES callout on glowing wing spar"
+        - "De Havilland Comet square window wreckage cutaway"
+    engineering:
+      preferred_visuals:
+        - "Helicopter lineman touching 500,000V live line"
+        - "Birds perched on 100,000V wire with zero current spark"
+        - "8 PSI full-screen red pressure differential ring"

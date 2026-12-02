@@ -1,0 +1,104 @@
+# Emotional Timelines for the 3 Viral Story Master Reels
+# Maps narrative seconds, beats, character states, and shot cadence to emotion curves.
+
+stories:
+  lottery:
+    title: "The Lottery Ticket Nobody Wanted"
+    theme: "Karma, Greed vs Humanity"
+    character_leads:
+      - "raghav_v1"
+      - "nephew_v1"
+      - "worker_v1"
+    timeline:
+      0_to_15s:
+        phase: "The Fatal Mistake & Quiet Isolation"
+        primary_emotion: "loneliness & sorrow"
+        character_state: "raghav_v1 -> sadness_1 / quiet_wisdom"
+        shot_mix: ["CW (funeral)", "INS (leather wallet)", "CU (raghav by window)", "ECU (single birthday candle)"]
+      15_to_35s:
+        phase: "The Ransack & Bitter Discard"
+        primary_emotion: "greed & contempt"
+        character_state: "nephew_v1 -> rage_1 / rage_3"
+        shot_mix: ["OTS (relatives opening drawers)", "RCU (nephew sneering)", "INS (empty metal safe)", "MS (nephew hurling wallet into bin)"]
+      35_to_60s:
+        phase: "The Will & The 28 Crore Jackpot Shocker"
+        primary_emotion: "curiosity -> paralyzing shock"
+        character_state: "relatives -> shock_2; nephew -> shock_3"
+        shot_mix: ["MS (lawyer unsealing will)", "CU (smiling confident heirs)", "ECU (lottery ticket numbers)", "RCU (nephew jaw dropped in horror)"]
+      60_to_85s:
+        phase: "The Landfill Panic & Desperate Frenzy"
+        primary_emotion: "manic panic & frenzy"
+        character_state: "nephew_v1 -> panic_2"
+        shot_mix: ["CW (mountain of trash)", "MS (relatives in suits digging trash)", "INS (excavator bucket)", "CALLOUT (50 Lakh Reward)"]
+      85_to_117s:
+        phase: "The Noble Payoff & Catharsis"
+        primary_emotion: "profound gratitude & poetic justice"
+        character_state: "worker_v1 -> crying_3 / relief_2; raghav_v1 -> quiet_wisdom"
+        shot_mix: ["CU (sanitation worker honest eyes)", "MS (recovering mother in hospital)", "CW (new village hospital)", "RCU (raghav smiling peaceful)"]
+
+  voice20:
+    title: "The Voice From 20 Years Ago"
+    theme: "Grief, Unconditional Paternal Love, Timeless Connection"
+    character_leads:
+      - "aarav_v1"
+      - "father_v1"
+    timeline:
+      0_to_15s:
+        phase: "The Impossible Ring in the Attic"
+        primary_emotion: "nostalgia & curiosity"
+        character_state: "aarav_v1 -> curiosity_1 / curiosity_2"
+        shot_mix: ["CW (sunbeams in dusty attic)", "MS (clearing cardboard boxes)", "INS (Nokia 3310)", "RCU (aarav brow furrowed in wonder)"]
+      15_to_35s:
+        phase: "The Miracle Power & Screen Awakening"
+        primary_emotion: "wonder & anticipation"
+        character_state: "aarav_v1 -> curiosity_3 / shock_1"
+        shot_mix: ["INS (thick pin charger)", "ECU (monochrome LCD lighting up)", "MS (aarav leaning in)", "CALLOUT (Battery 100%)"]
+      35_to_55s:
+        phase: "The Vibration & Caller ID: DAD"
+        primary_emotion: "paralyzing shock & dread"
+        character_state: "aarav_v1 -> shock_2 / fear_2"
+        shot_mix: ["MS (phone vibrating on wood)", "ECU (Caller ID: DAD)", "RCU (aarav dilated pupils, trembling lip)", "INS (2004 gravestone)"]
+      55_to_75s:
+        phase: "The Trembling Answer & Archival Voice"
+        primary_emotion: "heart-stopping suspense -> overwhelming tenderness"
+        character_state: "aarav_v1 -> fear_3 / sadness_2; father_v1 -> joy_1"
+        shot_mix: ["ECU (finger trembling on green key)", "CU (phone pressed to ear in dark)", "MS (father holding baby in 2004)", "RCU (father smiling warmly)"]
+      75_to_115s:
+        phase: "The Life Lessons & The Cathartic Tear"
+        primary_emotion: "deep tearful catharsis & unconditional love"
+        character_state: "aarav_v1 -> crying_2 / crying_3; father_v1 -> quiet_wisdom"
+        shot_mix: ["MS (father teaching bicycle)", "CU (mother and son walking)", "ECU (tear drop falling on Nokia screen)", "RCU (aarav clutching phone to chest weeping with peace)"]
+
+  failed_exam:
+    title: "The Boy Who Failed Every Exam"
+    theme: "Redemption, Underdog Tenacity, Vision vs Conformity"
+    character_leads:
+      - "rahul_young"
+      - "rahul_founder"
+      - "principal_v1"
+    timeline:
+      0_to_20s:
+        phase: "The Humiliation & Zero Score Hook"
+        primary_emotion: "shame & alienation"
+        character_state: "rahul_young -> sadness_1 / sadness_2"
+        shot_mix: ["ECU (report card red marks '0/100')", "MS (rahul head down on school desk)", "CW (prestigious school facade)", "RCU (teacher scolding)"]
+      20_to_40s:
+        phase: "Classroom Mockery & Parental Grief"
+        primary_emotion: "isolation & heavy heart"
+        character_state: "rahul_young -> sadness_2; principal_v1 -> strict_scold"
+        shot_mix: ["MS (students pointing and laughing)", "CU (strict teacher at blackboard)", "OTS (worried parents at dinner)", "INS (crumpled exam papers)"]
+      40_to_65s:
+        phase: "The Midnight Terminal & The Double Failure"
+        primary_emotion: "intense focus & stubborn resilience"
+        character_state: "rahul_young -> intense_focus / quiet_resolve"
+        shot_mix: ["CU (blue code reflection in round glasses)", "MS (hands flying on mechanical keyboard)", "INS (board exam fail notice)", "RCU (rahul resolute walking in rain)"]
+      65_to_90s:
+        phase: "The 80 Crore Exit & The Grand Invitation"
+        primary_emotion: "vindication & awe"
+        character_state: "rahul_founder -> quiet_wisdom / humble_smile"
+        shot_mix: ["CW (modern glass tech HQ)", "INS (front page newspaper headline)", "CALLOUT ($10,000,000 Acquisition)", "MS (golden jubilee auditorium)"]
+      90_to_116s:
+        phase: "The Standing Ovation & The Iconic Punchline"
+        primary_emotion: "triumphant pride & inspiring clarity"
+        character_state: "rahul_founder -> triumphant_presence; principal_v1 -> humble_reverence"
+        shot_mix: ["CW (1200 people standing ovation)", "CU (principal with mic asking secret)", "RCU (rahul taking mic smiling calmly)", "ECU (rahul speaking punchline: 'Ask what I can do!')"]

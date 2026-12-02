@@ -1,0 +1,198 @@
+[
+  {
+    "type": "graphic",
+    "src": "procedural_scene_01",
+    "dur": 3.25,
+    "license": "procedural",
+    "beat": "hook"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_hathnikund\\press_photos\\press_08.jpg",
+    "dur": 3.25,
+    "license": "press_editorial",
+    "beat": "hook",
+    "attribution": "thehindu.com (thehindu.com)",
+    "meta_license": "Courtesy: thehindu.com"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_hathnikund\\press_photos\\press_03.jpg",
+    "dur": 3.25,
+    "license": "press_editorial",
+    "beat": "hook",
+    "attribution": "rediff.com (rediff.com)",
+    "meta_license": "Courtesy: rediff.com"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_02",
+    "dur": 3.25,
+    "license": "procedural",
+    "beat": "hook"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_hathnikund\\pd_photos\\neutral_71.jpg",
+    "dur": 3.25,
+    "license": "cc_by",
+    "beat": "hook",
+    "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+    "meta_license": "CC BY-SA 4.0"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_hathnikund\\press_photos\\press_04.jpg",
+    "dur": 3.25,
+    "license": "press_editorial",
+    "beat": "hook",
+    "attribution": "dailypioneer.com (dailypioneer.com)",
+    "meta_license": "Courtesy: dailypioneer.com"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_03",
+    "dur": 3.25,
+    "license": "procedural",
+    "beat": "setup"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_hathnikund\\pd_photos\\real_60.jpg",
+    "dur": 3.25,
+    "license": "public_domain",
+    "beat": "setup",
+    "meta_license": "PUBLIC_DOMAIN"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_hathnikund\\pd_photos\\cc0_31.jpg",
+    "dur": 3.25,
+    "license": "cc0",
+    "beat": "setup",
+    "meta_license": "CC0"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_04",
+    "dur": 3.25,
+    "license": "procedural",
+    "beat": "setup"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_hathnikund\\press_photos\\press_05.jpg",
+    "dur": 3.25,
+    "license": "press_editorial",
+    "beat": "setup",
+    "attribution": "tribuneindia.com (tribuneindia.com)",
+    "meta_license": "Courtesy: tribuneindia.com"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_hathnikund\\pd_photos\\neutral_70.jpg",
+    "dur": 3.25,
+    "license": "cc0",
+    "beat": "setup",
+    "meta_license": "CC0"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_05",
+    "dur": 3.25,
+    "license": "procedural",
+    "beat": "tension"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_hathnikund\\pd_photos\\wiki_54.jpg",
+    "dur": 3.25,
+    "license": "cc_by",
+    "beat": "tension",
+    "attribution": "Pinakpani (CC BY-SA 4.0)",
+    "meta_license": "CC BY-SA 4.0"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_hathnikund\\pd_photos\\cc0_33.jpg",
+    "dur": 3.25,
+    "license": "cc0",
+    "beat": "tension",
+    "meta_license": "CC0"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_06",
+    "dur": 3.25,
+    "license": "procedural",
+    "beat": "turn"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_hathnikund\\pd_photos\\ov_17.jpg",
+    "dur": 3.25,
+    "license": "cc_by",
+    "beat": "turn",
+    "attribution": "Ivy Dawned (CC BY-SA)",
+    "meta_license": "CC BY-SA"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_hathnikund\\press_photos\\press_14.jpg",
+    "dur": 3.25,
+    "license": "press_editorial",
+    "beat": "turn",
+    "attribution": "airial.travel (airial.travel)",
+    "meta_license": "Courtesy: airial.travel"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_07",
+    "dur": 3.25,
+    "license": "procedural",
+    "beat": "turn"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_hathnikund\\press_photos\\press_12.jpg",
+    "dur": 3.25,
+    "license": "press_editorial",
+    "beat": "turn",
+    "attribution": "amarujala.com (amarujala.com)",
+    "meta_license": "Courtesy: amarujala.com"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_hathnikund\\pd_photos\\real_01.jpg",
+    "dur": 3.25,
+    "license": "cc_by",
+    "beat": "turn",
+    "attribution": "Owais Khursheed (Wikimedia Commons) (CC BY-SA 4.0)",
+    "meta_license": "CC BY-SA 4.0"
+  },
+  {
+    "type": "graphic",
+    "src": "procedural_scene_08",
+    "dur": 3.25,
+    "license": "procedural",
+    "beat": "payoff_loop"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_hathnikund\\press_photos\\press_16.jpg",
+    "dur": 3.25,
+    "license": "press_editorial",
+    "beat": "payoff_loop",
+    "attribution": "timesofindia.indiatimes.com (timesofindia.indiatimes.com)",
+    "meta_license": "Courtesy: timesofindia.indiatimes.com"
+  },
+  {
+    "type": "photo",
+    "src": "assets\\crime_hathnikund\\pd_photos\\ov_15.jpg",
+    "dur": 3.25,
+    "license": "cc_by",
+    "beat": "payoff_loop",
+    "attribution": "weiss_paarz_photos (CC BY-SA)",
+    "meta_license": "CC BY-SA"
+  }
+]

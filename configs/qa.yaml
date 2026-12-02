@@ -1,0 +1,33 @@
+duration: {min_s: 15, max_s: 60}
+resolution:
+  draft: {width: 540, height: 960}
+  final: {width: 1080, height: 1920}
+fps: 30
+fps_tolerance: 0.5
+codec: h264
+max_mb: 90
+loudness_lufs: -14
+loudness_tolerance_lu: 1.5
+true_peak_dbtp: -1.0
+max_silence_s: 0.8
+clip_db: -0.5
+max_wer: 0.08
+black_luma: 16
+frozen_delta: 1.2
+frozen_run_s: 6
+scene_min_delta: 8
+hook_before_s: 1.5
+max_speech_start_s: 0.5
+scene_max_s: 4
+cta_last_s: 5
+caption_max_chars: 2200
+max_hashtags: 8
+whisper: {model: base, device: cpu, compute_type: int8}
+fix_map:
+  spec: assemble
+  audio: assemble
+  captions: assemble
+  frames: visuals
+  pacing: story
+  speech: voice
+  caption_text: assemble

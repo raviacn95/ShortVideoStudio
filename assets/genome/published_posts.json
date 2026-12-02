@@ -1,0 +1,62 @@
+[
+  {
+    "post_id": "post_apollo_12_lightning",
+    "topic": "Apollo 12 Lightning Strike (SCE to AUX)",
+    "niche": "space",
+    "hook_variant": "THIRTY-SIX SECONDS AFTER LAUNCH, A SATURN V LOST ALMOST ALL ITS POWER.",
+    "hook_formula": "consequence_question",
+    "recommended_day": 2,
+    "video_file": "Apollo_12_Lightning_SCE_AUX_Master.mp4",
+    "created_at": "2026-11-30T21:55:48.173795+00:00",
+    "metrics_24h": null,
+    "metrics_72h": null
+  },
+  {
+    "post_id": "post_bear_ww3_1962",
+    "topic": "The Night a Bear Nearly Started World War III",
+    "niche": "history_survival",
+    "hook_variant": "IN OCTOBER 1962, A BEAR NEARLY GOT NUCLEAR-ARMED JETS LAUNCHED.",
+    "hook_formula": "consequence_question",
+    "recommended_day": 3,
+    "video_file": "Bear_Nearly_Started_WW3_1962_Master.mp4",
+    "created_at": "2026-11-30T21:55:47.577419+00:00",
+    "metrics_24h": null,
+    "metrics_72h": null
+  },
+  {
+    "post_id": "post_west_ford_needles",
+    "topic": "480 Million Copper Needles in Orbit",
+    "niche": "space",
+    "hook_variant": "AMERICA ONCE FILLED ORBIT WITH 480 MILLION NEEDLES.",
+    "hook_formula": "consequence_question",
+    "recommended_day": 4,
+    "video_file": "West_Ford_480M_Needles_Master.mp4",
+    "created_at": "2026-11-30T21:55:45.106286+00:00",
+    "metrics_24h": null,
+    "metrics_72h": null
+  },
+  {
+    "post_id": "post_principia_1_plus_1",
+    "topic": "Why It Took 300+ Pages to Prove 1+1=2",
+    "niche": "history_survival",
+    "hook_variant": "IT TOOK THREE HUNDRED PAGES TO PROVE 1 PLUS 1.",
+    "hook_formula": "consequence_question",
+    "recommended_day": 5,
+    "video_file": "Principia_300_Pages_1_Plus_1_Master.mp4",
+    "created_at": "2026-11-30T21:55:46.906252+00:00",
+    "metrics_24h": null,
+    "metrics_72h": null
+  },
+  {
+    "post_id": "post_christmas_catalog_1975",
+    "topic": "The Christmas Catalog Era (Pages 247-263)",
+    "niche": "history_survival",
+    "hook_variant": "EVERY KID IN 1975 HAD THE SAME CHRISTMAS HOMEWORK.",
+    "hook_formula": "consequence_question",
+    "recommended_day": 1,
+    "video_file": "Christmas_Catalog_1975_Master.mp4",
+    "created_at": "2026-11-30T21:55:43.951496+00:00",
+    "metrics_24h": null,
+    "metrics_72h": null
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "name": "clip_indian_shadi",
+    "src": "assets\\crime_anchal\\clips\\clip_indian_shadi.mp4",
+    "query": "indian dance celebration festival",
+    "emotion": "celebration_to_danger",
+    "source": "Mixkit Free License",
+    "duration": 14.13
+  },
+  {
+    "name": "clip_wedding_crowd",
+    "src": "assets\\crime_anchal\\clips\\clip_wedding_crowd.mp4",
+    "query": "wedding party dancing lights",
+    "emotion": "celebration_to_danger",
+    "source": "Mixkit Free License",
+    "duration": 14.64
+  }
+]

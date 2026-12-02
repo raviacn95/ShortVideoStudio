@@ -1,0 +1,41 @@
+"""Authentication package for AI Platform."""
+
+from ai_platform.api.auth.middleware import (
+    AuthenticatedUser,
+    InMemoryRateLimiter,
+    RateLimitMiddleware,
+    RateLimitStatus,
+    RouteRateLimiter,
+    TokenPayload,
+    authenticate_api_key,
+    authenticate_bearer_token,
+    create_access_token,
+    decode_access_token,
+    get_api_key,
+    get_client_identifier,
+    get_current_user,
+    global_rate_limiter,
+    require_admin,
+    require_auth,
+    require_authenticated_user,
+)
+
+__all__ = [
+    "AuthenticatedUser",
+    "InMemoryRateLimiter",
+    "RateLimitMiddleware",
+    "RateLimitStatus",
+    "RouteRateLimiter",
+    "TokenPayload",
+    "authenticate_api_key",
+    "authenticate_bearer_token",
+    "create_access_token",
+    "decode_access_token",
+    "get_api_key",
+    "get_client_identifier",
+    "get_current_user",
+    "global_rate_limiter",
+    "require_admin",
+    "require_auth",
+    "require_authenticated_user",
+]
