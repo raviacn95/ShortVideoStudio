@@ -100,6 +100,8 @@ def scene_job(bible: Bible, scene: dict, out_dir: Path) -> dict:
                             for c in cast)]
     parts.append(f"{scene.get('action', '')} {('in ' + scene['setting']) if scene.get('setting') else ''}".strip())
     parts.append("same character design as the reference pictures")
+    once = " and ".join(f"only one {c.name}" for c in cast)   # the 2026-12-10 test drew two Meeras in one scene
+    parts.append(f"{once + ', ' if once else ''}no text, no lettering, no signs with words")
     base = Path(scene.get("_base", "."))
     return {"prompt": ". ".join(p for p in parts if p), "out": str(out_dir / f"{scene['id']}.png"),
             "refs": [str(base / r) for c in cast for r in c.refs],

@@ -46,6 +46,7 @@ def test_scene_job_carries_description_refs_expression_and_a_stable_seed(tmp_pat
     first = cb.scene_jobs(bible, [scene], tmp_path, tmp_path)[0]
     again = cb.scene_jobs(bible, [scene], tmp_path, tmp_path)[0]
     assert "round glasses" in first["prompt"] and "brow furrowed" in first["prompt"] and "pours coffee" in first["prompt"]
+    assert "only one Howard" in first["prompt"] and "no text" in first["prompt"]
     assert first["refs"] == [str(tmp_path / "sheet.png")]
     assert first["seed"] == again["seed"]
 
