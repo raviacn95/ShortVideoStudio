@@ -17,7 +17,7 @@ defaults:
   backoff_max_s: 60.0
 
 render:
-  final: {width: 1080, height: 1920, fps: 30, codec: h264, crf: 16, preset: slow}
+  final: {width: 1080, height: 1920, fps: 30, codec: h264, crf: 17, preset: fast}   # slow was 3.7x the encode time for no visible gain
   draft: {width: 540, height: 960, fps: 30, codec: h264, crf: 23, preset: fast}
   loudness_lufs: -14
   music_duck_db: -22
@@ -40,6 +40,7 @@ publish:
 clip:
   enabled: false
   source: null
+  # --clip uses studio/clip/select.py (AutoClip keep/fill/cap, 15-60s windows)
 
 hooks:
   variants: 3
@@ -53,6 +54,8 @@ runner:
   providers:
     story_local: local
     tts_basic: local
+    tts_kokoro: local
+    tts_rv: local
     mock: local
     kenburns: local
     stock: local
@@ -103,16 +106,31 @@ lyrics_pipeline:
 
 order: [story, voice, visuals, avatar, assemble, qa, publish]
 
+# Run with or without AI. Override per run with `studio --ai auto|on|off ...` or env STUDIO_AI.
+#   auto: use AI where configured and reachable; on failure fall back to the non-AI chain below.
+#   on:   AI required - ai.stages providers, Ollama must answer, missing keys stop the stage.
+#   off:  never call an AI model - AI providers dropped, story written from local rubric templates.
+ai:
+  mode: auto
+  providers: [veo, kling, higgsfield, pollinations, pixlr, wan, wan_hf, ltx, ipadapter, tts_clone, sung_vocals, lipsync_remote, musetalk]
+  stages:            # used in mode "on"
+    visuals: veo
+    voice: tts_clone
+  fallback:          # non-AI providers tried after the primary (auto/off). kenburns is fully offline.
+    visuals: [freestock, kenburns]
+    voice: [tts_kokoro, tts_basic]   # tts_rv (desi_drama) falls back to Kokoro first
+    avatar: [none]
+
 stages:
   story:
     provider: story_local
     dry_run_provider: story_local
     gpu_minutes: {draft: 0, final: 0}
   voice:
-    provider: tts_basic
+    provider: tts_kokoro   # offline neural voice; falls back to tts_basic (Windows SAPI)
     dry_run_provider: mock
     gpu_minutes: {draft: 0.5, final: 1}
-    options: {gap_s: 0.1, rate_slack: 0.12, tone: neutral, voices: {neutral: en-US-AndrewNeural, dramatic: en-US-GuyNeural, childlike: en-US-AnaNeural}}
+    options: {gap_s: 0.1, rate_slack: 0.12, tone: neutral, kokoro_voices: {neutral: am_michael, dramatic: am_onyx, childlike: af_bella, hindi: hm_omega}, series_providers: {desi_drama: tts_rv}, voices: {neutral: en-US-AndrewNeural, dramatic: en-US-GuyNeural, childlike: en-US-AnaNeural}}
   visuals:
     provider: freestock
     dry_run_provider: freestock
@@ -124,6 +142,24 @@ stages:
       fallback: [freestock]
       scene_providers: {}
       ai_clips: [veo, kling, pollinations, higgsfield]
+      cinema_series: [desi_drama, paradox_stickman, failfix_diorama, vector_fable]   # 2 shots per line cut on a word edge, act looks, callout cards (visuals/cinema.py)
+      act_looks: {desi_drama: {hook: crisis, tension: cold, escalation: cold, payoff: gold, cta: gold}, paradox_stickman: &timearc {hook: noon, tension: noon, escalation: sunset, payoff: moon, cta: moon}, failfix_diorama: *timearc, vector_fable: *timearc}   # shake only on the hook: shotcraft R4, <=3 whole-frame slams
+      crisp_series: [explainer, desi_drama, paradox_stickman, failfix_diorama, vector_fable]   # full-frame sharp footage + mid-beat punch-in (frame.crisp_clip)
+      cinema_zoom: {paradox_stickman: 0.08, failfix_diorama: 0.08, vector_fable: 0.08}   # push-in 1.00 -> 1.08 on every shot: no static frame
+      character_tokens:   # CHARACTER_STYLE_TOKEN: put in front of every image prompt of the series so the hero never drifts
+        paradox_stickman: "the same stickman hero in every shot: flat 2D figure with a perfectly round white head as wide as the shoulders, uniform thick black outline, thin black stick limbs, simple black dot eyes, thick expressive black eyebrows, no nose, no fingers (mitten hands), no clothes, same proportions in every frame"
+      ai_styles:   # per-series Flux look; {prompt} is the scene prompt from the writer JSON
+        paradox_stickman: "Vertical 9:16 animation frame, {prompt}. Flat 2D stickman characters with thick bold black outlines, oversized round white heads and big expressive eyes, composited inside a cinematic cel-shaded 3D environment with grounded contact shadows, volumetric light and shallow depth of field. One clear absurd visual gag. No text, no watermark, no logo."
+        failfix_diorama: "Vertical 9:16 render of one isometric 3D diorama on a floating base, {prompt}. Clean stylised low-poly models, soft global illumination, tilt-shift miniature look, failing part highlighted in bright red #FF3B30, working part glowing yellow #FFD60A, blue arrows for water or air flow. No people, no text, no watermark, no logo."
+        vector_fable: "Vertical 9:16 illustration, {prompt}. Flat 2D layered paper-cut vector art, torn paper edges, soft grain texture, limited warm palette with one high-contrast red story object, floating ambient particles (snow, flour or dust), storybook framing. No text, no watermark, no logo."
+        desi_drama: "Cinematic film still from an Indian action-comedy movie, vertical 9:16, {prompt}. Dramatic low-angle hero framing, golden-hour backlight, teal and orange colour grade, shallow depth of field, anamorphic lens, film grain, hyper-detailed, photoreal. No text, no watermark, no logo."
+        myth_folk_scroll: "Vertical 9:16 flat Indian folk-scroll illustration, {prompt}. Slender profile figures with almond eyes and strong outlines, patterned clothing, geometric border, midnight plum #25112F and indigo #17304D sky with sparse stars, vermilion, mustard and parchment accents, figures in the lower 60 percent with open sky above. No text, no watermark, no logo, no platform interface."
+        myth_cutout_puppets: "Vertical 9:16 articulated paper-puppet animation frame, {prompt}. Rounded faces, thick 6px dark brown outlines, visibly segmented limbs with joint discs, warm palace interior in burnt orange and ochre with burgundy and emerald accents, layered wall, arch, floor and lamp planes, mostly flat fills. No text, no watermark, no logo, no platform interface."
+        myth_luminous_diorama: "Vertical 9:16 luminous 2.5D temple diorama, {prompt}. Flat illustrated figures on separate depth planes, ornate vertical arch, deep indigo night sky #101B38, dark maroon, brass lamps and a glowing doorway in aged gold, bounded bloom, sparse dust motes, crisp linework, brightest light only on the focal point. No text, no watermark, no logo, no platform interface."
+        myth_painterly_storybook: "Vertical 9:16 semi-realistic painterly storybook illustration, {prompt}. Fine outlines, softly modelled faces, delicate hair, warm atmospheric light, restrained painted background in cream, saffron, taupe, muted slate and walnut, light paper texture, serious epic tone, exact hands, no glossy skin. No text, no watermark, no logo, no platform interface."
+        myth_cinematic_cel: "Vertical 9:16 cinematic cel-shaded 2D epic, {prompt}. Bold heroic silhouette, angular Indian costume, clean outlines, two or three tone cel shading with one shadow direction, dramatic sunset in peach #F5AE73, crimson, violet and blue-grey, gold accents, low angle, foreground clouds for depth. No text, no watermark, no logo, no platform interface."
+        myth_chibi_cartoon: "Vertical 9:16 minimal chibi cartoon, {prompt}. Adult characters drawn about 2.5 to 3 heads tall with large heads, bold flat shapes, dark brown #30221D outlines, side-view palace or village with a clear ground plane, warm sand, royal red, leaf green and dusky purple, uncluttered background, no plastic 3D. No text, no watermark, no logo, no platform interface."
+        myth_pixel_art: "Vertical 9:16 original 16-bit style pixel art, {prompt}. Clustered pixels with deliberate limited dithering, one 24 to 32 colour palette of indigo #182544, dusk violet, terracotta, saffron, pale gold and muted green, readable full-body sprites, tiled Indian temple or village scene, single consistent pixel size. No text, no watermark, no logo, no platform interface."
       framing: extend
       source: stock_still
       default_motion: drift
@@ -155,6 +191,16 @@ stages:
     options:
       music: original
       ambience: [wind, birds]
+      soundscape_series: [explainer, desi_drama, paradox_stickman, failfix_diorama, vector_fable]   # no music bed: topic bed + word-matched sounds (assemble/soundscape.py)
+      soundscape_beds: {desi_drama: drama}   # fixed bed per series instead of keyword pick
+      soundscape_samples: {desi_drama: assets/sfx/mixkit, paradox_stickman: assets/sfx/mixkit, failfix_diorama: assets/sfx/mixkit, vector_fable: assets/sfx/mixkit}   # licensed Mixkit hits (via video-shotcraft); synth fallback per cue
+      soundscape_sfx_provider: {}   # optional per-series override: earshot or clipwing_ui; scripts may set sfx_provider
+      soundscape_db_series: {desi_drama: -7}   # drama score and hits are part of the story, not air (watch: 0 audible SFX at -14)
+      music_series: {myth_folk_scroll: "bansuri", myth_cutout_puppets: "bansuri", myth_luminous_diorama: "bansuri", myth_painterly_storybook: "bansuri", myth_cinematic_cel: "assets/music/cinematic/Impact Moderato.mp3"}   # bansuri = generated tanpura + flute bed (studio/assemble/bansuri.py, no credit needed); a path = licensed track
+      final_lufs_series: {myth_folk_scroll: -12.5, myth_cutout_puppets: -12.5, myth_luminous_diorama: -12.5, myth_painterly_storybook: -12.5}   # loudnorm target before the limiter; measured -15.6 LUFS at -14
+      loop_seam_series: [paradox_stickman, failfix_diorama, vector_fable]   # cut 0.15 s after the last word so the loop is seamless
+      bgm_series: {desi_drama: assets/music/mixkit/swag_hiphop.mp3, paradox_stickman: assets/music/mixkit/swag_hiphop.mp3, failfix_diorama: assets/music/mixkit/swag_hiphop.mp3}   # licensed Mixkit BGM; librosa picks the start so scene cuts land on beats, hits snap to beats
+      fx3d_series: {desi_drama: {1: {effect: title, text: "बकरा भाई"}, 7: {effect: petals}}}   # fx3d/: Three.js + Rapier + bloom, headless Chromium, cached in data/fx3d_cache
       lufs: -14
       warmth: true
       teaser_s: 5
@@ -162,7 +208,7 @@ stages:
       exports: [square, wide]
       whoosh: true
       grain: true
-      captions: {fade_ms: 160, shadow: 3, stroke_width: 8, contrast_min: 4.5}
+      captions: {fade_ms: 60, shadow: 4, stroke_width: 11, contrast_min: 4.5}
   qa:
     provider: qa_local
     dry_run_provider: qa_local
@@ -179,7 +225,30 @@ providers:
   story_local: {class: "adapters.story_local:StoryLocal", runner: local}
   mock: {class: "adapters.tts_mock:MockTTS", runner: local}
   tts_basic: {class: "adapters.tts_basic:BasicTTS", runner: local}
+  tts_rv: {class: "adapters.tts_rv:RvTTS", repo: myshell-ai/OpenVoice, license: MIT, runner: local}
+  tts_kokoro: {class: "adapters.tts_kokoro:KokoroTTS", repo: thewh1teagle/kokoro-onnx, commit: 3596b26764286a7de9d90c363e988d50578918e5, hf: hexgrad/Kokoro-82M, license: Apache-2.0, runner: local}
   kenburns: {class: "adapters.kenburns:KenBurns", runner: local}
+  ricksclips: {class: "adapters.ricksclips:RicksClips", repo: NurMohammadDuari/ricksclips-animation-skill, commit: d90c1b952320f0fe94e3bbe78fccb5d0028dbf51, license: CC-BY-4.0, runner: local}
+  last30days: {class: "adapters.last30days:Last30Days", repo: mvanhorn/last30days-skill, commit: 9549d211bc68559e42d29463c6febee29d57a193, license: MIT, runner: local}
+  hyperframes: {class: "adapters.hyperframes:HyperFrames", repo: heygen-com/hyperframes, commit: 583a35eed9751fa82a1eca92ebe07e958f24bced, license: Apache-2.0, runner: local}
+  anidoodle: {class: "adapters.anidoodle:Anidoodle", repo: alexgreensh/anidoodle, commit: 4ae27d2c281fcfd01bce87ab13dc5ad4df81a795, license: Apache-2.0, runner: local}
+  manimgl: {class: "adapters.manimgl:ManimGL", repo: 3b1b/manim, commit: fafa083a4fb274bba9cabde0b6e2f50ba6da0622, license: MIT, runner: local}
+  brag: {class: "adapters.brag:Brag", repo: latent-spaces/brag, commit: 06379432a9243c951dfcc051153be18d2d261044, license: MIT, runner: local}
+  huashu_motion: {class: "adapters.huashu_motion:HuashuMotion", repo: alchaincyf/huashu-art-motion, commit: c1ec25f0f632c0bb392e6f92c5a9b535c3b8ba40, license: MIT, runner: local}
+  reel_templates: {class: "adapters.reel_templates:ReelTemplates", repo: artemnovitckii/claude-animation-skills, commit: 53f914f7c694b4d4db707e34ebf9af5b3fc18814, license: MIT, runner: local}
+  media_research: {class: "adapters.media_research:MediaResearch", repo: unclecode/crawl4ai, commit: "0.9.6", license: Apache-2.0, runner: local}
+  lemo_opuscar: {class: "adapters.lemo_opuscar:LemoOpuscar", repo: lemomo-ai/lemo-opuscar, commit: 439b98af08b04400f8fd8a8dd19cd773c0c96532, license: "MIT code; CC BY-NC docs", runner: local}
+  vox_director: {class: "adapters.vox_director:VoxDirector", repo: Alisa0808/vox-director, commit: 6a85a7c341610442a6a5b1885e6e0217ab82a11f, license: MIT, runner: local}
+  cinematic_film: {class: "adapters.cinematic_film:CinematicFilm", repo: Moh4696/cinematic-skill, commit: bf435561c6203f90f971300efe952b68b5ec3417, license: MIT, runner: local}
+  threejs_skills: {class: "adapters.threejs_skills:ThreeJsSkills", repo: CloudAI-X/threejs-skills, commit: 0e181866f095b5f06d005133876e926515390d95, license: MIT, runner: local}
+  claude_video: {class: "adapters.claude_video:ClaudeVideo", repo: bradautomates/claude-video, commit: 03ceb42f7fa2c4439aca01752118044baabffb8f, license: MIT, runner: local}
+  rea_video: {class: "adapters.rea_video:ReaVideo", repo: JuneYaooo/rea-video, commit: 93fd51cbeeeb21d4f1a6f0f77256fe816369a0cc, license: Apache-2.0, runner: local}
+  shot_director: {class: "adapters.shot_director:ShotDirector", repo: AustinZ21/cinematic-skills, commit: 0e5b3fe575740cd022d9ffdec7b7568684c885a5, license: MIT, runner: local}
+  webapp_testing: {class: "adapters.webapp_testing:WebappTesting", repo: anthropics/skills, commit: c82f95bc9d46711013adb11f692bcd915f559ce0, license: Apache-2.0, runner: local}
+  mythology_styles: {class: "adapters.mythology_styles:MythologyStyles", license: "original style briefs (user-supplied skill pack)", runner: local}
+  open_code_review: {class: "adapters.open_code_review:OpenCodeReview", repo: alibaba/open-code-review, commit: 03058127e595517ee064db128c3e9711a8714645, license: Apache-2.0, runner: local}
+  awesome: {class: "adapters.awesome:AwesomeIndex", repo: sindresorhus/awesome, commit: bc98e517ddca672f55f9857d714fc3ea3c3540b2, license: CC0-1.0, runner: local}
+  zero_dollar: {class: "adapters.zero_dollar:ZeroDollar", repo: TheNoumanDev/zero-dollar-studio, commit: c6ad3cc5fbc4c71231019cc308198f938a50efac, license: MIT, runner: local}
   stock: {class: "adapters.stock_footage:StockFootage", repo: harry0703/MoneyPrinterTurbo, runner: local}
   freestock: {class: "adapters.freestock:FreeStock", runner: local}
   higgsfield: {class: "adapters.higgsfield:HiggsfieldVideo", runner: local}
@@ -203,3 +272,4 @@ providers:
   publish_mock: {class: "adapters.publish_mock:MockPublish", runner: local}
   postiz: {class: "adapters.publish_postiz:PostizPublish", runner: local}
   lipsync_remote: {class: "adapters.lipsync_remote:LipSyncRemote", repo: MeiGen-AI/InfiniteTalk, runner: remote}
+  musetalk: {class: "adapters.musetalk:MuseTalk", repo: opencv/opencv_zoo, commit: 48b10fa505aeb51fbd127fc60a5c660040e823b7, license: Apache-2.0, runner: local}

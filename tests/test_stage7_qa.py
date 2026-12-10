@@ -46,7 +46,7 @@ def _tone(path: Path, seconds: float) -> None:
         handle.writeframes(bytes(frames))
 
 
-def _spoken(_path: Path, _limits: dict) -> str:
+def _spoken(_path: Path, _limits: dict, _language: str = "en") -> str:
     return SPOKEN
 
 
@@ -72,7 +72,8 @@ def _job(tmp_path: Path, monkeypatch) -> Path:
     colors = ["0x3366CC", "0xCC6633", "0x33AA66", "0xAA33AA", "0xE6C229"]
     for beat, color in zip(BEATS, colors, strict=True):
         part = work / f"{beat['id']}.mp4"
-        run(["-f", "lavfi", "-i", f"color=c={color}:s=540x960:d={beat['duration']}:r=30", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-an", str(part)])
+        d = beat["duration"]  # a sliding square keeps the hook moving (QA hook_motion)
+        run(["-filter_complex", f"color=c={color}:s=540x960:d={d}:r=30[bg];color=c=white:s=200x200:d={d}:r=30[sq];[bg][sq]overlay=x='mod(t*720,340)':y=380", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-an", str(part)])
         parts.append(part)
     listing = work / "list.txt"
     listing.write_text("\n".join(f"file '{p.as_posix()}'" for p in parts), encoding="utf-8")

@@ -20,6 +20,7 @@ hook_before_s: 1.5
 max_speech_start_s: 0.5
 scene_max_s: 4
 cta_last_s: 5
+hook_min_delta: 1.0   # mean grey change per 0.1 s over the first 2 s (VIRAL_SHORTS_BIBLE: no static hook)
 caption_max_chars: 2200
 max_hashtags: 8
 whisper: {model: base, device: cpu, compute_type: int8}
@@ -31,3 +32,6 @@ fix_map:
   pacing: story
   speech: voice
   caption_text: assemble
+  script_rules: story
+  hook_motion: visuals
+  safe_zone: assemble

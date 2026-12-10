@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import json
 import os
 import random
 import struct
@@ -82,8 +83,13 @@ def main() -> None:
         (os.path.join(out_dir, "riser.wav"), gen_riser),
     )
     for path, fn in targets:
-        if not os.path.exists(path):
+        created = not os.path.exists(path)
+        if created:
             fn(path)
+        lic = os.path.splitext(path)[0] + ".license.json"
+        if created and not os.path.exists(lic):
+            with open(lic, "w", encoding="utf-8") as fh:
+                json.dump({"source": "procedural: scripts/sfx_gen.py", "license": "original", "commercial_use": True}, fh, indent=2)
 
 
 if __name__ == "__main__":

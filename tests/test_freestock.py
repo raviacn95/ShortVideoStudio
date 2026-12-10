@@ -42,7 +42,8 @@ def test_credit_flags_and_scene_choice() -> None:
     assert scene_provider({"id": 2}, {"scene_providers": {"2": "stock"}}, "freestock") == "stock"
     assert "boxblur" in contain_filter(1080, 1920, 30)
     assert "fps=30" in contain_filter(1080, 1920, 30)
-    assert encode("final")[encode("final").index("-crf") + 1] == "18"
+    assert encode("final")[encode("final").index("-crf") + 1] == "16"
+    assert encode("final")[encode("final").index("-preset") + 1] == "veryfast"
     assert encode("draft")[encode("draft").index("-preset") + 1] == "fast"
     assert encode("draft")[encode("draft").index("-crf") + 1] == "23"
     assert hard_stop("Veo and Kling were not called. GEMINI_API_KEY is missing.")
@@ -176,3 +177,47 @@ def test_scene_motion_and_mix_come_from_config() -> None:
     assert levels["music_db"] == -22
     assert levels["effects_db"] == -24
     assert contrast_ratio("#FFFFFF", "#0F0F14") > 4.5
+
+
+def test_ai_still_returns_none_when_free_service_fails(tmp_path, monkeypatch):
+    import adapters.pollinations as pol
+    from adapters.freestock import _ai_still
+
+    def boom(*_a, **_k):
+        raise OSError("down")
+    monkeypatch.setattr(pol, "fetch_still", boom)
+    assert _ai_still({"ai_prompt": "blue blood"}, tmp_path / "a.jpg", 1) is None
+
+
+def test_ai_still_labels_source_and_terms(tmp_path, monkeypatch):
+    import adapters.pollinations as pol
+    from adapters.freestock import _ai_still
+    import adapters.freestock as fs
+    seen = []
+
+    def fake(prompt, seed, dest, attempts):
+        seen.append((prompt, attempts))
+        dest.write_bytes(b"jpg")
+    monkeypatch.setattr(pol, "fetch_still", fake)
+    monkeypatch.setattr(fs, "AI_CACHE", tmp_path / "cache")
+    hit = _ai_still({"ai_prompt": "blue blood in a vial"}, tmp_path / "a.jpg", 7)
+    again = _ai_still({"ai_prompt": "blue blood in a vial"}, tmp_path / "b.jpg", 7)
+    assert hit.source == "pollinations-flux" and hit.license == "provider-terms" and again is not None
+    assert len(seen) == 1 and "blue blood in a vial" in seen[0][0] and seen[0][1] == 3  # second call came from the cache
+    assert (tmp_path / "b.jpg").read_bytes() == b"jpg"
+
+
+def test_crisp_clip_fills_frame_and_punches_in(tmp_path):
+    import cv2
+    import numpy as np
+    from studio.visuals.frame import PUNCH_SCALE, cover_crop, crisp_clip, crisp_frame_scale
+
+    wide = np.full((100, 300, 3), 90, dtype=np.uint8)
+    assert cover_crop(wide, 54, 96).shape == (96, 54, 3)  # landscape stock fills 9:16, no bands
+    assert crisp_frame_scale(0.5, 3.0, 0.06) < 1.1
+    assert crisp_frame_scale(1.6, 3.0, 0.06) > PUNCH_SCALE  # jump cut halfway
+    assert crisp_frame_scale(1.6, 1.8, 0.06) < 1.1          # short beats get no punch
+    still = tmp_path / "s.jpg"
+    cv2.imwrite(str(still), wide)
+    crisp_clip(still, tmp_path / "c.mp4", 1.0, 54, 96, 10, "draft")
+    assert (tmp_path / "c.mp4").stat().st_size > 0

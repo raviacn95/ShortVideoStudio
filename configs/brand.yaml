@@ -10,21 +10,27 @@ fonts:
 
 logo: assets/brand/logo.png
 
-captions:
+captions:            # short-form "pop" style: big, centred, 2-3 words, active word in yellow
   font: heading
-  size: 72
+  size: 92
   color: "#FFFFFF"
   highlight: "#FFD400"
-  stroke: "#0F0F14"
-  stroke_width: 8
-  shadow: 3
-  fade_ms: 160
+  stroke: "#000000"
+  stroke_width: 11
+  shadow: 4
+  fade_ms: 60
   contrast_min: 4.5
-  max_lines: 2
-  words_min: 3
-  words_max: 5
+  max_lines: 1
+  words_min: 2
+  words_max: 3
+  uppercase: true
+  position: 0.64     # caption centre at 64% of the height: below the face zone, above the app's buttons
+  pop: 108           # active word scale 1.0 -> 1.08 (VIRAL_SHORTS_BIBLE)
+  fail_color: "#FF3B30"   # failure / danger words stay red (studio/story/viral_rules.py)
+  fix_color: "#34C759"    # fix / payoff words stay green
 
 safe_zone: {top: 150, bottom: 150, sides: 60}
+caption_box: {x0: 80, x1: 920, y0: 260, y1: 1420}   # captions + key props on 1080x1920 (bottom 22% = title, right 15% = buttons)
 
 look:
   lut: null

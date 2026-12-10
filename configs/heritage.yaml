@@ -1,0 +1,152 @@
+# Narration for heritage films (adapters/heritage_film.py). One entry per diorama in
+# fx3d/src/dioramas/heritage. Edit the lines freely; keep each claim one you can source.
+film:
+  en: {title: "HERITAGE OF INDIA", open: "India's heritage, one wonder at a time.", close: "Which one will you visit first?"}
+  hi: {title: "भारत की धरोहर", open: "भारत की धरोहर, एक-एक करके देखिए।", close: "आप सबसे पहले कहाँ जाएँगे?"}
+sites:
+  taj:
+    name_en: "TAJ MAHAL"
+    name_hi: "ताज महल"
+    en: "The Taj Mahal: Shah Jahan's marble tomb for Mumtaz Mahal."
+    hi: "आगरा का ताज महल, मुमताज़ महल की याद में बना संगमरमर का मक़बरा।"
+  redfort:
+    name_en: "RED FORT"
+    name_hi: "लाल क़िला"
+    en: "Delhi's Red Fort, where the flag is raised every Independence Day."
+    hi: "दिल्ली का लाल क़िला, जहाँ हर स्वतंत्रता दिवस पर तिरंगा फहराया जाता है।"
+  qutub:
+    name_en: "QUTUB MINAR"
+    name_hi: "क़ुतुब मीनार"
+    en: "The Qutub Minar rises about seventy three metres over Delhi."
+    hi: "क़ुतुब मीनार दिल्ली में लगभग तिहत्तर मीटर ऊँची खड़ी है।"
+  humayun:
+    name_en: "HUMAYUN'S TOMB"
+    name_hi: "हुमायूँ का मक़बरा"
+    en: "Humayun's Tomb, the great garden tomb that came before the Taj."
+    hi: "हुमायूँ का मक़बरा, ताज महल से पहले बना बाग़ वाला विशाल मक़बरा।"
+  fatehpursikri:
+    name_en: "FATEHPUR SIKRI"
+    name_hi: "फ़तेहपुर सीकरी"
+    en: "Fatehpur Sikri, Akbar's city, entered through the towering Buland Darwaza."
+    hi: "फ़तेहपुर सीकरी, अकबर का बसाया शहर, और ऊँचा बुलंद दरवाज़ा।"
+  hawamahal:
+    name_en: "HAWA MAHAL"
+    name_hi: "हवा महल"
+    en: "Jaipur's Hawa Mahal catches the breeze through hundreds of small windows."
+    hi: "जयपुर का हवा महल, सैकड़ों झरोखों से ठंडी हवा लेता है।"
+  amer:
+    name_en: "AMER FORT"
+    name_hi: "आमेर क़िला"
+    en: "Amer Fort looks down on Maota Lake from the hills outside Jaipur."
+    hi: "आमेर क़िला पहाड़ी से मावठा झील को निहारता है।"
+  udaipur:
+    name_en: "CITY PALACE"
+    name_hi: "सिटी पैलेस"
+    en: "Udaipur's City Palace rises from the shore of Lake Pichola."
+    hi: "उदयपुर का सिटी पैलेस पिछोला झील के किनारे खड़ा है।"
+  mehrangarh:
+    name_en: "MEHRANGARH"
+    name_hi: "मेहरानगढ़"
+    en: "Mehrangarh Fort stands high above the blue houses of Jodhpur."
+    hi: "मेहरानगढ़ क़िला जोधपुर के नीले घरों के ऊपर खड़ा है।"
+  jaisalmer:
+    name_en: "JAISALMER FORT"
+    name_hi: "जैसलमेर क़िला"
+    en: "Jaisalmer's golden fort is still home to people today."
+    hi: "जैसलमेर के सोनार क़िले में आज भी लोग रहते हैं।"
+  jalmahal:
+    name_en: "JAL MAHAL"
+    name_hi: "जल महल"
+    en: "The Jal Mahal seems to float on Man Sagar Lake."
+    hi: "जल महल मान सागर झील पर तैरता हुआ लगता है।"
+  umaidbhawan:
+    name_en: "UMAID BHAWAN"
+    name_hi: "उम्मेद भवन"
+    en: "Umaid Bhawan is still home to Jodhpur's royal family."
+    hi: "उम्मेद भवन आज भी जोधपुर के राजपरिवार का घर है।"
+  gateway:
+    name_en: "GATEWAY OF INDIA"
+    name_hi: "गेटवे ऑफ़ इंडिया"
+    en: "The Gateway of India faces the Arabian Sea in Mumbai."
+    hi: "मुंबई में गेटवे ऑफ़ इंडिया अरब सागर के सामने खड़ा है।"
+  charminar:
+    name_en: "CHARMINAR"
+    name_hi: "चारमीनार"
+    en: "Four minarets mark the heart of old Hyderabad: the Charminar."
+    hi: "चार मीनारें, पुराने हैदराबाद की पहचान, चारमीनार।"
+  mysore:
+    name_en: "MYSORE PALACE"
+    name_hi: "मैसूर पैलेस"
+    en: "At Dasara, Mysore Palace shines with thousands of lights."
+    hi: "दशहरे पर मैसूर पैलेस हज़ारों रोशनियों से जगमगाता है।"
+  meenakshi:
+    name_en: "MEENAKSHI TEMPLE"
+    name_hi: "मीनाक्षी मंदिर"
+    en: "Madurai's Meenakshi Temple is famous for its brightly painted towers."
+    hi: "मदुरै का मीनाक्षी मंदिर अपने रंग-बिरंगे गोपुरमों के लिए मशहूर है।"
+  thanjavur:
+    name_en: "BRIHADEESWARA"
+    name_hi: "बृहदीश्वर मंदिर"
+    en: "Rajaraja Chola's great temple at Thanjavur is over a thousand years old."
+    hi: "तंजावुर में राजराज चोल का विशाल मंदिर हज़ार साल से भी पुराना है।"
+  hampi:
+    name_en: "HAMPI"
+    name_hi: "हम्पी"
+    en: "At Hampi, a stone chariot remembers the Vijayanagara empire."
+    hi: "हम्पी का पत्थर का रथ विजयनगर साम्राज्य की याद दिलाता है।"
+  victoria:
+    name_en: "VICTORIA MEMORIAL"
+    name_hi: "विक्टोरिया मेमोरियल"
+    en: "Kolkata's Victoria Memorial is built of white Makrana marble."
+    hi: "कोलकाता का विक्टोरिया मेमोरियल सफ़ेद मकराना संगमरमर से बना है।"
+  goldentemple:
+    name_en: "GOLDEN TEMPLE"
+    name_hi: "स्वर्ण मंदिर"
+    en: "The Golden Temple in Amritsar opens its doors on all four sides."
+    hi: "अमृतसर का स्वर्ण मंदिर चारों दिशाओं से सबका स्वागत करता है।"
+  konark:
+    name_en: "KONARK"
+    name_hi: "कोणार्क"
+    en: "Konark's Sun Temple is shaped like a giant chariot with stone wheels."
+    hi: "कोणार्क का सूर्य मंदिर पत्थर के पहियों वाले विशाल रथ जैसा है।"
+  khajuraho:
+    name_en: "KHAJURAHO"
+    name_hi: "खजुराहो"
+    en: "The temples of Khajuraho are celebrated for their fine carving."
+    hi: "खजुराहो के मंदिर अपनी बारीक नक़्क़ाशी के लिए प्रसिद्ध हैं।"
+  sanchi:
+    name_en: "SANCHI STUPA"
+    name_hi: "साँची स्तूप"
+    en: "The Great Stupa at Sanchi is one of India's oldest stone monuments."
+    hi: "साँची का महान स्तूप भारत के सबसे पुराने पत्थर के स्मारकों में से एक है।"
+  ranikivav:
+    name_en: "RANI KI VAV"
+    name_hi: "रानी की वाव"
+    en: "Rani ki Vav in Patan is a stepwell carved like an upside-down temple."
+    hi: "पाटन की रानी की वाव, ज़मीन के नीचे बने मंदिर जैसी बावड़ी है।"
+# Stories cut from the animations (scripts/make_heritage_story.py). One line of narration per scene.
+stories:
+  chidiya:
+    voice: hf_alpha
+    music: calm/Wallpaper.mp3
+    scenes:
+      - site: mysore
+        title: "भारत की कहानी"
+        subtitle: "एक चिड़िया की ज़ुबानी"
+        hi: "मैं एक चिड़िया हूँ। मैंने इन पत्थरों को इतिहास बनते देखा है।"
+      - site: sanchi
+        hi: "कहानी शुरू होती है साँची से। दो हज़ार साल से भी पहले, सम्राट अशोक ने यह स्तूप बनवाया।"
+      - site: thanjavur
+        hi: "फिर दक्षिण में राजराज चोल ने पत्थर को आसमान तक पहुँचा दिया।"
+      - site: konark
+        hi: "कोणार्क में सूरज का रथ बना, पत्थर के पहियों वाला।"
+      - site: taj
+        hi: "आगरा में एक बादशाह ने अपनी बेगम की याद को संगमरमर में अमर कर दिया।"
+      - site: hawamahal
+        hi: "जयपुर में रानियाँ इन झरोखों से, बिना दिखे, शहर देखा करती थीं।"
+      - site: gateway
+        hi: "फिर अंग्रेज़ों ने समंदर किनारे यह दरवाज़ा बनाया। आख़िर में उनके सिपाही इसी से होकर लौट गए।"
+      - site: redfort
+        hi: "क्योंकि भारत आज़ाद हो चुका था। और लाल क़िले पर तिरंगा लहरा रहा था।"
+      - site: goldentemple
+        hi: "ये कहानी सिर्फ़ पत्थरों की नहीं, हम सबकी है। बताओ, तुम सबसे पहले कहाँ जाओगे?"

@@ -1,16 +1,24 @@
-login: instagram
+# Which publisher `studio publish` uses:
+#   graph_api  the video file goes straight from this PC to Meta (login: facebook, run `publish connect` once)
+#   postiz     through a self-hosted Postiz (scripts/postiz.ps1); needs a public https address
+provider: graph_api
+account: explainit60
+login: facebook
+# Also post the same Reel to the linked Facebook Page (needs pages_manage_posts; Reels of 3-90 s).
+facebook_page: true
 api_version_instagram: v25.0
 api_version_facebook: v26.0
 host_instagram: https://graph.instagram.com
 host_facebook: https://graph.facebook.com
 upload_host: https://rupload.facebook.com
-max_posts_per_day: 2
+max_posts_per_day: 3
 share_to_feed: true
 first_comment: true
 first_comment_text: ""
 ai_label: true
+human_listen_required: true
 poll_interval_s: 60
-poll_timeout_s: 300
+poll_timeout_s: 900
 timezone: Asia/Kolkata
 best_times: ["12:30", "19:30"]
 storage:

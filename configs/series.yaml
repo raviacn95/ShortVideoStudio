@@ -183,3 +183,318 @@ series:
       affiliate_first_comment: true
       templates: true
       lead_magnet: resume-checklist
+  explainer:
+    title: "Explained in 60 seconds"
+    template: explainer   # rule-based lines that work with --ai off (studio/story/templates.py)
+    niche: short explainers on science, history and how things work
+    audience: curious viewers who like quick answers to everyday questions
+    goal: watch-through, saves, follows
+    tone: calm narrator, plain words, one idea per line
+    language: en-US
+    monetized: false
+    pillars: [why things are built this way, how things work, true stories]
+    structure:
+      min_s: 20
+      max_s: 45
+      hook_s: 1.5
+      hook_variants: 3
+      hook_max_words: 11
+      scene_min_s: 1.2
+      scene_max_s: 4.0
+      beats: [hook, tension, escalation, payoff, cta]
+    bible:
+      characters: []
+      look:
+        style_prompt: documentary photo, natural light, vertical framing, sharp detail
+        negative_prompt: text, watermark, logo, cartoon, distorted, low quality
+        seed: 6060
+      catchphrases: []
+      cta: "Follow for one more answer tomorrow."
+    hashtags:
+      core: ["#explained", "#didyouknow", "#howitworks", "#learnsomethingnew"]
+      max: 6
+    disclosure: "AI-generated"
+    avatar:
+      roles: []
+    hook_test_days: 7
+    monetisation:
+      brand_deals: false
+      affiliate_first_comment: false
+      templates: false
+      lead_magnet: null
+
+  desi_drama:
+    title: "Desi Drama"
+    template: explainer   # rule-based lines that work with --ai off (studio/story/templates.py)
+    niche: original desi characters in short cinematic comedy-drama episodes
+    audience: Hindi-speaking Reels viewers who love desi swag and comedy
+    goal: watch-through, shares, follows
+    tone: dramatic Hindi narrator, filmy, a twist and a punchline
+    language: hi-IN
+    monetized: false
+    pillars: [swag entry, showdown, comic twist]
+    structure:
+      min_s: 20
+      max_s: 45
+      hook_s: 1.5
+      hook_variants: 3
+      hook_max_words: 11
+      scene_min_s: 1.2
+      scene_max_s: 4.0
+      beats: [hook, tension, escalation, payoff, cta]
+    bible:
+      characters: []
+      look:
+        style_prompt: cinematic film still, Indian action-comedy, dramatic lighting
+        negative_prompt: text, watermark, logo, cartoon, distorted, low quality
+        seed: 7070
+      catchphrases: []
+      cta: "अगला एपिसोड कल, फॉलो करो."
+    hashtags:
+      core: ["#desi", "#hindicomedy", "#aireels", "#desiswag"]
+      max: 6
+    disclosure: "AI-generated"
+    avatar:
+      roles: []
+    hook_test_days: 7
+    monetisation:
+      brand_deals: false
+      affiliate_first_comment: false
+      templates: false
+      lead_magnet: null
+
+  paradox_stickman:   # VIRAL_SHORTS_BIBLE archetype (references/VIRAL_SHORTS_BIBLE.md)
+    viral_rules: true   # preflight: image prompt per beat, 2+ metaphors, action in every prompt
+    title: "Paradox Stickmen"
+    template: explainer
+    niche: counterintuitive paradoxes and odd history, told with stickmen in 3D worlds
+    audience: curious viewers who love 'wait, what?' facts
+    goal: rewatches, shares, follows
+    tone: "second person (you), mid-action start, a but or so pivot every two or three lines, zero jargon, real mechanism revealed in the last lines (VIRAL_SHORTS_BIBLE beat sheet 1: paradox hook, you fail, hidden clue, you-see bridge)"
+    language: en-US
+    monetized: false
+    pillars: [paradoxes, history anomalies, psychology]
+    structure:
+      min_s: 20
+      max_s: 45
+      hook_s: 1.5
+      hook_variants: 3
+      hook_max_words: 11
+      scene_min_s: 1.2
+      scene_max_s: 4.0
+      beats: [hook, tension, escalation, payoff, cta]
+    bible:
+      characters: []
+      look:
+        style_prompt: 2.5D stickman in a cinematic cel-shaded 3D world
+        negative_prompt: text, watermark, logo, photoreal human face, distorted, low quality
+        seed: 8181
+      catchphrases: []
+      cta: "Follow, the next paradox is stranger."
+    hashtags:
+      core: ["#paradox", "#didntknow", "#history", "#stickman"]
+      max: 6
+    disclosure: "AI-generated"
+    avatar:
+      roles: []
+    hook_test_days: 7
+    monetisation:
+      brand_deals: false
+      affiliate_first_comment: false
+      templates: false
+      lead_magnet: null
+
+  failfix_diorama:   # VIRAL_SHORTS_BIBLE archetype (references/VIRAL_SHORTS_BIBLE.md)
+    viral_rules: true   # preflight: image prompt per beat, 2+ metaphors, action in every prompt
+    title: "You Just Built It"
+    template: explainer
+    niche: "first-principles inventions shown as one 3D diorama: try, fail, fix, repeat"
+    audience: kids and engineers who love watching things get built
+    goal: watch-through, saves, follows
+    tone: "second person (so you build it again), each line a but (new failure) or so (new fix), plain words only, end with 'You just built a ...' (VIRAL_SHORTS_BIBLE beat sheet 2: fail, fix, fail, stagnation, final mechanism)"
+    language: en-US
+    monetized: false
+    pillars: [how inventions work, engineering from scratch]
+    structure:
+      min_s: 20
+      max_s: 45
+      hook_s: 1.5
+      hook_variants: 3
+      hook_max_words: 11
+      scene_min_s: 1.2
+      scene_max_s: 4.0
+      beats: [hook, tension, escalation, payoff, cta]
+    bible:
+      characters: []
+      look:
+        style_prompt: isometric 3D engineering diorama
+        negative_prompt: text, watermark, logo, photoreal human face, distorted, low quality
+        seed: 8282
+      catchphrases: []
+      cta: "Follow and build the next one with me."
+    hashtags:
+      core: ["#engineering", "#howitworks", "#inventions", "#3d"]
+      max: 6
+    disclosure: "AI-generated"
+    avatar:
+      roles: []
+    hook_test_days: 7
+    monetisation:
+      brand_deals: false
+      affiliate_first_comment: false
+      templates: false
+      lead_magnet: null
+
+  vector_fable:   # VIRAL_SHORTS_BIBLE archetype (references/VIRAL_SHORTS_BIBLE.md)
+    viral_rules: true   # preflight: image prompt per beat, 2+ metaphors, action in every prompt
+    title: "Small Fables"
+    template: explainer
+    niche: short fables about dignity with a twist and a mirror callback
+    audience: viewers who share stories that move them
+    goal: shares, comments, follows
+    tone: "starts with an irrational act, a visual anchor (one red object) seen early and at the twist, a signature catchphrase flipped back at the end, one quotable moral under ten words (VIRAL_SHORTS_BIBLE beat sheet 3: irrational act, hidden rule, time skip, double reveal, mirror callback)"
+    language: en-US
+    monetized: false
+    pillars: [dignity, sacrifice, kindness returned]
+    structure:
+      min_s: 20
+      max_s: 45
+      hook_s: 1.5
+      hook_variants: 3
+      hook_max_words: 11
+      scene_min_s: 1.2
+      scene_max_s: 4.0
+      beats: [hook, tension, escalation, payoff, cta]
+    bible:
+      characters: []
+      look:
+        style_prompt: flat 2D layered paper-cut vector fable
+        negative_prompt: text, watermark, logo, photoreal human face, distorted, low quality
+        seed: 8383
+      catchphrases: []
+      cta: "Follow for tomorrow's fable."
+    hashtags:
+      core: ["#fable", "#story", "#moral", "#animation"]
+      max: 6
+    disclosure: "AI-generated"
+    avatar:
+      roles: []
+    hook_test_days: 7
+    monetisation:
+      brand_deals: false
+      affiliate_first_comment: false
+      templates: false
+      lead_magnet: null
+
+  # Indian mythology reel styles: one series per skill in .agents/skills/mythology-*/ (adapters/mythology_styles.py)
+  myth_folk_scroll: &myth_base
+    title: "Folk Scroll Myths"
+    style_skill: mythology-folk-scroll
+    template: explainer   # rule-based lines that work with --ai off (studio/story/templates.py)
+    niche: Indian and Hindu mythology told as short animated reels over the supplied voiceover
+    audience: Hindi and English Reels viewers who follow mythology stories
+    goal: watch-through, shares, follows
+    tone: grave, warm narrator that keeps the supplied telling; no invented citations
+    language: hi-IN
+    monetized: false
+    pillars: [epic stories, dharma dilemmas, devotion]
+    structure: {min_s: 20, max_s: 60, hook_s: 1.5, hook_variants: 3, hook_max_words: 11, scene_min_s: 1.2, scene_max_s: 4.0, beats: [hook, tension, escalation, payoff, cta]}
+    hashtags: {core: ["#mythology", "#hindumythology", "#indianepic", "#aireels"], max: 6}
+    disclosure: "AI-generated"
+    avatar: {roles: []}
+    hook_test_days: 7
+    monetisation: {brand_deals: false, affiliate_first_comment: false, templates: false, lead_magnet: null}
+    bible:
+      characters: []
+      look:
+        style_prompt: "Decorative flat Indian story-scroll illustration: slender profile characters, strong outlines, patterned clothing, geometric borders, symbolic landscapes and generous negative space."
+        negative_prompt: text, watermark, logo, platform interface, extra fingers, morphing face, distorted, low quality
+        seed: 9101
+      catchphrases: []
+      cta: "अगली कथा कल, फॉलो करो."
+    captions: {"size": 62, "stroke_width": 6, "shadow": 2, "fade_ms": 120, "uppercase": false, "pop": 104, "max_lines": 2, "words_min": 3, "words_max": 5, "color": "#F3E3B9", "highlight": "#D8A52B", "stroke": "#25112F", "position": 0.229}
+    caption_box: {"x0": 90, "x1": 900, "y0": 300, "y1": 580}
+  myth_cutout_puppets:
+    <<: *myth_base
+    title: "Cutout Puppet Myths"
+    style_skill: mythology-cutout-puppets
+    bible:
+      characters: []
+      look:
+        style_prompt: "Bold illustrated characters with rounded faces, thick outlines, visibly segmented limbs, simple expressive eyes and warm palace interiors."
+        negative_prompt: text, watermark, logo, platform interface, extra fingers, morphing face, distorted, low quality
+        seed: 9102
+      catchphrases: []
+      cta: "अगली कथा कल, फॉलो करो."
+    captions: {"size": 62, "stroke_width": 6, "shadow": 2, "fade_ms": 120, "uppercase": false, "pop": 104, "max_lines": 2, "words_min": 3, "words_max": 5, "color": "#FFFFFF", "highlight": "#FFD400", "stroke": "#29110B", "position": 0.734}
+    caption_box: {"x0": 90, "x1": 900, "y0": 1320, "y1": 1500}
+  myth_luminous_diorama:
+    <<: *myth_base
+    title: "Luminous Temple Myths"
+    style_skill: mythology-luminous-diorama
+    bible:
+      characters: []
+      look:
+        style_prompt: "Flat illustrated mythological characters arranged inside a luminous layered stage: ornate arches, deep indigo night skies, brass lamps, glowing doorways and carefully controlled gold light."
+        negative_prompt: text, watermark, logo, platform interface, extra fingers, morphing face, distorted, low quality
+        seed: 9103
+      catchphrases: []
+      cta: "अगली कथा कल, फॉलो करो."
+    captions: {"size": 62, "stroke_width": 6, "shadow": 2, "fade_ms": 120, "uppercase": false, "pop": 104, "max_lines": 2, "words_min": 3, "words_max": 5, "color": "#FFF0C7", "highlight": "#D4A23B", "stroke": "#101B38", "position": 0.714}
+    caption_box: {"x0": 90, "x1": 900, "y0": 1240, "y1": 1500}
+  myth_painterly_storybook:
+    <<: *myth_base
+    title: "Painterly Storybook Myths"
+    style_skill: mythology-painterly-storybook
+    bible:
+      characters: []
+      look:
+        style_prompt: "Elegant semi-realistic 2D illustration with fine outlines, softly modelled faces, delicate hair, warm atmospheric light and restrained painted backgrounds."
+        negative_prompt: text, watermark, logo, platform interface, extra fingers, morphing face, distorted, low quality
+        seed: 9104
+      catchphrases: []
+      cta: "अगली कथा कल, फॉलो करो."
+    captions: {"size": 62, "stroke_width": 6, "shadow": 2, "fade_ms": 120, "uppercase": false, "pop": 104, "max_lines": 2, "words_min": 3, "words_max": 5, "color": "#EEE2C9", "highlight": "#D79A37", "stroke": "#2B1A10", "position": 0.669}
+    caption_box: {"x0": 90, "x1": 900, "y0": 1150, "y1": 1420}
+  myth_cinematic_cel:
+    <<: *myth_base
+    title: "Cel-Shaded Epic Myths"
+    style_skill: mythology-cinematic-cel
+    bible:
+      characters: []
+      look:
+        style_prompt: "Bold heroic 2D silhouettes, angular costumes, clean outlines, two- or three-tone cel shading and dramatic sunsets."
+        negative_prompt: text, watermark, logo, platform interface, extra fingers, morphing face, distorted, low quality
+        seed: 9105
+      catchphrases: []
+      cta: "अगली कथा कल, फॉलो करो."
+    captions: {"size": 62, "stroke_width": 6, "shadow": 2, "fade_ms": 120, "uppercase": false, "pop": 104, "max_lines": 2, "words_min": 3, "words_max": 6, "color": "#FFFFFF", "highlight": "#D8AD48", "stroke": "#1A1226", "position": 0.714}
+    caption_box: {"x0": 90, "x1": 900, "y0": 1240, "y1": 1500}
+  myth_chibi_cartoon:
+    <<: *myth_base
+    title: "Chibi Myths"
+    style_skill: mythology-chibi-cartoon
+    bible:
+      characters: []
+      look:
+        style_prompt: "Simple charming 2D cartoon characters with large heads, compact bodies, readable costume symbols, flat palace or village sets and expressive staging."
+        negative_prompt: text, watermark, logo, platform interface, extra fingers, morphing face, distorted, low quality
+        seed: 9106
+      catchphrases: []
+      cta: "अगली कथा कल, फॉलो करो."
+    captions: {"size": 62, "stroke_width": 6, "shadow": 2, "fade_ms": 120, "uppercase": false, "pop": 104, "max_lines": 2, "words_min": 2, "words_max": 4, "color": "#FFFFFF", "highlight": "#FFD400", "stroke": "#30221D", "position": 0.719}
+    caption_box: {"x0": 90, "x1": 900, "y0": 1260, "y1": 1500}
+  myth_pixel_art:
+    <<: *myth_base
+    title: "Pixel Art Myths"
+    style_skill: mythology-pixel-art
+    bible:
+      characters: []
+      look:
+        style_prompt: "Original retro pixel-art mythological storytelling: readable sprites, tiled Indian environments, expressive sprite poses and carefully stepped animation."
+        negative_prompt: text, watermark, logo, platform interface, extra fingers, morphing face, distorted, low quality
+        seed: 9107
+      catchphrases: []
+      cta: "अगली कथा कल, फॉलो करो."
+    captions: {"size": 62, "stroke_width": 6, "shadow": 2, "fade_ms": 120, "uppercase": false, "pop": 104, "max_lines": 2, "words_min": 3, "words_max": 5, "color": "#FFFFFF", "highlight": "#E2A33A", "stroke": "#182544", "position": 0.734}
+    caption_box: {"x0": 90, "x1": 900, "y0": 1320, "y1": 1500}

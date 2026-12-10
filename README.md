@@ -188,6 +188,103 @@ Open `http://127.0.0.1:8787/dashboard`. Useful routes:
 
 ---
 
+## Insert sources and style libraries
+
+Six vendored tools (pinned in `configs/repos.yaml`, license rows in `vendor/LICENSES.md`) feed 9:16 inserts and promo clips. Each has a thin provider in `adapters/` and an entry in `configs/pipeline.yaml`; a dry run only records the pin.
+
+| Tool | Provider | Use | Needs |
+| :--- | :--- | :--- | :--- |
+| [anidoodle](https://github.com/alexgreensh/anidoodle) (Apache-2.0) | `adapters/anidoodle.py` | Code-drawn doodle plates and drawing timelapses | Node 20+, FFmpeg, Playwright Chromium, `npm install` in the scaffolded project |
+| [ManimGL](https://github.com/3b1b/manim) (MIT) | `adapters/manimgl.py` | Equation, number and diagram explainers | `py -3.13 -m venv vendor/manim/.venv`, then `vendor/manim/.venv/Scripts/python -m pip install -e vendor/manim -r vendor/manim/requirements.txt`; an OpenGL context |
+| [brag](https://github.com/latent-spaces/brag) (MIT) | `adapters/brag.py` | Channel trailer / launch clip through local HyperFrames | Node 22+, FFmpeg |
+| [huashu-art-motion](https://github.com/alchaincyf/huashu-art-motion) (MIT) | `adapters/huashu_motion.py` | Spec JSON to a frame-exact explainer clip: Kurzgesagt, Vox, whiteboard, 3Blue1Brown, kinetic type, finance chart | uv, FFmpeg, Playwright Chromium (`HUASHU_PLAYWRIGHT` pins the Python package to the installed browser build; runs from a temp dir because `uv run` stalls inside this repo) |
+| [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT code, CC BY-NC docs) | `adapters/lemo_opuscar.py` | 99 film-style guides: find a style, write a brief for the agent | Nothing to run; sparse clone only |
+| [vox-director](https://github.com/Alisa0808/vox-director) (MIT) | `adapters/vox_director.py` | Paper-collage arc library and look guide, free parts only | Nothing to run |
+
+Job params pick the real work: `anidoodle_dir` + `anidoodle_film`, `manim_file` + `manim_scene`, `brag_dir`, `huashu_spec`, `lemo_style`, `vox_arc`. `studio doctor` reports what is missing. brag's bundled music is CC BY 4.0, not MIT: `adapters.brag.stage_music()` writes its `.license.json` and the credit line `Music: Sascha Ende, ende.app (CC BY 4.0)` goes in the video description. anidoodle's optional sound pack is never fetched.
+
+Two of these carry terms to respect. Lemo-Opuscar's docs are CC BY-NC: we follow them for our own films (commercial included) but never copy, share or sell them, and the adapter refuses `living-screencast`, `news-package` and `game-show` (Clawd, Claude UI and third-party marks are not licensed). vox-director's main route is the paid Atlas Cloud API: it stays off unless `ATLASCLOUD_API_KEY` is set and the job passes `vox_atlas_ok: true`; its own assemble script burns an Atlas Cloud watermark, so our assemble stage is used.
+
+## Media discovery and generated sound effects
+
+Media research already queries [Openverse](https://github.com/wordpress/openverse) through its public API in `studio/research/sources.py`; the full search-engine monorepo is not needed here. The API is rate-limited, and each selected media item keeps its own license and credit details for review.
+
+[Earshot](https://github.com/Leonxlnx/earshot) is pinned under `vendor/earshot` and available as an optional, CPU-only sound-effect source. Set `sfx_provider: earshot` on a soundscape script to generate local effects. It does not change the narration or music provider; the base environment is installed without the optional listening models. Earshot's repository says generated sounds may be used commercially without attribution.
+
+The project skills `real-sfx` and `hyperframes-to-after-effects` are installed in `.claude/skills/` from the repository's documented project-install paths. The Real SFX README licenses its scripts under MIT and the bundled `uisfx` audio under CC0; the pipeline only uses those CC0 cues automatically. They are synthesized UI sounds, not archival or Foley recordings. For real recorded effects, the full Real SFX workflow can use a local sound library you already have rights to. The After Effects helper is optional and requires Adobe After Effects 2023+.
+
+For selected interface moments, set `sfx_provider: clipwing_ui` and add `clipwing_ui_cues` to a soundscape script:
+
+```json
+{
+  "sfx_provider": "clipwing_ui",
+  "clipwing_ui_cues": [
+    {"cue": "select", "at_s": 2.4, "pack": "studio"},
+    {"cue": "success", "at_s": 6.8, "pack": "cinematic"}
+  ]
+}
+```
+
+The cue list accepts the 78 CC0 UI cue names and the bundled style packs. Unspecified video SFX keep using the existing soundscape behavior; this option does not replace narration or music.
+
+## Indian heritage templates and cinematic films
+
+24 monuments and palaces as moving, code-drawn dioramas, rendered on the CPU (`fx3d/src/dioramas/heritage/`):
+
+```powershell
+python scripts/render_diorama.py taj --lang hi
+```
+
+A narrated 9:16 film that tours several of them, with the studio voice, word-timed captions and synthesised sound effects:
+
+```powershell
+python scripts/make_heritage_film.py taj,hawamahal,mysore --lang hi
+```
+
+The film engine is [cinematic-film](https://github.com/Moh4696/cinematic-skill) by exploraX (MIT), pinned in `vendor/cinematic-skill` with its own environment:
+
+```powershell
+py -3.13 -m venv vendor/cinematic-skill/.venv
+```
+
+```powershell
+vendor/cinematic-skill/.venv/Scripts/python -m pip install -r vendor/cinematic-skill/requirements.txt
+```
+
+`adapters/cinematic_film.py` adds Devanagari shaping, Hindi word timing and vertical caption placement without editing the vendored code. Job params: `heritage_sites` (+ `heritage_lang`) or `cinematic_project`. Narration is in `configs/heritage.yaml`.
+
+## Planning, reading and testing helpers
+
+Five more tools are installed verbatim under `.agents/skills/` (pins in `configs/repos.yaml`, licence rows in `vendor/LICENSES.md`). Each has a thin provider in `adapters/`; a dry run only records the pin.
+
+| Tool | Provider | Use | Guard |
+| :--- | :--- | :--- | :--- |
+| [threejs-skills](https://github.com/CloudAI-X/threejs-skills) (MIT) | `adapters/threejs_skills.py` | 13 `threejs-*` docs for the `fx3d/` scenes: `find("bloom")`, `write_brief` | Docs only. They target r186, fx3d asks for ^0.187, so check an API first |
+| [claude-video](https://github.com/bradautomates/claude-video) (MIT) | `adapters/claude_video.py` | Original `watch` skill as `.agents/skills/claude-video-watch`: frames plus optional local transcript | Always `--engine local`; cloud keys stripped from the child env. The repo's own adapted `.agents/skills/watch` is untouched |
+| [rea-video](https://github.com/JuneYaooo/rea-video) (Apache-2.0) | `adapters/rea_video.py` | Reverse-engineer how a video was made (VIDEO.md, report.html) | ONNX model downloads need `rea_video_models_ok: true`, the remote VLM needs `rea_video_vlm_ok: true`. Needs `pip install videomd` |
+| [shot-director](https://github.com/AustinZ21/cinematic-skills) (MIT) | `adapters/shot_director.py` | Shot-table `parse_table`, `review` (purpose, sealed moves, 9:16 pan/truck, scale, black frame 0), `write_brief` | Only this skill of the repo is used |
+| [webapp-testing](https://github.com/anthropics/skills) (Apache-2.0) | `adapters/webapp_testing.py` | `with_server.py` command builder for Playwright checks of our own browser pages | Needs `pip install playwright` and `python -m playwright install chromium`; `localhost_only` URLs |
+
+Job params: `three_task`, `watch_source` (+ `watch_detail`, `watch_transcribe`), `rea_video` (+ `rea_video_lang`), `shot_brief` (+ `shot_bpm`, `shot_duration`, `shot_ratio`), `webapp_script` + `webapp_server`. `studio doctor` reports what is missing.
+
+## Mythology reel styles
+
+Seven style skills for Indian and Hindu mythology reels are installed verbatim under `.agents/skills/mythology-*/SKILL.md`. Each is a **series** (`configs/series.yaml`), so `--series myth_folk_scroll` (etc.) applies its caption look in the assemble stage and its Flux still prompt in the visuals stage (`ai_styles` in `configs/pipeline.yaml`). `adapters/mythology_styles.py` parses palette, BPM and the rest from the skill files themselves and writes `myth-style-brief.md` into the job folder when a job runs under one of these series or passes `myth_style`.
+
+| Series | Skill | Look | Caption band (1080x1920) | Score |
+| :--- | :--- | :--- | :--- | :--- |
+| `myth_folk_scroll` | `mythology-folk-scroll` | Flat folk-scroll profiles, borders, plum and mustard | upper, y 300-580, cream + mustard | 72-88 BPM |
+| `myth_cutout_puppets` | `mythology-cutout-puppets` | Jointed paper puppets in a palace | y 1320-1500, white + yellow | 80-100 BPM |
+| `myth_luminous_diorama` | `mythology-luminous-diorama` | Layered 2.5D temple stage, gold light | lower, cream serif | 65-85 BPM |
+| `myth_painterly_storybook` | `mythology-painterly-storybook` | Semi-realistic painted epic | lower-middle, cream + saffron | 60-80 BPM |
+| `myth_cinematic_cel` | `mythology-cinematic-cel` | Cel-shaded sunset epic | lower, white + gold | 90-115 BPM |
+| `myth_chibi_cartoon` | `mythology-chibi-cartoon` | Minimal chibi, flat sets | lower, 2-4 words, white + yellow | 85-105 BPM |
+| `myth_pixel_art` | `mythology-pixel-art` | 16-bit sprites, 360x640 native, exact 3x | y 1320-1500, full-resolution captions | 85-110 BPM |
+
+What the pipeline applies on its own: per-series captions and caption box, the still-image look, Hindi defaults (`hi-IN`, Nirmala UI shaping), the job brief, and `adapters.mythology_styles.pixel_filter()` for the 3x nearest-neighbour step. What stays agent work, as the skills say: character bibles, rigs, sprite sheets, a shot table against the real recording, and score choice. The score BPM is advisory (the in-repo bed is generated), and no serif font file ships, so Roman serif captions fall back to the brand font. The screenshots the skills cite are provenance only and are not bundled.
+
+---
+
 ## Tests
 
 ```powershell
@@ -207,3 +304,4 @@ Tracks in `assets/music/` and `v7/music/` that come from Kevin MacLeod are CC BY
 ## License
 
 MIT License. Free for commercial and personal use. Third-party media, fonts, model weights, and Kevin MacLeod tracks keep their own licenses; check each case `press_manifest.json` and `license_auditor` output before publishing.
+  x 

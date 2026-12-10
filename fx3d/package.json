@@ -1,0 +1,17 @@
+{
+  "name": "studio-fx3d",
+  "private": true,
+  "description": "Three.js + Rapier physics + postprocessing overlays, rendered headless frame by frame",
+  "scripts": {
+    "build": "esbuild src/scene.js --bundle --format=esm --outfile=dist/bundle.js",
+    "build:dioramas": "esbuild src/dioramas/main.js --bundle --format=esm --outfile=dist/dioramas.js"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "postprocessing": "^6.39.6",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

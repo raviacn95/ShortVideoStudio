@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import urllib.parse
+from functools import lru_cache
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -9,6 +10,7 @@ from typing import Any
 
 FREE = {"cc0", "pdm", "pexels"}
 _UA = "ShortVideoStudio/1.0 (local stock stills)"
+_DOWNLOAD_TIMEOUT_S = 15  # a stalled image host should cost one beat seconds, not half a minute
 
 
 @dataclass(frozen=True)
@@ -60,11 +62,17 @@ def _score(hit: StockStill, query: str) -> int:
 
 
 def _search(query: str, key: str) -> list[StockStill]:
+    return list(_search_cached(query, key))
+
+
+@lru_cache(maxsize=256)
+def _search_cached(query: str, key: str) -> tuple[StockStill, ...]:
+    """One network search per distinct query per process; errors are not cached."""
     hits: list[StockStill] = []
     if key.strip():
         hits.extend(_pexels(query, key.strip()))
     hits.extend(_openverse(query))
-    return [h for h in hits if h.license.lower() in FREE and h.url.startswith("https://")]
+    return tuple(h for h in hits if h.license.lower() in FREE and h.url.startswith("https://"))
 
 
 def pinned_still(spec: dict[str, Any]) -> StockStill | None:
@@ -92,15 +100,21 @@ def save_pinned(spec: dict[str, Any], dest: Path) -> StockStill:
     return hit
 
 
-def save_still(query: str, dest: Path, key: str = "") -> StockStill:
+def save_still(query: str, dest: Path, key: str = "", used: set[str] | None = None) -> StockStill:
+    """Download the best free still for query. URLs in ``used`` are skipped and the pick is added to it."""
     last = "no free commercial image"
     for hit in search_stills(query, key):
+        if used is not None and hit.url in used:
+            last = "every match already used"
+            continue
         try:
             _download(hit.url, dest)
         except OSError as exc:
             last = str(exc)
             continue
         if dest.is_file() and dest.stat().st_size > 32:
+            if used is not None:
+                used.add(hit.url)
             return hit
         last = "empty file"
     raise OSError(last)
@@ -165,5 +179,5 @@ def _get(url: str, headers: dict[str, str]) -> dict[str, Any]:
 def _download(url: str, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(url, headers={"User-Agent": _UA})
-    with urllib.request.urlopen(req, timeout=30) as resp, dest.open("wb") as out:
+    with urllib.request.urlopen(req, timeout=_DOWNLOAD_TIMEOUT_S) as resp, dest.open("wb") as out:
         out.write(resp.read())

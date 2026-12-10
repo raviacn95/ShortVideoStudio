@@ -7,6 +7,11 @@ All tracks in `assets/music/library/` are **royalty-free** from [incompetech.com
 
 Include this credit in video descriptions when publishing shorts that use library music.
 
+## brag tracks (only when used)
+
+`adapters/brag.py` can stage "Happy Beats / Business Moves" by Sascha Ende (CC BY 4.0). If a video uses one, add:
+*"Music: Sascha Ende, ende.app (CC BY 4.0)"*. brag's Kenney sound effects are CC0.
+
 ## Refresh library
 
 ```powershell

@@ -14,7 +14,9 @@ def track(secret: str) -> None:
 
 def secrets() -> list[str]:
     found: list[str] = []
-    for key in ("INSTAGRAM_ACCESS_TOKEN", "INSTAGRAM_APP_SECRET", "S3_SECRET_ACCESS_KEY"):
+    for key in ("INSTAGRAM_ACCESS_TOKEN", "INSTAGRAM_APP_SECRET", "S3_SECRET_ACCESS_KEY",
+                "FACEBOOK_APP_SECRET", "FACEBOOK_USER_TOKEN",
+                "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"):
         value = os.environ.get(key, "")
         if len(value) >= 8:
             found.append(value)

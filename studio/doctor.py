@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -25,6 +26,8 @@ def doctor(configs_dir: Path | None) -> int:
             checks.append(("OK", f"configs valid: {cfg.configs_dir}"))
         checks += _assets(cfg)
         checks += _placement(cfg)
+        checks += _vendored_tools()
+        checks += _myth_styles()
         checks.append(_clone_smoke())
     for level, msg in checks:
         print(f"{level:<5}{msg}")
@@ -56,6 +59,77 @@ def _clone_smoke() -> Check:
     if ok:
         return ("WARN", f"OpenVoice CPU imports ok in {seconds:.3f}s — still remote-only without a GPU")
     return ("INFO", f"tts_clone remote-only; CPU smoke {seconds:.3f}s ({detail})")
+
+
+def _vendored_tools() -> list[Check]:
+    """anidoodle, ManimGL and brag are optional insert sources: WARN when a piece is missing, never FAIL."""
+    from adapters import anidoodle, brag, cinematic_film, clipwing_sfx, crawl4ai_pages, earshot_sfx, huashu_motion, lemo_opuscar, manimgl, reel_templates, vox_director
+
+    out: list[Check] = []
+    for label, probe in (("anidoodle", anidoodle.ENGINE / "tools" / "render.mjs"),
+                         ("manimgl source", manimgl.SRC / "manimlib" / "__init__.py"),
+                         ("brag skill", brag.SKILL / "SKILL.md"),
+                         ("huashu-art-motion", huashu_motion.ENGINE / "render.py"),
+                         ("lemo-opuscar styles", lemo_opuscar.LIB / "DIRECTOR.md"),
+                         ("vox-director references", vox_director.SKILL / "references" / "beat-layer.md"),
+                         ("cinematic-film engine", cinematic_film.SCRIPTS / "engine.py"),
+                         ("reel templates (graph, map, stick)", reel_templates.KIT / "anim.py"),
+                         ("crawl4ai (media research)", crawl4ai_pages.PYTHON),
+                         ("earshot (SFX)", earshot_sfx.ENGINE / "pyproject.toml"),
+                         ("Clipwing Real SFX skill", clipwing_sfx.SKILL / "SKILL.md"),
+                         ("Clipwing CC0 UI pack", clipwing_sfx.MANIFEST),
+                         ("heritage diorama bundle", cinematic_film.ROOT / "fx3d" / "dist" / "dioramas.js")):
+        out.append(("OK", f"{label}: vendored") if probe.is_file() else ("WARN", f"{label}: not in vendor/ ({probe.name} missing)"))
+    out.append(("OK", f"node: {shutil.which('node')}") if shutil.which("node") else ("WARN", "node: not on PATH (anidoodle, brag, hyperframes need it)"))
+    out.append(("OK", f"uv: {shutil.which('uv')}") if shutil.which("uv") else ("WARN", "uv: not on PATH (huashu-art-motion runs through it)"))
+    if os.environ.get("ATLASCLOUD_API_KEY"):
+        out.append(("INFO", "ATLASCLOUD_API_KEY is set; vox-director cloud still needs vox_atlas_ok per job"))
+    out.append(("OK", "manimgl: importable in its venv") if manimgl.available()
+               else ("INFO", "manimgl: venv not set up (see adapters/manimgl.py); optional"))
+    out.append(("OK", "cinematic-film: ready in its venv") if cinematic_film.available()
+               else ("INFO", "cinematic-film: venv not set up (see adapters/cinematic_film.py); optional"))
+    problems = earshot_sfx.missing()
+    out.append(("OK", "earshot: CPU sound-effects generator ready") if not problems
+               else ("INFO", f"earshot: {'; '.join(problems)} (optional)"))
+    problems = clipwing_sfx.missing()
+    out.append(("OK", "Clipwing SFX: project skill and CC0 UI cues ready") if not problems
+               else ("INFO", f"Clipwing SFX: {'; '.join(problems)} (optional)"))
+    out.extend(_review_tools())
+    return out
+
+
+def _review_tools() -> list[Check]:
+    """Skill packs and QA helpers: three.js docs, shot-director, watch, rea-video, webapp-testing. WARN or INFO, never FAIL."""
+    from adapters import claude_video, rea_video, shot_director, threejs_skills, webapp_testing
+
+    out: list[Check] = []
+    absent = [name for name in threejs_skills.SKILLS if not (threejs_skills.SKILLS_DIR / name / "SKILL.md").is_file()]
+    out.append(("WARN", f"three.js skills missing: {absent}") if absent
+               else ("OK", f"three.js skills: {len(threejs_skills.SKILLS)} installed (docs {threejs_skills.TARGET_RELEASE}, fx3d {threejs_skills.fx3d_version()})"))
+    out.append(("OK", "shot-director skill: installed") if (shot_director.SKILL_DIR / "SKILL.md").is_file()
+               else ("WARN", "shot-director skill: not in .agents/skills"))
+    problems = claude_video.ready()
+    out.append(("WARN", f"claude-video watch: {problems[0]}") if problems else ("OK", "claude-video watch: vendored (runs --engine local only)"))
+    problems = rea_video.ready()
+    out.append(("OK", "rea-video: ready") if not problems else ("INFO", f"rea-video: {'; '.join(problems)} (optional)"))
+    problems = webapp_testing.ready()
+    out.append(("OK", "webapp-testing: ready") if not problems else ("INFO", f"webapp-testing: {'; '.join(problems)} (optional)"))
+    return out
+
+
+def _myth_styles() -> list[Check]:
+    """The seven mythology style skills: WARN when one is missing or its series/captions drifted, never FAIL."""
+    from adapters import mythology_styles as myth
+
+    out: list[Check] = []
+    for style in myth.STYLES:
+        try:
+            parts = myth.sections(style)
+            missing = [name for name in myth.SECTIONS if name not in parts]
+            out.append(("WARN", f"myth style {style}: skill lacks {missing}") if missing else ("OK", f"myth style {style}: {len(myth.palette(style))} colours, {'-'.join(map(str, myth.bpm_range(style)))} BPM"))
+        except (FileNotFoundError, ValueError) as exc:
+            out.append(("WARN", f"myth style {style}: {exc}"))
+    return out
 
 
 def _placement(cfg: Config) -> list[Check]:

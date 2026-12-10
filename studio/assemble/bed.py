@@ -88,6 +88,8 @@ def mix_filters(
     sidechain: bool,
     whoosh_cuts: list[float] | None = None,
     sfx_layers: list[tuple[int, list[float], float, str]] | None = None,
+    ambience_af: str | None = None,
+    final_lufs: float = -14.0,
 ) -> list[str]:
     whoosh_cuts = whoosh_cuts or []
     sfx_layers = sfx_layers or []
@@ -113,7 +115,7 @@ def mix_filters(
         labels.append("[sfx]")
         idx += 1
     if ambience:
-        filters.append(f"[{idx}:a]atrim=0:{duration:.3f},asetpts=PTS-STARTPTS,highpass=f=140,volume={effects_db:.1f}dB,aresample=48000[air]")
+        filters.append(f"[{idx}:a]atrim=0:{duration:.3f},asetpts=PTS-STARTPTS,{ambience_af or f'highpass=f=140,volume={effects_db:.1f}dB'},aresample=48000[air]")
         labels.append("[air]")
         idx += 1
     if whoosh_cuts:
@@ -128,7 +130,7 @@ def mix_filters(
     if len(labels) == 1:
         filters.append("[voice]anull[aout]")
     else:
-        filters.append(f"{''.join(labels)}amix=inputs={len(labels)}:duration=first:dropout_transition=0:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
+        filters.append(f"{''.join(labels)}amix=inputs={len(labels)}:duration=first:dropout_transition=0:normalize=0,loudnorm=I={final_lufs:g}:TP=-1.5:LRA=11,alimiter=limit=0.71:level=false[aout]")
     return filters
 
 

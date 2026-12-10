@@ -55,6 +55,23 @@ def build_ass(
     lo = int(cap.get("words_min", 3))
     hi_n = int(cap.get("words_max", 5))
     max_lines = int(cap.get("max_lines", 2))
+    upper = bool(cap.get("uppercase", False))
+    # position: fraction of frame height for the caption centre (0.62 = lower-middle, clear of
+    # the platform UI); unset keeps the old bottom-anchored captions.
+    pos = cap.get("position")
+    margin_l = margin_r = margin_h
+    cx = width // 2
+    box = brand.get("caption_box") or {}
+    if box:  # VIRAL_SHORTS_BIBLE safe zone in 1080x1920 units: clear of the title (bottom) and buttons (right)
+        sx = width / 1080
+        margin_l, margin_r = int(float(box["x0"]) * sx), int((1080 - float(box["x1"])) * sx)
+        cx = (margin_l + width - margin_r) // 2
+    cy = int(height * float(pos)) if pos else 0
+    if box and pos:
+        cy = min(max(cy, int(float(box["y0"]) * scale) + size), int(float(box["y1"]) * scale) - size)
+    place = f"\\an5\\pos({cx},{cy})" if pos else ""
+    pop = int(cap.get("pop", 112))
+    tones = {"fail": str(cap.get("fail_color") or ""), "fix": str(cap.get("fix_color") or "")}
     header = (
         "[Script Info]\nScriptType: v4.00+\n"
         f"PlayResX: {width}\nPlayResY: {height}\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n"
@@ -62,16 +79,18 @@ def build_ass(
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
         "Alignment, MarginL, MarginR, MarginV, Encoding\n"
         f"Style: Caption,{font_name},{size},{primary},{hi},{outline},&H64000000,1,0,0,0,100,100,0,0,1,{outline_w},{shadow},2,"
-        f"{margin_h},{margin_h},{margin_v},1\n\n"
+        f"{margin_l},{margin_r},{margin_v},1\n\n"
         "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
     lines = [header]
-    for group in group_words(words, lo, hi_n):
+    groups = group_words(words, lo, hi_n)
+    for n, group in enumerate(groups):
         start = float(group[0]["start"])
         end = float(group[-1]["end"])
-        lines.append(
-            f"Dialogue: 0,{_ts(start)},{_ts(end)},Caption,,0,0,0,,{{\\fad(0,{fade_ms})}}{_body(group, start, hi_hex, primary_hex, max_lines)}\n"
-        )
+        if n + 1 < len(groups):  # hold through short pauses so the screen never flickers empty mid-sentence
+            end = max(end, min(float(groups[n + 1][0]["start"]), end + 0.35))
+        body = _body(group, start, hi_hex, primary_hex, max_lines, upper=upper, pop=pop, tones=tones)
+        lines.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Caption,,0,0,0,,{{{place}\\fad(0,{fade_ms})}}{body}\n")
     for punch in punches or []:
         text = str(punch.get("text") or "").replace("{", "").replace("}", "")
         if not text:
@@ -92,7 +111,7 @@ def reveal_times(ass: str) -> list[tuple[str, float]]:
         parts = line.split(",", 9)
         base = _parse_ts(parts[1])
         body = parts[9]
-        for match in re.finditer(r"\\t\((\d+),\d+,\\alpha&H00&\\1c&H[0-9A-Fa-f]+&(?:\\fscx\d+\\fscy\d+)?\)\}(\S+)", body):
+        for match in re.finditer(r"\\t\((\d+),\d+,\\alpha&H00&\\1c&H[0-9A-Fa-f]+&(?:\\fscx\d+\\fscy\d+)?\)(?:\\t\([^)]*\))*\}(\S+)", body):
             found.append((match.group(2).strip(), base + int(match.group(1)) / 1000))
     return found
 
@@ -109,16 +128,34 @@ def write_caption_txt(script: dict[str, Any], brand: dict[str, Any], ai: bool) -
     return "\n".join(line for line in lines if line) + "\n"
 
 
-def _body(group: list[dict[str, Any]], start: float, hi: str, primary: str, max_lines: int) -> str:
-    chunks = _lines(group, max_lines)
+def _body(group: list[dict[str, Any]], start: float, hi: str, primary: str, max_lines: int, *, upper: bool = False, pop: int = 112, tones: dict[str, str] | None = None) -> str:
+    """Each word appears and pops when spoken, stays in the highlight colour while it is the
+    active word, then settles to the primary colour when the next word starts. Failure and
+    payoff words (studio/story/viral_rules.py) light up and stay in their own colour."""
+    from studio.story.viral_rules import word_tone
+
+    tones = tones or {}
+    starts = [max(0, int(round((float(w["start"]) - start) * 1000))) for w in group]
     rendered = []
-    for chunk in chunks:
+    index = 0
+    fade = 90
+    for chunk in _lines(group, max_lines):
         bits = []
         for word in chunk:
-            delay = max(0, int(round((float(word["start"]) - start) * 1000)))
+            delay = starts[index]
             text = str(word["word"]).replace("{", "(").replace("}", ")")
-            fade = 90
-            bits.append(f"{{\\alpha&HFF&\\fscx92\\fscy92\\1c&{_bgr(primary)}&\\t({delay},{delay + fade},\\alpha&H00&\\1c&{_bgr(hi)}&\\fscx108\\fscy108)}}{text}")
+            text = text.upper() if upper else text
+            tone = tones.get(word_tone(text) or "") or ""
+            lit, rest = (tone, tone) if tone else (hi, primary)
+            settle = ""
+            if index + 1 < len(group):
+                off = max(delay + fade, starts[index + 1])
+                settle = f"\\t({off},{off + 80},\\1c&{_bgr(rest)}&\\fscx100\\fscy100)"
+            bits.append(
+                f"{{\\alpha&HFF&\\fscx80\\fscy80\\1c&{_bgr(primary)}&"
+                f"\\t({delay},{delay + fade},\\alpha&H00&\\1c&{_bgr(lit)}&\\fscx{pop}\\fscy{pop}){settle}}}{text}"
+            )
+            index += 1
         rendered.append(" ".join(bits))
     return r"\N".join(rendered)
 

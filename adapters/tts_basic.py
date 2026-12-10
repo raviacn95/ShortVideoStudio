@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import subprocess
+import threading
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -11,6 +12,9 @@ from studio.voice.wavutil import ffmpeg_bin, write_silence
 if TYPE_CHECKING:
     from studio.jobs import Job
     from studio.pipeline import RunContext, Stage
+
+
+_PYTTSX3_LOCK = threading.Lock()
 
 
 class BasicTTS:
@@ -83,6 +87,11 @@ def _pyttsx3(text: str, dest: Path, rate: int) -> bool:
         import pyttsx3
     except ImportError:
         return False
+    with _PYTTSX3_LOCK:  # one pyttsx3 engine per process; lines may be spoken from worker threads
+        return _pyttsx3_locked(pyttsx3, text, dest, rate)
+
+
+def _pyttsx3_locked(pyttsx3: Any, text: str, dest: Path, rate: int) -> bool:
     engine = pyttsx3.init()
     engine.setProperty("rate", 175 + rate * 20)
     engine.save_to_file(text, str(dest))

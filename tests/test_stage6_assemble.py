@@ -91,15 +91,17 @@ def test_caption_not_before_speech() -> None:
         assert shown[word["word"]] >= word["start"] - 0.001
 
 
-def test_music_without_license_fails(tmp_path: Path, monkeypatch) -> None:
+def test_music_without_license_is_never_used(tmp_path: Path, monkeypatch) -> None:
     job = _job(tmp_path, monkeypatch)
     music = tmp_path / "assets" / "music"
     music.mkdir(parents=True)
     _tone(music / "sneaky.wav", 0.4)
     rc = _cli(tmp_path, monkeypatch, ["assemble", "--job", job, "--quality", "draft"])
-    assert rc == 1
+    assert rc == 0
     log = (tmp_path / "jobs" / job / "run.log").read_text(encoding="utf-8")
-    assert "license" in log
+    assert "media_skipped" in log and "sneaky.wav" in log and "license" in log
+    meta = json.loads((tmp_path / "jobs" / job / "assemble_meta.json").read_text(encoding="utf-8"))
+    assert meta.get("music") != "sneaky.wav"
 
 
 def test_assemble_spec(tmp_path: Path, monkeypatch) -> None:
@@ -209,3 +211,19 @@ def test_exports_skip_when_the_file_is_already_fresh(tmp_path: Path, monkeypatch
     _exports(final, tmp_path, ["square", "wide"], 540, 960)
     assert all("final-square.mp4" not in arg for arg in (" ".join(args) for args in called))
     assert any("final-wide.mp4" in arg for arg in (" ".join(args) for args in called))
+
+
+def test_pop_captions_are_centred_upper_and_settle_after_each_word() -> None:
+    words = [
+        {"word": "Round", "start": 0.10, "end": 0.40},
+        {"word": "windows", "start": 0.40, "end": 0.80},
+        {"word": "win", "start": 1.50, "end": 1.90},
+    ]
+    brand = {"captions": {"size": 92, "words_min": 2, "words_max": 2, "max_lines": 1, "uppercase": True, "position": 0.64}, "safe_zone": {}}
+    ass = build_ass(words, 1080, 1920, brand, "Arial")
+    dialogue = [line for line in ass.splitlines() if line.startswith("Dialogue: 0")]
+    assert r"\an5\pos(540,1228)" in dialogue[0] and "ROUND" in dialogue[0] and "Round" not in dialogue[0]
+    assert dialogue[0].count(r"\t(") == 3  # two reveals + the first word settling when the second starts
+    shown = dict(reveal_times(ass))
+    assert all(shown[w["word"].upper()] >= w["start"] - 0.001 for w in words)
+    assert dialogue[0].split(",")[2] == "0:00:01.15"  # held through the pause, never past the next group

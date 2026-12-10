@@ -3,6 +3,9 @@ from __future__ import annotations
 import json
 import os
 from datetime import datetime
+from pathlib import Path
+
+import yaml
 
 from studio.config import Config
 from studio.jobs import Job
@@ -20,6 +23,7 @@ def assert_inputs(job: Job) -> None:
 
 def assert_gates(job: Job) -> None:
     assert_publishable(job)
+    _assert_listen(job)
     report = json.loads((job.dir / "report.json").read_text(encoding="utf-8"))
     if report.get("verdict") != "PASS":
         raise FatalStageError("publish refused: QA verdict is not PASS")
@@ -31,6 +35,27 @@ def assert_gates(job: Job) -> None:
         prior = json.loads(path.read_text(encoding="utf-8"))
         if prior.get("status") == "published" and prior.get("media_id"):
             raise FatalStageError("publish refused: job already published")
+
+
+def _listen_required() -> bool:
+    path = Path(__file__).resolve().parents[2] / "configs" / "publish.yaml"
+    if not path.is_file():
+        return True
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return bool(data.get("human_listen_required", True))
+
+
+def _assert_listen(job: Job) -> None:
+    if not _listen_required():
+        return
+    path = job.dir / "release.json"
+    if not path.is_file():
+        return
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("state") != "passed" or not str(data.get("reviewer") or "").strip() or not data.get("listened"):
+        raise FatalStageError("publish refused: human listen not recorded")
+    if data.get("sha256") != video_hash(job.dir / "final.mp4"):
+        raise FatalStageError("publish refused: release hash does not match final.mp4")
 
 
 def assert_role(job: Job) -> None:

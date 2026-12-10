@@ -181,6 +181,9 @@ def validate(cfg: Config) -> tuple[list[str], list[str]]:
     _check_brand(cfg.brand, errors)
     _check_series(cfg.series, errors)
     _check_repos(cfg, errors, warnings)
+    from studio.ai import validate_ai
+
+    errors += validate_ai(cfg)
     return errors, warnings
 
 
@@ -227,8 +230,8 @@ def _check_brand(b: dict[str, Any], errors: list[str]) -> None:
         errors.append("brand.captions.font must name one of brand.fonts")
     if cap.get("max_lines") not in (1, 2):
         errors.append("brand.captions.max_lines must be 1 or 2")
-    if not 3 <= int(cap.get("words_min", 0)) <= int(cap.get("words_max", 0)) <= 5:
-        errors.append("brand.captions: 3 <= words_min <= words_max <= 5")
+    if not 2 <= int(cap.get("words_min", 0)) <= int(cap.get("words_max", 0)) <= 5:
+        errors.append("brand.captions: 2 <= words_min <= words_max <= 5")
     safe = b.get("safe_zone") or {}
     if safe.get("top", 0) < 150 or safe.get("bottom", 0) < 150 or safe.get("sides", 0) < 60:
         errors.append("brand.safe_zone: top/bottom >= 150, sides >= 60")
@@ -250,6 +253,10 @@ def _check_series(s: dict[str, Any], errors: list[str]) -> None:
             errors.append(f"series.{sid}.structure: 1.2 <= scene_min_s < scene_max_s <= 4.0")
         if not 0 < st.get("hook_max_words", 0) < 12:
             errors.append(f"series.{sid}.structure.hook_max_words must be < 12")
+        from studio.story.templates import TEMPLATES
+
+        if str(ser.get("template") or "coach") not in TEMPLATES:
+            errors.append(f"series.{sid}.template must be one of {sorted(TEMPLATES)}")
         look = ser["bible"].get("look") or {}
         if not (look.get("style_prompt") and look.get("negative_prompt") and isinstance(look.get("seed"), int)):
             errors.append(f"series.{sid}.bible.look needs style_prompt, negative_prompt, int seed")

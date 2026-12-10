@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from studio.pipeline import FatalStageError
+from studio.publish.postiz import execute
 
 if TYPE_CHECKING:
     from studio.jobs import Job
@@ -14,4 +14,4 @@ class PostizPublish:
         self.options = options
 
     def run(self, job: Job, stage: Stage, ctx: RunContext) -> dict[str, str]:
-        raise FatalStageError("postiz: stub only")
+        return execute(job, ctx)

@@ -1,7 +1,7 @@
 # ShortVideoStudio Project Memory Ledger
 
-- **Total Stored Memories:** `10` (SQLite WAL + FTS5 `.agents/memory/project_memory.sqlite`)
-- **Last Exported:** `2026-12-02T15:45:39.892813+00:00`
+- **Total Stored Memories:** `24` (SQLite WAL + FTS5 `.agents/memory/project_memory.sqlite`)
+- **Last Exported:** `2026-12-02T17:25:12.701196+00:00`
 
 ## Consolidated Architecture & Pipeline Facts (Mem0 Tier)
 
@@ -19,5 +19,15 @@
 
 ## Recent Tracked Code Edits & Sessions (Claude-Mem Hook Stream)
 
+- **#25** `2026-12-02T17:25:12` — **Session stop (ERROR)**: now create new video on crime series
+- **#24** `2026-12-02T17:24:26` — **Session stop (ERROR)**: now create new video on crime series
+- **#23** `2026-12-02T16:32:15` — **Session stop (NO_TOOL_CALL)**: now create new video on crime series
+- **#21** `2026-12-02T16:31:28` — **Write: synthesize_opera_house_voice.py**: Modified `synthesize_opera_house_voice.py` -> `""" synthesize_opera_house_voice.py â€” Strict Rv Audio (1987 Mumbai Opera House Fake CBI Heist) ===================================================================================`
+- **#20** `2026-12-02T16:30:16` — **Session stop (NO_TOOL_CALL)**: now create new video on crime series
+- **#17** `2026-12-02T16:29:17` — **Edit: fetch_opera_house_media.py**: Modified `fetch_opera_house_media.py` -> `    ("opera_02_taj_palace", "Taj Mahal Palace Mumbai"),     ("opera_03_nariman_point", "Nariman Point Mumbai skyline"),     ("opera_04_times_india", "Times of India building Mumbai`
+- **#18** `2026-12-02T16:28:27` — **Session stop (NO_TOOL_CALL)**: now create new video on crime series
+- **#15** `2026-12-02T16:03:07` — **Session stop (NO_TOOL_CALL)**: Make my github repo upto date as new branch with all Updates and improvements since last updates and share github link to see
+- **#13** `2026-12-02T16:00:03` — **Session stop (NO_TOOL_CALL)**: Make my github repo upto date as new branch with all Updates and improvements since last updates and share github link to see
+- **#11** `2026-12-02T15:57:31` — **Edit: .gitignore**: Modified `.gitignore` -> `*.onnx *.bin .agents/memory/*.sqlite* .agents/memory/*.db*  # Generated renders, thumbnails, downloaded raw media caches & session scratch out_*/ runs/ temp/ bakeoff/ voice_tests/ `
 - **#10** `2026-12-02T15:45:39` — **Session stop (NO_TOOL_CALL)**: incorporates which is best at project level for all future uses
 To automatically remember code edits, bug fixes, and architectural changes across sessions, **`thedotmack/claude-mem`** and **`mem0ai/mem0`** are the most f

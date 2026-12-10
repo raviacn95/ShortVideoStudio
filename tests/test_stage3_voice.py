@@ -63,3 +63,21 @@ def test_cache_hit(tmp_path: Path, monkeypatch) -> None:
     meta = json.loads((tmp_path / "jobs" / job / "audio" / "voice_meta.json").read_text(encoding="utf-8"))
     assert meta["cache_hits"] >= first
     assert meta["cache_misses"] == 0
+
+
+
+def test_whisper_word_times_land_on_the_voice_timeline() -> None:
+    from studio.voice.engine import on_timeline
+
+    clip_local = [{"word": "Round", "start": 0.05, "end": 0.4}, {"word": "windows", "start": 0.4, "end": 0.9}]
+    moved = on_timeline(clip_local, 12.5)
+    assert [(w["start"], w["end"]) for w in moved] == [(12.55, 12.9), (12.9, 13.4)]
+    assert clip_local[0]["start"] == 0.05  # input left untouched
+
+
+def test_captions_spell_the_script_not_whisper() -> None:
+    from studio.voice.engine import script_words
+
+    heard = [{"word": "towards", "start": 0.2, "end": 0.5}, {"word": "jetsapar", "start": 0.5, "end": 1.0}]
+    assert [w["word"] for w in script_words(heard, "tore jets apart")] == ["tore", "jets", "apart"]
+    assert script_words(heard, "tore apart")[1] == {"word": "apart", "start": 0.5, "end": 1.0}

@@ -8,7 +8,7 @@ from studio.ffmpeg import ffmpeg_bin, run
 
 def encode(quality: str) -> list[str]:
     if quality == "final":
-        return ["-c:v", "libx264", "-preset", "slow", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p"]
+        return ["-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-maxrate", "16M", "-bufsize", "32M", "-pix_fmt", "yuv420p"]  # intermediate clip: re-encoded by assemble
     return ["-c:v", "libx264", "-preset", "fast", "-crf", "23", "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p"]
 
 
@@ -54,6 +54,80 @@ def _opencv_cartoon(src: Path, dest: Path) -> bool:
     painted = cv2.cvtColor(hsv.astype("uint8"), cv2.COLOR_HSV2BGR)
     dest.parent.mkdir(parents=True, exist_ok=True)
     return bool(cv2.imwrite(str(dest), painted))
+
+
+PUNCH_MIN_S = 2.2   # beats at least this long get a mid-beat punch-in, so the picture changes every ~1.1-1.6 s
+PUNCH_SCALE = 1.14  # how far the punch-in jumps (a jump cut, not a slow zoom)
+
+
+def cover_crop(image, width: int, height: int):
+    """Scale to fill the whole 9:16 frame and centre-crop: no painted bands, no blur bars."""
+    import cv2
+
+    src_h, src_w = image.shape[:2]
+    scale = max(width / src_w, height / src_h)
+    size = (max(width, round(src_w * scale)), max(height, round(src_h * scale)))
+    resized = cv2.resize(image, size, interpolation=cv2.INTER_CUBIC if scale > 1 else cv2.INTER_AREA)
+    x0, y0 = (size[0] - width) // 2, (size[1] - height) // 2
+    return resized[y0:y0 + height, x0:x0 + width]
+
+
+def crisp_grade(image):
+    """Documentary grade: local contrast and a light sharpen, colours left true."""
+    import cv2
+
+    lab = cv2.cvtColor(image, cv2.COLOR_BGR2LAB)
+    lab[:, :, 0] = cv2.createCLAHE(clipLimit=1.6, tileGridSize=(8, 8)).apply(lab[:, :, 0])
+    graded = cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
+    soft = cv2.GaussianBlur(graded, (0, 0), 1.2)
+    return cv2.addWeighted(graded, 1.35, soft, -0.35, 0)
+
+
+def crisp_frame_scale(t: float, seconds: float, zoom: float) -> float:
+    """Slow push-in, plus one jump-cut punch-in halfway through longer beats."""
+    u = min(max(t / max(seconds, 0.01), 0.0), 1.0)
+    scale = 1 + zoom * u
+    if seconds >= PUNCH_MIN_S and t >= seconds / 2:
+        scale *= PUNCH_SCALE
+    return scale
+
+
+def crisp_clip(still: Path, dest: Path, seconds: float, width: int, height: int, fps: int, quality: str, motion: dict | None = None) -> None:
+    """Full-frame, sharp, true-colour clip for explainers: push-in plus a mid-beat punch-in."""
+    import cv2
+
+    image = cv2.imread(str(still), cv2.IMREAD_COLOR)
+    if image is None:
+        raise RuntimeError(f"unreadable still: {still}")
+    frame0 = crisp_grade(cover_crop(image, width, height))
+    cv2.imwrite(str(dest.with_name(dest.stem + ".fit.jpg")), frame0)
+    preset = motion or {}
+    zoom = float(preset.get("zoom", 0.06))
+    pan = float(preset.get("pan", 0))
+    frames = max(int(round(seconds * fps)), fps)
+    crf = "18" if quality == "final" else "23"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    proc = subprocess.Popen(
+        [ffmpeg_bin(), "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{width}x{height}", "-r", str(fps), "-i", "pipe:0", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", crf, "-pix_fmt", "yuv420p", str(dest)],
+        stdin=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    assert proc.stdin is not None
+    try:
+        for i in range(frames):
+            t = i / fps
+            scale = crisp_frame_scale(t, seconds, zoom)
+            shift = pan * min(t / max(seconds, 0.01), 1.0)
+            matrix = cv2.getRotationMatrix2D((width / 2 + shift, height / 2), 0, scale)
+            frame = cv2.warpAffine(frame0, matrix, (width, height), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+            proc.stdin.write(frame.tobytes())
+        proc.stdin.close()
+        err = proc.stderr.read().decode("utf-8", "replace") if proc.stderr else ""
+        if proc.wait(timeout=180) != 0:
+            raise RuntimeError(err.strip() or "crisp clip failed")
+    finally:
+        if proc.poll() is None:
+            proc.kill()
 
 
 def story_plate(src: Path, dest: Path, width: int, height: int) -> None:

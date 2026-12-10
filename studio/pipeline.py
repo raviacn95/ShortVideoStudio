@@ -10,7 +10,8 @@ from pathlib import Path
 from typing import Any, ClassVar
 
 from adapters.base import Provider, load_provider
-from studio.config import QUALITIES, Config, StageCfg
+from studio.ai import ai_stage_provider, is_ai, plan_chain, resolve_mode
+from studio.config import QUALITIES, Config, ConfigError, StageCfg
 from studio.jobs import Job, JobStore
 from studio.log import attach_file, detach
 
@@ -19,6 +20,7 @@ log = logging.getLogger("studio.pipeline")
 Artifacts = dict[str, str]
 QUALITY_RANK = {q: i for i, q in enumerate(QUALITIES)}
 OK_STATUSES = ("done", "skipped", "disabled")
+AI_CLIP_PROVIDERS = frozenset({"veo", "kling", "higgsfield", "pollinations"})
 
 
 class FatalStageError(Exception):
@@ -39,6 +41,7 @@ class RunContext:
     quality: str
     deadline: float
     log: logging.Logger
+    ai_mode: str = "auto"
 
     def remaining_s(self) -> float:
         return max(0.0, self.deadline - time.monotonic())
@@ -77,6 +80,7 @@ class RunOptions:
     force: bool = False
     budget_gpu_min: float | None = None
     provider_override: str | None = None
+    ai_mode: str | None = None
 
 
 @dataclass
@@ -97,7 +101,7 @@ class Runner:
     def run(self, job: Job, opts: RunOptions) -> list[StageResult]:
         handler = attach_file(job.dir / "run.log")
         self.store.set_status(job.id, "running")
-        log.info("run_start", extra={"job_id": job.id, "dry_run": opts.dry_run, "quality": opts.quality})
+        log.info("run_start", extra={"job_id": job.id, "dry_run": opts.dry_run, "quality": opts.quality, "ai_mode": resolve_mode(self.cfg, opts.ai_mode)})
         try:
             results = self._run_stages(job, opts)
         except Exception:
@@ -147,24 +151,41 @@ class Runner:
         return not stage.missing(job)
 
     def _execute(self, job: Job, stage: Stage, scfg: StageCfg, opts: RunOptions, cost: float) -> StageResult:
-        chain = [self._provider_name(job, stage, scfg, opts)]
-        if stage.name == "visuals" and not opts.dry_run and chain[0] in {"veo", "kling", "higgsfield", "pollinations"}:
-            extras = list(scfg.options.get("ai_clips") or []) + list(scfg.options.get("fallback") or [])
-            for name in extras:
-                if str(name) not in chain:
-                    chain.append(str(name))
+        mode = resolve_mode(self.cfg, opts.ai_mode)
+        chain = self._chain(job, stage, scfg, opts, mode)
+        # An explicit --provider or ai mode "on" means the caller asked for that provider:
+        # a missing key stops the stage instead of silently swapping in a non-AI fallback.
+        strict = mode == "on" or bool(opts.provider_override)
         started = time.monotonic()
         error = ""
-        for provider_name in chain:
-            result = self._attempt(job, stage, scfg, opts, cost, provider_name, started)
+        for index, provider_name in enumerate(chain):
+            result = self._attempt(job, stage, scfg, opts, cost, provider_name, started, mode)
             if result.status == "done":
                 return result
-            if _hard_stop(result.error or "") and provider_name == chain[0]:
+            if strict and _hard_stop(result.error or "") and index == 0:
                 return result
             error = result.error or error
+            if index + 1 < len(chain):
+                log.warning("stage_fallback", extra={"job_id": job.id, "stage": stage.name, "from": provider_name, "to": chain[index + 1], "ai_mode": mode})
         return StageResult(stage.name, "failed", time.monotonic() - started, scfg.retries + 1, error)
 
-    def _attempt(self, job: Job, stage: Stage, scfg: StageCfg, opts: RunOptions, cost: float, provider_name: str, started: float) -> StageResult:
+    def _chain(self, job: Job, stage: Stage, scfg: StageCfg, opts: RunOptions, mode: str) -> list[str]:
+        primary = self._provider_name(job, stage, scfg, opts)
+        if opts.provider_override:
+            if mode == "off" and is_ai(self.cfg, primary):
+                raise ConfigError(f"--provider {primary} is an AI provider but ai mode is off")
+            return [primary, *[n for n in self._clip_extras(stage, scfg, opts, primary) if n != primary]]
+        if mode == "on" and not opts.dry_run:
+            primary = ai_stage_provider(self.cfg, stage.name) or primary
+        return plan_chain(self.cfg, stage.name, primary, mode, self._clip_extras(stage, scfg, opts, primary))
+
+    @staticmethod
+    def _clip_extras(stage: Stage, scfg: StageCfg, opts: RunOptions, primary: str) -> list[str]:
+        if stage.name != "visuals" or opts.dry_run or primary not in AI_CLIP_PROVIDERS:
+            return []
+        return [str(n) for n in [*(scfg.options.get("ai_clips") or []), *(scfg.options.get("fallback") or [])]]
+
+    def _attempt(self, job: Job, stage: Stage, scfg: StageCfg, opts: RunOptions, cost: float, provider_name: str, started: float, mode: str = "auto") -> StageResult:
         provider = load_provider(self.cfg.provider_spec(provider_name), scfg.options)
         attempts = scfg.retries + 1
         error = ""
@@ -178,6 +199,7 @@ class Runner:
                 quality=opts.quality,
                 deadline=time.monotonic() + scfg.timeout_s,
                 log=logging.getLogger(f"studio.{stage.name}"),
+                ai_mode=mode,
             )
             extra = {"job_id": job.id, "stage": stage.name, "attempt": attempt, "provider": provider_name}
             try:
@@ -233,7 +255,8 @@ class Runner:
         lyrics = self.cfg.pipeline.get("lyrics") or {}
         if stage.name == "voice" and job.mode == "lyrics" and lyrics.get("provider"):
             return str(lyrics["provider"])
-        return scfg.provider
+        by_series = scfg.options.get("series_providers") or {}  # e.g. voice: {desi_drama: tts_rv}
+        return str(by_series.get(getattr(job, "series", None)) or scfg.provider)
 
     @staticmethod
     def _job_status(results: list[StageResult], opts: RunOptions) -> str:

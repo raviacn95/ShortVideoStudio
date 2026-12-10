@@ -1,17 +1,12 @@
 from __future__ import annotations
 
-import os
 from datetime import datetime, timezone
 
 from studio.config import Config
 from studio.jobs import JobStore
 from studio.pipeline import OK_STATUSES, RunOptions, Runner
-from studio.publish.limits import load_publish, zone
+from studio.publish.limits import load_publish, publish_adapter, zone
 from studio.publish.queue import add_schedule, cancel_schedule, due_schedule, list_schedule, mark_schedule
-
-
-def _adapter() -> str:
-    return "publish_mock" if os.environ.get("STUDIO_PUBLISH_ADAPTER") == "mock" else "graph_api"
 
 
 def _parse_at(text: str, tzname: str) -> str:
@@ -53,7 +48,7 @@ def run_due(cfg: Config, store: JobStore, *, dry_run: bool, allow_live: bool) ->
             dry_run=dry_run,
             only_stage="publish",
             force=True,
-            provider_override=_adapter(),
+            provider_override=publish_adapter(load_publish(cfg)),
         ))
         ok = all(item.status in OK_STATUSES for item in results)
         if dry_run:

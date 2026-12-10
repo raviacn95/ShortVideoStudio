@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Callable
 
+from studio.ai import AI_MODES
 from studio.config import QUALITIES, Config, ConfigError, load_config
 from studio.jobs import Job, JobStore
 from studio.log import setup_logging
@@ -22,6 +24,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="studio", description="VideoStudio: topic -> 9:16 Reel -> Instagram")
     parser.add_argument("--configs", type=Path, help="configs dir (default ./configs)")
     parser.add_argument("--log-level", default="INFO")
+    parser.add_argument("--ai", choices=AI_MODES, help="auto: AI when available, else non-AI fallback (default); on: require AI; off: never call AI. Env: STUDIO_AI")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     new = sub.add_parser("new", help="create a job")
@@ -65,7 +68,7 @@ def build_parser() -> argparse.ArgumentParser:
     voice.add_argument("action", nargs="?", default="run", choices=("run", "export", "import"))
     voice.add_argument("--job", required=True)
     voice.add_argument("--from", dest="src", type=Path)
-    voice.add_argument("--provider", choices=("tts_basic", "tts_clone", "mock", "sung_vocals"))
+    voice.add_argument("--provider", choices=("tts_kokoro", "tts_rv", "tts_basic", "tts_clone", "mock", "sung_vocals"))
     voice.add_argument("--profile")
     voice.add_argument("--quality", choices=QUALITIES)
     voice.add_argument("--dry-run", action="store_true")
@@ -84,7 +87,7 @@ def build_parser() -> argparse.ArgumentParser:
     avatar = sub.add_parser("avatar", help="run / export / import avatar")
     avatar.add_argument("action", nargs="?", default="run", choices=("run", "export", "import"))
     avatar.add_argument("--job", required=True)
-    avatar.add_argument("--adapter", choices=("none", "captions_avatar", "lipsync_remote", "mock"))
+    avatar.add_argument("--adapter", choices=("none", "captions_avatar", "lipsync_remote", "musetalk", "mock"))
     avatar.add_argument("--profile")
     avatar.add_argument("--from", dest="src", type=Path)
     avatar.add_argument("--quality", choices=QUALITIES)
@@ -104,7 +107,7 @@ def build_parser() -> argparse.ArgumentParser:
     qa.add_argument("--dry-run", action="store_true")
 
     publish = sub.add_parser("publish", help="post an approved reel")
-    publish.add_argument("action", nargs="?", default="post", choices=("post", "token-check", "token-refresh"))
+    publish.add_argument("action", nargs="?", default="post", choices=("post", "connect", "token-check", "token-refresh"))
     publish.add_argument("--job")
     publish.add_argument("--dry-run", action="store_true")
     publish.add_argument("--allow-live", action="store_true")
@@ -192,7 +195,10 @@ def cmd_run(cfg: Config, store: JobStore, args: argparse.Namespace) -> int:
         raise UsageError(f"--stage must be one of {cfg.order}")
     job = _resolve_job(cfg, store, args)
     quality = args.quality or job.quality
-    if quality == "final" and not args.dry_run and cfg.require_approval_for_final and not job.params.get("approved"):
+    # STUDIO_SINGLE_PASS=1: render final once and let QA judge the final itself (no draft render first).
+    # Publishing still needs a QA PASS, so this skips a second render, not the quality gate.
+    single_pass = os.environ.get("STUDIO_SINGLE_PASS") == "1"
+    if quality == "final" and not args.dry_run and cfg.require_approval_for_final and not job.params.get("approved") and not single_pass:
         raise UsageError(f"{job.id}: approve draft before --quality final")
     opts = RunOptions(
         quality=quality,
@@ -200,6 +206,7 @@ def cmd_run(cfg: Config, store: JobStore, args: argparse.Namespace) -> int:
         only_stage=args.stage,
         force=args.force,
         budget_gpu_min=args.budget,
+        ai_mode=args.ai,
     )
     results = Runner(cfg, store).run(job, opts)
     _print_results(job, store.get(job.id).status, results)
@@ -210,7 +217,7 @@ def cmd_auto(cfg: Config, store: JobStore, args: argparse.Namespace) -> int:
     from studio.auto import run_auto
 
     job = _resolve_job(cfg, store, args)
-    results = run_auto(cfg, store, job, args.profile or "host")
+    results = run_auto(cfg, store, job, args.profile or "host", ai_mode=args.ai)
     _print_results(job, store.get(job.id).status, results)
     return 0 if all(r.status in OK_STATUSES or r.status == "skipped" for r in results) else 1
 
@@ -273,6 +280,7 @@ def _run_named(cfg: Config, store: JobStore, args: argparse.Namespace, stage: st
         only_stage=stage,
         force=bool(getattr(args, "force", False)),
         provider_override=getattr(args, "provider", None),
+        ai_mode=args.ai,
     )
     results = Runner(cfg, store).run(job, opts)
     _print_results(job, store.get(job.id).status, results)
@@ -353,6 +361,7 @@ _AVATAR_ADAPTERS = {
     "none": "none",
     "captions_avatar": "captions_avatar",
     "lipsync_remote": "lipsync_remote",
+    "musetalk": "musetalk",
     "mock": "mock_avatar",
 }
 
@@ -422,21 +431,22 @@ def cmd_qa(cfg: Config, store: JobStore, args: argparse.Namespace) -> int:
     return 0 if report.get("verdict") == "PASS" else 1
 
 
-def _publish_adapter() -> str:
-    import os
-
-    return "publish_mock" if os.environ.get("STUDIO_PUBLISH_ADAPTER") == "mock" else "graph_api"
-
-
 def cmd_publish(cfg: Config, store: JobStore, args: argparse.Namespace) -> int:
     from studio.publish.graph import GraphClient
-    from studio.publish.limits import load_publish
+    from studio.publish.limits import load_publish, publish_adapter
     from studio.publish.tokens import apply_refresh, load_env_file, token_check
 
     load_env_file(cfg.home / ".env")
     if args.action == "token-check":
         return token_check()
+    if args.action == "connect":
+        from studio.publish.connect import connect
+
+        return connect(cfg)
     if args.action == "token-refresh":
+        if load_publish(cfg).get("login") == "facebook":
+            print("nothing to refresh: the Page token from `publish connect` has no expiry date")
+            return 0
         client = GraphClient(load_publish(cfg), cfg.home / ".env")
         apply_refresh(cfg.home / ".env", client.refresh())
         return 0
@@ -447,7 +457,7 @@ def cmd_publish(cfg: Config, store: JobStore, args: argparse.Namespace) -> int:
     except KeyError:
         raise UsageError(f"no such job: {args.job}") from None
     store.set_params(job.id, allow_live=bool(args.allow_live))
-    args.provider = _publish_adapter()
+    args.provider = publish_adapter(load_publish(cfg))
     args.force = True
     return _run_named(cfg, store, args, "publish")
 

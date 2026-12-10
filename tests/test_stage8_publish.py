@@ -3,7 +3,11 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import shutil
+import sys
 from pathlib import Path
+
+import pytest
 
 from studio.cli import main
 from studio.publish.mockclient import holder
@@ -21,6 +25,17 @@ def _cli(tmp_path: Path, monkeypatch, argv: list[str]) -> int:
     monkeypatch.setenv("IG_ACCOUNT_ROLE", "test")
     monkeypatch.chdir(tmp_path)
     return main(["--configs", CONFIGS, *argv])
+
+
+@pytest.fixture
+def instagram_login(tmp_path: Path, monkeypatch) -> None:
+    """The presigned-storage path belongs to Instagram Login, which is no longer the configured default."""
+    configs = tmp_path / "configs"
+    shutil.copytree(ROOT / "configs", configs)
+    publish = configs / "publish.yaml"
+    publish.write_text(publish.read_text(encoding="utf-8").replace("login: facebook", "login: instagram"),
+                       encoding="utf-8")
+    monkeypatch.setattr(sys.modules[__name__], "CONFIGS", str(configs))
 
 
 def _ready(tmp_path: Path, monkeypatch) -> Path:
@@ -108,6 +123,7 @@ def test_retry_does_not_duplicate(tmp_path: Path, monkeypatch) -> None:
     assert body["status"] == "published"
 
 
+@pytest.mark.usefixtures("instagram_login")
 def test_storage_deleted_on_terminal_failure(tmp_path: Path, monkeypatch) -> None:
     holder.reset()
     storage_holder.reset()
@@ -118,6 +134,7 @@ def test_storage_deleted_on_terminal_failure(tmp_path: Path, monkeypatch) -> Non
     assert store is not None and store.deleted and store.keys == []
 
 
+@pytest.mark.usefixtures("instagram_login")
 def test_storage_deleted_and_url_hidden(tmp_path: Path, monkeypatch) -> None:
     holder.reset()
     storage_holder.reset()

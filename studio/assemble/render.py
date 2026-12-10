@@ -5,21 +5,27 @@ import json
 import logging
 import shutil
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
 from studio.assemble.ass import build_ass, font_file, scenes, write_caption_txt
+from studio.lang import HINDI_CAPTION_FONT, is_hindi
 from studio.assemble.tailor import write_platforms
 from studio.visuals.motion import contrast_ratio, mix_levels
 from studio.assemble.bed import mix_filters, mood_of, write_ambience, write_bed
+from studio.assemble.soundscape import pick_bed, plan_cues, write_soundscape
+from adapters.clipwing_sfx import prepare_ui_cues
+from adapters.earshot_sfx import prepare_cue_samples
 from studio.assemble.licenses import licensed
 from studio.ffmpeg import ffmpeg_bin, run
-from studio.voice.wavutil import duration_s
+from studio.voice.wavutil import duration_s, line_gaps
 from studio.jobs import Job
 from studio.pipeline import FatalStageError, RunContext
 
 log = logging.getLogger("studio.assemble")
 MAX_BYTES = 90 * 1024 * 1024
+PARALLEL_ENCODES = 4  # independent ffmpeg calls (clip preps, exports) run side by side
 
 
 def assemble(job: Job, ctx: RunContext) -> dict[str, str]:
@@ -45,6 +51,7 @@ def assemble(job: Job, ctx: RunContext) -> dict[str, str]:
     grain = grain_vf(quality, _grain_amount(ctx), _grain_on(ctx))
     whoosh_on = whoosh_enabled(quality, ctx.stage_cfg.options.get("whoosh"), _learner_whoosh())
     digest = _hash(job, beats, clips, voice, words_path, quality, width, height, mood, grain, whoosh_on)
+    digest = _with_settings(digest, ctx)
     cache = ctx.cfg.home / "data" / "assemble_cache" / digest
     if all((cache / name).is_file() for name in _outputs(ctx)):
         _copy_cache(cache, job, ctx)
@@ -56,11 +63,12 @@ def assemble(job: Job, ctx: RunContext) -> dict[str, str]:
     work.mkdir(parents=True, exist_ok=True)
     fade = float(((ctx.cfg.brand.get("look") or {}).get("transition_s")) or 0.15)
     spoken = _spoken_durations(job, beats)
-    prepped = []
-    for beat, src, seconds in zip(beats, clips, spoken, strict=True):
-        dest = work / f"{int(beat.get('id', 0)):02d}.mp4"
-        _prep(src, dest, seconds, width, height, fps, beat.get("role") == "hook", int(beat.get("zoom_dir") or 0))
-        prepped.append(dest)
+    prepped = [work / f"{int(beat.get('id', 0)):02d}.mp4" for beat in beats]
+    with ThreadPoolExecutor(max_workers=PARALLEL_ENCODES) as pool:  # independent ffmpeg calls: run side by side
+        list(pool.map(lambda job_args: _prep(*job_args), [
+            (src, dest, seconds, width, height, fps, beat.get("role") == "hook", int(beat.get("zoom_dir") or 0))
+            for beat, src, seconds, dest in zip(beats, clips, spoken, prepped, strict=True)
+        ]))
     video = work / "video.mp4"
     if _beat_audio(job, beats):
         duration = _concat(prepped, video, fps)
@@ -69,30 +77,92 @@ def assemble(job: Job, ctx: RunContext) -> dict[str, str]:
             voice = raw
     else:
         duration = _join(prepped, spoken, video, fade, fps)
+    video = _fx3d(ctx, script, video, spoken, width, height, fps, work)
+    if script.get("series") in (ctx.stage_cfg.options.get("loop_seam_series") or []):
+        duration = _loop_end(words_path, duration)  # end right after the last word: the replay starts without a gap
     music_path = music[0] if music else None
     music_license = None
-    if music_path is None:
-        music_path = job.dir / "audio" / "music.wav"
-        music_license = write_bed(music_path, duration, mood)
     ambience_path = None
-    if (ctx.stage_cfg.options.get("ambience") or ["wind", "birds"]):
-        ambience_path = job.dir / "audio" / "ambience.wav"
-        write_ambience(ambience_path, duration, _cue_windows(beats, spoken) or None)
+    soundscape = None
+    if script.get("series") in (ctx.stage_cfg.options.get("soundscape_series") or []):
+        # Topic-matched sound design instead of a generic music bed and wind/birds air.
+        lines = [str(b.get("line") or "") for b in beats]
+        ambience_path = job.dir / "audio" / "soundscape.wav"
+        gaps = line_gaps(job.dir / "audio", len(lines) - 1)
+        leads = [0.0, *gaps[: len(lines) - 1]]
+        bed = (ctx.stage_cfg.options.get("soundscape_beds") or {}).get(script.get("series")) or pick_bed([str(script.get("topic") or ""), *lines])
+        cues = plan_cues(lines, spoken, leads, [b.get("sfx") for b in beats])
+        clipwing_ui_records = []
+        music_path = None
+        track = _bgm_track(ctx, script)
+        if track is not None:
+            music_path, music_license, cues = _beat_bgm(track, job.dir / "audio" / "bgm.wav", spoken, duration, cues)
+            bed = "hits"  # the drama drone's own drum pulse would fight the BGM's beat
+        sfx_provider = script.get("sfx_provider") or (ctx.stage_cfg.options.get("soundscape_sfx_provider") or {}).get(script.get("series"))
+        samples = _samples_dir(ctx, script)
+        if sfx_provider == "earshot":
+            samples = prepare_cue_samples(
+                cues,
+                job.dir / "audio" / "earshot_sfx",
+                timeout_s=max(1.0, min(180.0, float(ctx.remaining_s()))),
+            )
+        elif sfx_provider == "clipwing_ui":
+            existing_samples = samples
+            samples, ui_cues, clipwing_ui_records = prepare_ui_cues(
+                script.get("clipwing_ui_cues"),
+                job.dir / "audio" / "clipwing_ui_sfx",
+                duration_s=duration,
+            )
+            if existing_samples and existing_samples.is_dir():
+                keep = {kind for kind, _start, _length in cues} | {"hook"}
+                for kind in keep:
+                    for suffix in (".mp3", ".license.json"):
+                        source = existing_samples / f"{kind}{suffix}"
+                        target = samples / source.name
+                        if source.is_file() and not target.exists():
+                            shutil.copyfile(source, target)
+            cues.extend(ui_cues)
+        elif sfx_provider not in (None, "licensed", "procedural"):
+            raise ValueError(f"unknown soundscape SFX provider: {sfx_provider}")
+        soundscape = write_soundscape(ambience_path, duration, bed, cues, samples)
+        if sfx_provider in ("earshot", "clipwing_ui"):
+            soundscape["effect_provider"] = sfx_provider
+        if clipwing_ui_records:
+            soundscape["clipwing_ui_cues"] = clipwing_ui_records
+    else:
+        if music_path is None:
+            chosen = _series_music(ctx, script, duration, job.dir / "audio" / "music.wav")
+            if chosen is not None:
+                music_path, music_license = chosen  # a real licensed track beats the generated bed
+            else:
+                music_path = job.dir / "audio" / "music.wav"
+                music_license = write_bed(music_path, duration, mood)
+        if (ctx.stage_cfg.options.get("ambience") or ["wind", "birds"]):
+            ambience_path = job.dir / "audio" / "ambience.wav"
+            write_ambience(ambience_path, duration, _cue_windows(beats, spoken) or None)
     words = json.loads(words_path.read_text(encoding="utf-8")).get("words") or []
     font_name, _font_path = font_file(ctx.cfg.root, ctx.cfg.brand)
-    brand = _caption_brand(ctx)
+    if any(is_hindi(str(w.get("word") or "")) for w in words):
+        font_name = HINDI_CAPTION_FONT  # the brand font has no Devanagari glyphs
+    brand = _caption_brand(ctx, job.series)
     ass = work / "captions.ass"
-    ass.write_text(build_ass(words, width, height, brand, font_name, _punches(beats)), encoding="utf-8")
+    ass.write_text(build_ass(words, width, height, brand, font_name, _punches(beats, spoken)), encoding="utf-8")
     final = job.dir / "final.mp4"
     levels = mix_levels(ctx.stage_cfg.options)
+    series_db = (ctx.stage_cfg.options.get("soundscape_db_series") or {}).get(script.get("series"))
+    if soundscape is not None and series_db is not None:
+        levels = {**levels, "soundscape_db": float(series_db)}  # drama score sits higher than an explainer bed
+    final_db = (ctx.stage_cfg.options.get("final_lufs_series") or {}).get(script.get("series"))
+    if final_db is not None:
+        levels = {**levels, "final_lufs": float(final_db)}  # the generated bansuri bed lands 1.5 LU under target at -14
     block = (ctx.cfg.pipeline.get("render") or {}).get(quality) or {}
     encode_crf = int(block.get("crf", 18 if quality == "final" else 23))
-    encode_preset = str(block.get("preset", "slow" if quality == "final" else "fast"))
+    encode_preset = str(block.get("preset", "fast"))
     note = _credits_note(job)
     sfx_layers = _prepare_semantic_sfx(ctx, beats, spoken, fade, whoosh_on)
-    duck = _mux(video, voice, music_path, sfx[0] if sfx else None, ass, final, duration, width, height, fps, quality, ambience_path, crf=encode_crf, preset=encode_preset, levels=levels, comment=note, grain=grain, sfx_layers=sfx_layers)
+    duck = _mux(video, voice, music_path, sfx[0] if sfx else None, ass, final, duration, width, height, fps, quality, ambience_path, crf=encode_crf, preset=encode_preset, levels=levels, comment=note, grain=grain, sfx_layers=sfx_layers, soundscape=soundscape is not None)
     if final.stat().st_size > MAX_BYTES:
-        duck = _mux(video, voice, music_path, sfx[0] if sfx else None, ass, final, duration, width, height, fps, quality, ambience_path, crf=32, preset="veryfast", levels=levels, comment=note, grain=grain, sfx_layers=sfx_layers)
+        duck = _mux(video, voice, music_path, sfx[0] if sfx else None, ass, final, duration, width, height, fps, quality, ambience_path, crf=32, preset="veryfast", levels=levels, comment=note, grain=grain, sfx_layers=sfx_layers, soundscape=soundscape is not None)
     ai = _ai(job)
     (job.dir / "caption.txt").write_text(write_caption_txt(script, ctx.cfg.brand, ai), encoding="utf-8")
     _cover(final, job.dir / "cover.jpg", str(script.get("cover_text") or ""), ctx.cfg.brand, ctx.cfg.root, width, height)
@@ -102,7 +172,8 @@ def assemble(job: Job, ctx: RunContext) -> dict[str, str]:
         "height": height,
         "fps": fps,
         "hash": digest,
-        "music": music_path.name,
+        "music": music_path.name if music_path else None,
+        "soundscape": soundscape,
         "music_license": music_license,
         "sfx": sfx[0].name if sfx else None,
         "ai_generated": ai,
@@ -119,9 +190,13 @@ def assemble(job: Job, ctx: RunContext) -> dict[str, str]:
     if teaser_s > 0:
         run(["-i", str(final), "-t", f"{teaser_s:.1f}", "-c", "copy", str(job.dir / "teaser.mp4")])
         meta["teaser_s"] = teaser_s
-    _exports(final, job.dir, [str(kind) for kind in (ctx.stage_cfg.options.get("exports") or [])], width, height)
+    kinds = [str(kind) for kind in (ctx.stage_cfg.options.get("exports") or [])]
+    with ThreadPoolExecutor(max_workers=2) as pool:  # extra aspect ratios and platform cuts only read final.mp4
+        exported = pool.submit(_exports, final, job.dir, kinds, width, height)
+        platforms = pool.submit(write_platforms, final, job.dir, ctx.cfg.brand, ctx.cfg.root, script, width, height)
+        exported.result()
+        meta["distribution"] = platforms.result()
     meta["exports"] = list(ctx.stage_cfg.options.get("exports") or [])
-    meta["distribution"] = write_platforms(final, job.dir, ctx.cfg.brand, ctx.cfg.root, script, width, height)
     (job.dir / "assemble_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     cache.mkdir(parents=True, exist_ok=True)
     for name in _outputs(ctx):
@@ -151,22 +226,28 @@ def export_wh(kind: str, width: int, height: int) -> tuple[int, int]:
 
 
 def _exports(final: Path, folder: Path, kinds: list[str], width: int, height: int) -> None:
-    for kind in kinds:
-        if kind not in {"square", "wide"}:
-            continue
+    def one(kind: str) -> None:
         dest = folder / f"final-{kind}.mp4"
         if dest.is_file() and dest.stat().st_size > 0 and dest.stat().st_mtime >= final.stat().st_mtime:
-            continue
+            return
         tw, th = export_wh(kind, width, height)
         vf = f"scale={tw}:{th}:force_original_aspect_ratio=increase,crop={tw}:{th},fps=30,format=yuv420p"
         run(["-i", str(final), "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(dest)])
 
+    with ThreadPoolExecutor(max_workers=PARALLEL_ENCODES) as pool:
+        list(pool.map(one, [kind for kind in kinds if kind in {"square", "wide"}]))
 
-def _caption_brand(ctx: RunContext) -> dict[str, Any]:
+
+def _caption_brand(ctx: RunContext, series: str | None = None) -> dict[str, Any]:
+    """Brand captions, then the series' own caption look, then explicit stage options (which win)."""
     brand = dict(ctx.cfg.brand)
+    own = (ctx.cfg.series.get("series") or {}).get(series or "") or {}
     captions = dict(brand.get("captions") or {})
+    captions.update(own.get("captions") or {})
     captions.update(ctx.stage_cfg.options.get("captions") or {})
     brand["captions"] = captions
+    if own.get("caption_box"):
+        brand["caption_box"] = dict(own["caption_box"])
     return brand
 
 
@@ -216,6 +297,19 @@ def _size(ctx: RunContext) -> tuple[str, int, int, int]:
     return quality, int(block.get("width", 540)), int(block.get("height", 960)), int(block.get("fps", 30))
 
 
+_RENDER_CODE = sorted(Path(__file__).parent.glob("*.py"))
+
+
+def _with_settings(digest: str, ctx: Any) -> str:
+    """The cache key also covers how we render: brand/caption settings, stage options and the
+    assemble code itself, so a style or mixing change never reuses a stale video."""
+    h = hashlib.sha256(digest.encode())
+    h.update(json.dumps([ctx.cfg.brand, ctx.stage_cfg.options], sort_keys=True, default=str).encode())
+    for path in _RENDER_CODE:
+        h.update(path.read_bytes())
+    return h.hexdigest()
+
+
 def _hash(job: Job, beats: list[dict[str, Any]], clips: list[Path], voice: Path, words: Path, quality: str, w: int, h: int, mood: str, grain: str, whoosh_on: bool) -> str:
     digest = hashlib.sha256()
     digest.update(f"{quality}:{w}x{h}:{mood}:{grain}:{int(whoosh_on)}".encode())
@@ -232,14 +326,14 @@ def _hash(job: Job, beats: list[dict[str, Any]], clips: list[Path], voice: Path,
 
 
 def _spoken_durations(job: Job, beats: list[dict[str, Any]]) -> list[float]:
-    gap = 0.1
+    from studio.voice.wavutil import line_gaps
+
+    gaps = [*line_gaps(job.dir / "audio", max(0, len(beats) - 1)), 0.0]  # nothing after the last line
     durs = []
-    last = len(beats) - 1
     for i, beat in enumerate(beats):
         wav = job.dir / "audio" / "beats" / f"{int(beat.get('id', i)):02d}.wav"
         if wav.is_file():
-            extra = 0.0 if i == last else gap
-            durs.append(max(0.8, duration_s(wav) + extra))
+            durs.append(max(0.8, duration_s(wav) + gaps[i]))
         else:
             durs.append(float(beat["duration"]))
     return durs
@@ -270,14 +364,18 @@ def duration_s_video(path: Path) -> float:
     return float(out.stdout.strip() or "0")
 
 
-def _punches(beats: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _punches(beats: list[dict[str, Any]], spoken: list[float] | None = None) -> list[dict[str, Any]]:
+    """Big punch words, timed from the real spoken scene starts when known; never over a diagram."""
     found = []
-    for beat in beats:
+    starts = [sum(spoken[:i]) for i in range(len(spoken))] if spoken and len(spoken) == len(beats) else None
+    for i, beat in enumerate(beats):
         punch = beat.get("punch") if beat.get("shot_type") == "text-punch" else None
-        if not isinstance(punch, dict) or not punch.get("text"):
+        if not isinstance(punch, dict) or not punch.get("text") or beat.get("diagram"):
             continue
-        start = float(beat.get("start") or 0) + float(punch.get("at") or 0)
-        found.append({"start": start, "end": min(float(beat.get("end") or start + 1.1), start + 1.1), "text": str(punch["text"])})
+        begin = starts[i] if starts else float(beat.get("start") or 0)
+        end = begin + spoken[i] if starts and spoken else float(beat.get("end") or begin + 1.1)
+        start = begin + float(punch.get("at") or 0)
+        found.append({"start": start, "end": min(end, start + 1.1), "text": str(punch["text"])})
     return found
 
 
@@ -396,7 +494,86 @@ def _prepare_semantic_sfx(
     return layers
 
 
-def _mux(video: Path, voice: Path, music: Path | None, sfx: Path | None, ass: Path, dest: Path, duration: float, w: int, h: int, fps: int, quality: str, ambience: Path | None = None, crf: int | None = None, preset: str | None = None, levels: dict[str, Any] | None = None, comment: str = "", grain: str = "", sfx_layers: list[tuple[Path, list[float], float]] | None = None) -> str:
+LOOP_TAIL_S = 0.15  # VIRAL_SHORTS_BIBLE loop seam: under 0.15 s of silence after the final word
+
+
+def _loop_end(words_path: Path, duration: float) -> float:
+    words = json.loads(words_path.read_text(encoding="utf-8")).get("words") or []
+    if not words:
+        return duration
+    return round(min(duration, float(words[-1]["end"]) + LOOP_TAIL_S), 3)
+
+
+def _fx3d(ctx: RunContext, script: dict[str, Any], video: Path, spoken: list[float], width: int, height: int, fps: int, work: Path) -> Path:
+    """Lay the series' 3D overlays (fx3d: Three.js + Rapier + bloom) on their scenes, if any."""
+    spec = (ctx.stage_cfg.options.get("fx3d_series") or {}).get(script.get("series"))
+    if not spec:
+        return video
+    from studio.visuals.fx3d import cached_frames, composite, plan
+
+    starts = [sum(spoken[:i]) for i in range(len(spoken))]
+    layers = []
+    for scene, effect, text, start, seconds in plan(spec, starts, spoken):
+        try:
+            layers.append((cached_frames(ctx.cfg.root, effect, seconds, width, height, fps, text=text, seed=7 + scene), start))
+        except (OSError, RuntimeError, ValueError) as exc:  # a missing bundle or browser skips the layer, not the reel
+            log.warning("fx3d_skip", extra={"scene": scene, "effect": effect, "reason": str(exc)[:200]})
+    if not layers:
+        return video
+    dest = work / "video_fx.mp4"
+    composite(video, layers, dest, fps)
+    return dest
+
+
+def _bgm_track(ctx: RunContext, script: dict[str, Any]) -> Path | None:
+    """Licensed BGM for this series (assemble option bgm_series), if any."""
+    rel = (ctx.stage_cfg.options.get("bgm_series") or {}).get(script.get("series"))
+    path = (Path(ctx.cfg.root) / str(rel)) if rel else None
+    return path if path is not None and path.is_file() else None
+
+
+def _series_music(ctx: RunContext, script: dict[str, Any], duration: float = 0.0, dest: Path | None = None) -> tuple[Path, dict[str, Any]] | None:
+    """Background bed for this series (assemble option music_series): "bansuri" is generated, anything else is a licensed file."""
+    from studio.assemble.beatsync import licence
+
+    rel = (ctx.stage_cfg.options.get("music_series") or {}).get(script.get("series"))
+    if not rel:
+        return None
+    if str(rel) == "bansuri":
+        from studio.assemble.bansuri import write_bansuri_bed
+
+        target = dest or Path(ctx.cfg.root) / "bansuri.wav"
+        return target, write_bansuri_bed(target, duration)
+    path = Path(ctx.cfg.root) / str(rel)
+    if not path.is_file():
+        return None
+    return path, {**licence(path), "file": path.name}
+
+
+def _beat_bgm(track: Path, dest: Path, spoken: list[float], duration: float, cues: list[tuple[str, float, float]]) -> tuple[Path, dict[str, Any], list[tuple[str, float, float]]]:
+    """Cut the BGM where most scene cuts land on its beats (librosa) and snap the hits to the beat."""
+    from studio.assemble.beatsync import analyze, best_offset, licence, snap_cues, write_bgm
+
+    record = licence(track)
+    grid = analyze(track)
+    cuts, t = [], 0.0
+    for seconds in spoken:  # scene lengths already hold the gap after each line
+        t += seconds
+        cuts.append(round(t, 3))
+    offset = best_offset(grid["beats"], cuts[:-1], duration, float(grid["duration"]))
+    write_bgm(track, dest, offset, duration)
+    record = {**record, "file": track.name, "offset_s": offset, "tempo": grid["tempo"]}
+    log.info("bgm_beat_sync", extra={"track": track.name, "offset": offset, "tempo": grid["tempo"]})
+    return dest, record, snap_cues(cues, grid["beats"], offset)
+
+
+def _samples_dir(ctx: RunContext, script: dict[str, Any]) -> Path | None:
+    """Folder of licensed recorded SFX for this series (assemble option soundscape_samples), if any."""
+    rel = (ctx.stage_cfg.options.get("soundscape_samples") or {}).get(script.get("series"))
+    return (Path(ctx.cfg.root) / str(rel)) if rel else None
+
+
+def _mux(video: Path, voice: Path, music: Path | None, sfx: Path | None, ass: Path, dest: Path, duration: float, w: int, h: int, fps: int, quality: str, ambience: Path | None = None, crf: int | None = None, preset: str | None = None, levels: dict[str, Any] | None = None, comment: str = "", grain: str = "", sfx_layers: list[tuple[Path, list[float], float]] | None = None, soundscape: bool = False) -> str:
     levels = levels or {}
     narration = float(levels.get("narration_lufs", -14))
     music_db = float(levels.get("music_db", -22))
@@ -404,7 +581,7 @@ def _mux(video: Path, voice: Path, music: Path | None, sfx: Path | None, ass: Pa
     sfx_layers = sfx_layers or []
     if crf is None:
         crf = 18 if quality == "final" else 23
-    preset = preset or ("slow" if quality == "final" else "fast")
+    preset = preset or "fast"
     rate = "192k" if quality == "final" else "128k"
     escaped = str(ass).replace("\\", "/").replace(":", r"\:")
     voice_af = "anull" if _silent(voice) else f"equalizer=f=200:width_type=q:width=1:g=1.5,equalizer=f=3200:width_type=q:width=1:g=2,loudnorm=I={narration}:TP=-1.5:LRA=11,alimiter=limit=0.89:level=false,aresample=48000"
@@ -433,6 +610,8 @@ def _mux(video: Path, voice: Path, music: Path | None, sfx: Path | None, ass: Pa
             ambience=ambience is not None,
             sidechain=sidechain and music is not None,
             sfx_layers=mix_sfx,
+            ambience_af=f"volume={float(levels.get('soundscape_db', -14)):.1f}dB" if soundscape else None,
+            final_lufs=float(levels.get("final_lufs", -14.0)),
         )
         return [
             *inputs, "-filter_complex", ";".join(filters),

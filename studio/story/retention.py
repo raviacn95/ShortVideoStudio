@@ -109,7 +109,7 @@ def gate_a(plan: dict[str, Any], *, hook_max: int = 9, topic: str = "") -> list[
 
 def sentences_of(script: dict[str, Any]) -> list[str]:
     text = " ".join(str(beat.get("line") or "") for beat in script.get("beats") or [])
-    return [part.strip() for part in re.split(r"(?<=[.!?])\s+", text.strip()) if part.strip()]
+    return [part.strip() for part in re.split(r"(?<=[.!?।])\s+", text.strip()) if part.strip()]  # । = Hindi danda
 
 
 def _content(text: str) -> list[str]:
@@ -187,7 +187,7 @@ def gate_c(shots: list[dict[str, Any]], *, hard_max: float = 5.0, interrupt_ever
             issues.append(f"shot {shot['id']} longer than {hard_max}s")
     last_interrupt = 0.0
     for shot in shots:
-        if shot["type"] in INTERRUPTS:
+        if shot["type"] in INTERRUPTS or shot.get("interrupt"):
             last_interrupt = float(shot["start"])
         elif float(shot["end"]) - last_interrupt > interrupt_every + 2:
             issues.append(f"no pattern interrupt for >{interrupt_every:.0f}s before {float(shot['end']):.1f}s")
@@ -267,6 +267,8 @@ def _shots(beats: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "loop": index == len(beats) - 1 and len(beats) >= 4,
             "queries": [base, f"{base} {_MODIFIER.get(kind, 'shot')}", f"{base} vertical"],
             "punch": punch,
+            # writer beats with a sound hit, a HUD callout or a mid-line cut already break the pattern
+            "interrupt": bool(beat.get("sfx") or beat.get("callout") or beat.get("ai_prompt_b")),
         })
         seen[role] = seen.get(role, 0) + 1
         cursor += dur

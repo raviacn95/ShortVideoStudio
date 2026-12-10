@@ -53,6 +53,8 @@ class GraphClient:
             "share_to_feed": share,
             "cover_url": cover_url,
         }
+        if self.limits.get("thumb_offset_ms") is not None:
+            body["thumb_offset"] = int(self.limits["thumb_offset_ms"])
         if self.limits.get("ai_label") and "AI-generated" in caption:
             body["is_ai_generated"] = "true"
         if self.login == "facebook":
@@ -68,13 +70,16 @@ class GraphClient:
         created = self._request("POST", url, body)
         return str(created["id"])
 
-    def _upload(self, url: str, video: Path) -> None:
+    def _upload(self, url: str, video: Path, content_type: str = "") -> None:
         data = video.read_bytes()
         req = urllib.request.Request(url, data=data, method="POST")
         req.add_header("Authorization", "OAuth " + self.token)
         req.add_header("offset", "0")
         req.add_header("file_size", str(len(data)))
-        self._send(req, publish=False)
+        if content_type:
+            req.add_header("Content-Type", content_type)
+        if self._send(req, publish=False).get("success") is False:
+            raise IgError("instagram upload failed")
 
     def status(self, container_id: str) -> str:
         host, version = self._host()

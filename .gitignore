@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .env
+client_secret*.json
 output/
 .work/
 *.mp4
@@ -82,3 +83,5 @@ assets/*/*.mp3
 user_request_*.txt
 user_strict_spec.txt
 test_human_rv_concat.txt
+fx3d/node_modules/
+fx3d/dist/

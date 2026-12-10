@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>docstyles</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="common.js"></script><script src="styles_a.js"></script><script src="styles_b.js"></script>
+<script src="styles_3d.js"></script>
+<script>
+// Contract used by the renderer: loadSpec(spec) once, then seekTo(seconds) draws exactly that moment.
+const cv = document.getElementById('c'), ctx = cv.getContext('2d'), scratchCv = document.createElement('canvas');
+scratchCv.width = W; scratchCv.height = H;
+let SPEC = null; const IMGS = {};
+window.TOTAL_DURATION = 0;
+const env = { img: k => IMGS[k] || null, scratch: () => scratchCv, spec: () => SPEC };
+window.loadSpec = async spec => {
+  SPEC = spec; window.TOTAL_DURATION = spec.beats.reduce((m, b) => Math.max(m, b.start + b.dur), 0);
+  await Promise.all(Object.entries(spec.assets || {}).map(([k, url]) => new Promise(res => { const im = new Image(); im.onload = () => { IMGS[k] = im; res(); }; im.onerror = () => { console.error('missing asset ' + k); res(); }; im.src = url; })));
+  if (window.DS3D) await window.DS3D.init(spec);
+  return true;
+};
+window.seekTo = t => {
+  const b = SPEC.beats.find(b => t >= b.start && t < b.start + b.dur) || SPEC.beats[SPEC.beats.length - 1], s = t - b.start;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
+  const fn = STYLES[b.style]; if (!fn) { ctx.fillStyle = '#400'; ctx.fillRect(0, 0, W, H); return b.style; }
+  fn(ctx, s, b.dur, b.data || {}, env);
+  const fade = 1 - clamp(s / 0.14); if (fade > 0) { ctx.fillStyle = `rgba(0,0,0,${fade * 0.8})`; ctx.fillRect(0, 0, W, H); }   // 0.14 s dip on each cut
+  return b.style;
+};
+</script>

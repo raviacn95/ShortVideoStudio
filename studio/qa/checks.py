@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from studio.lang import hindi_cer, is_hindi, whisper_lang
 import json
 import shutil
 import subprocess
@@ -9,7 +10,10 @@ from typing import Any
 from studio.config import Config
 from studio.jobs import Job
 from studio.qa.approve import video_hash
+from studio.qa.caption_seo import caption_templated
 from studio.qa.limits import load_yaml
+
+TWO_SHOT_SHARE = 0.6  # the second shot cuts on the word nearest mid-line: the longer shot is at most ~60% of the line
 
 Check = dict[str, Any]
 
@@ -23,14 +27,33 @@ def run_checks(job: Job, cfg: Config, limits: dict[str, Any]) -> list[Check]:
         _captions(job, limits),
         _frames(job, spec, limits),
         _pacing(job, spec, limits),
+        _beats(job),
         _speech(job, limits),
         *_compliance(job, cfg, limits),
         _caption_file(job, cfg, limits),
+        _caption_seo(job),
+        *_viral(job, cfg, limits),
     ]
     return checks
 
 
-def transcribe(path: Path, limits: dict[str, Any]) -> str:
+def _viral(job: Job, cfg: Config, limits: dict[str, Any]) -> list[Check]:
+    """VIRAL_SHORTS_BIBLE gates: script rules, a moving hook, captions in the safe zone."""
+    from studio.qa.viral_checks import hook_motion, loop_seam, safe_zone, script_rules
+
+    fix = limits.get("fix_map") or {}
+    series = _read(job.dir / "script.json").get("series")
+    loops = series in ((((cfg.pipeline.get("stages") or {}).get("assemble") or {}).get("options") or {}).get("loop_seam_series") or [])
+    duration = float(_ffprobe(job.dir / "final.mp4").get("duration") or 0)
+    return [
+        loop_seam(job.dir, duration, loops, fix.get("loop_seam", "assemble")),
+        script_rules(job.dir, fix.get("script_rules", "story")),
+        hook_motion(job.dir / "final.mp4", float(limits.get("hook_min_delta", 1.0)), fix.get("hook_motion", "visuals")),
+        safe_zone(job.dir / "assemble" / "captions.ass", cfg.brand.get("caption_box") or {}, fix.get("safe_zone", "assemble")),
+    ]
+
+
+def transcribe(path: Path, limits: dict[str, Any], language: str = "en") -> str:
     whisper = limits.get("whisper") or {}
     try:
         from faster_whisper import WhisperModel
@@ -39,7 +62,7 @@ def transcribe(path: Path, limits: dict[str, Any]) -> str:
     _av_open()
     try:
         model = WhisperModel(str(whisper.get("model", "base")), device=str(whisper.get("device", "cpu")), compute_type=str(whisper.get("compute_type", "int8")))
-        segments, _info = model.transcribe(str(path), language="en")
+        segments, _info = model.transcribe(str(path), language=language)
         return " ".join(seg.text.strip() for seg in segments).strip()
     except Exception:
         return ""
@@ -138,7 +161,14 @@ def _captions(job: Job, limits: dict[str, Any]) -> Check:
     script = _read(job.dir / "script.json")
     reference = " ".join(str(b.get("line") or "") for b in script.get("beats") or [])
     spoken = job.dir / "audio" / "voice.wav"
-    hypothesis = transcribe(spoken if spoken.is_file() else job.dir / "final.mp4", limits)
+    audio = spoken if spoken.is_file() else job.dir / "final.mp4"
+    if is_hindi(reference):  # base Whisper writes Hindi in Urdu script; medium + letter-level CER is fair
+        hindi = {**limits, "whisper": {**(limits.get("whisper") or {}), "model": (limits.get("whisper") or {}).get("hindi_model", "medium")}}
+        hypothesis = transcribe(audio, hindi, "hi")
+        score, limit = hindi_cer(reference, hypothesis), float(limits.get("max_cer_hindi", 0.15))
+        ok = hypothesis != "" and score < limit
+        return _check("captions", ok, {"cer": round(score, 4), "hypothesis": hypothesis[:180]}, {"max_cer_hindi": limit}, limits["fix_map"]["captions"], "" if ok else "captions")
+    hypothesis = transcribe(audio, limits, whisper_lang(reference))
     score = wer(reference, hypothesis)
     ok = hypothesis != "" and score < float(limits["max_wer"])
     return _check("captions", ok, {"wer": round(score, 4), "hypothesis": hypothesis[:180]}, {"max_wer": limits["max_wer"]}, limits["fix_map"]["captions"], "" if ok else "captions")
@@ -169,17 +199,33 @@ def _pacing(job: Job, spec: dict[str, Any], limits: dict[str, Any]) -> Check:
     hook_ok = False
     long_scene = False
     cta_ok = False
-    for beat in script.get("beats") or []:
-        dur = float(beat.get("duration") or 0)
+    for beat, dur in zip(script.get("beats") or [], _beat_durations(job, spec)):
         if beat.get("role") == "hook" and cursor < float(limits["hook_before_s"]):
             hook_ok = True
-        if dur > float(limits["scene_max_s"]):
+        shot = dur * TWO_SHOT_SHARE if beat.get("ai_prompt_b") else dur  # a mid-line cut splits the line into two shots
+        if shot > float(limits["scene_max_s"]):
             long_scene = True
         if beat.get("role") == "cta" and cursor >= max(0.0, duration - float(limits["cta_last_s"])):
             cta_ok = True
         cursor += dur
     ok = hook_ok and cta_ok and not long_scene
     return _check("pacing", ok, {"hook": hook_ok, "cta": cta_ok, "scene_over_max": long_scene}, {"hook_before_s": limits["hook_before_s"], "scene_max_s": limits["scene_max_s"], "cta_last_s": limits["cta_last_s"]}, limits["fix_map"]["pacing"], "" if ok else "pacing")
+
+
+def _beats(job: Job) -> Check:
+    from adapters.zero_dollar import TOLERANCE_MS, cuts_on_beat
+
+    script = _read(job.dir / "script.json")
+    bpm = float((script.get("music") or {}).get("bpm") or 0)
+    if bpm <= 0:
+        return _check("beats", True, {"skipped": True}, {"tolerance_ms": TOLERANCE_MS}, None, "")
+    cursor = 0.0
+    cuts: list[float] = []
+    for beat in script.get("beats") or []:
+        cursor += float(beat.get("duration") or 0)
+        cuts.append(cursor)
+    verdict = cuts_on_beat(cuts[:-1], bpm)
+    return _check("beats", bool(verdict["ok"]), verdict, {"tolerance_ms": TOLERANCE_MS}, None if verdict["ok"] else "assemble", "" if verdict["ok"] else "beats")
 
 
 def _speech(job: Job, limits: dict[str, Any]) -> Check:
@@ -202,11 +248,16 @@ def _compliance(job: Job, cfg: Config, limits: dict[str, Any]) -> list[Check]:
     ]
 
 
+STOCK_VOICE_PROVIDERS = frozenset({"tts_kokoro", "tts_basic", "tts_rv", "mock"})  # tts_rv: designed voice, no real person
+
+
 def _consent(job: Job, cfg: Config) -> Check:
     names = []
     for rel, key in (("audio/voice_meta.json", "profile"), ("clips/avatar_meta.json", "profile")):
         meta = _read(job.dir / rel)
         profile = str(meta.get(key) or "")
+        if rel.startswith("audio") and meta.get("provider") in STOCK_VOICE_PROVIDERS:
+            continue  # a built-in synthetic voice, not a real person's cloned voice
         if profile and profile not in {"mock", "default", "none"}:
             names.append((profile, str(meta.get("consent_hash") or meta.get("consent_file_hash") or "")))
     bad = []
@@ -285,6 +336,16 @@ def _caption_file(job: Job, cfg: Config, limits: dict[str, Any]) -> Check:
     used = {t.lower() for t in tags}
     ok = bool(lines) and lines[0] == hook and len(tags) <= int(limits["max_hashtags"]) and len(text) <= int(limits["caption_max_chars"]) and not (used & banned)
     return _check("caption_text", ok, {"first": lines[0] if lines else "", "chars": len(text), "hashtags": len(tags)}, {"max_chars": limits["caption_max_chars"], "max_hashtags": limits["max_hashtags"]}, limits["fix_map"]["caption_text"], "" if ok else "caption.txt")
+
+
+def _caption_seo(job: Job) -> Check:
+    script = _read(job.dir / "script.json")
+    text = (job.dir / "caption.txt").read_text(encoding="utf-8") if (job.dir / "caption.txt").is_file() else ""
+    title = script["hook"]["text"] if isinstance(script.get("hook"), dict) else str(script.get("hook") or script.get("cover_text") or "")
+    body = "\n".join(line for line in text.splitlines() if not line.strip().startswith("#"))
+    found = caption_templated(title, body)
+    ok = not found["templated"] and not found["duplicate"]
+    return _check("caption_seo", ok, {"cta": found["cta"]}, {"pin": found["pin"]}, "rewrite the caption so it is not the title plus a stock call to action", "" if ok else "templated caption")
 
 
 def _ffprobe(path: Path) -> dict[str, Any]:
@@ -369,13 +430,23 @@ def _pixel_delta(a: bytes, b: bytes) -> float:
 
 
 def _scene_starts(job: Job, spec: dict[str, Any]) -> list[float]:
-    script = _read(job.dir / "script.json")
-    cursor = 0.0
-    starts = []
-    for beat in script.get("beats") or []:
+    durs = _beat_durations(job, spec)
+    starts, cursor = [], 0.0
+    for dur in durs:
         starts.append(cursor)
-        cursor += float(beat.get("duration") or 0)
+        cursor += dur
     return starts
+
+
+def _beat_durations(job: Job, spec: dict[str, Any]) -> list[float]:
+    """Real beat lengths (each spoken line's clip, as assemble cuts them), stretched to the
+    rendered video for the small difference trimming and loudnorm leave."""
+    from studio.assemble.render import _spoken_durations
+
+    planned = _spoken_durations(job, _read(job.dir / "script.json").get("beats") or [])
+    total, actual = sum(planned), float(spec.get("duration") or 0)
+    scale = actual / total if total > 0 and actual > 0 else 1.0
+    return [d * scale for d in planned]
 
 
 def _quality(job: Job) -> str:
