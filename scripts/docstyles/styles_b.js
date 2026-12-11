@@ -25,16 +25,17 @@ STYLES.parchment_map = (ctx, s, len, d) => {        // #27 Parchment Map
 
 STYLES.terminal = (ctx, s, len, d) => {             // #33 Terminal: telemetry / logs
   rect(ctx, 0, 0, W, H, '#050806'); const cols = { sys: '#39FF88', data: '#7D8A82', alert: '#FF3B3B', warn: '#FFB020' };
-  let y = 190; const lines = d.lines || [];
+  const fs = d.size || 26, step = d.size ? Math.round(d.size * 1.7) : 44;      // d.size / d.y0: larger type for a reel, where the default log is too small
+  let y = d.y0 ?? 190; const lines = d.lines || [];
   for (const ln of lines) {
     if (s < ln.t) continue; const kind = ln.kind || 'data', shown = typed(ln.text, s - ln.t, 42);
-    if (kind === 'alert' || kind === 'warn') { const flash = Math.floor(s * 3) % 2 === 0 ? 1 : 0.7; rect(ctx, 50, y - 30, 880, 42 * 1, `rgba(${kind === 'alert' ? '255,59,59' : '255,176,32'},${0.12 * flash})`); }
-    txt(ctx, shown, 70, y, { font: `26px ${F.mono}`, color: cols[kind], shadow: cols[kind] + '99', blur: 8 }); y += 44;
+    if (kind === 'alert' || kind === 'warn') { const flash = Math.floor(s * 3) % 2 === 0 ? 1 : 0.7; rect(ctx, 50, y - fs * 1.15, 880, fs * 1.6, `rgba(${kind === 'alert' ? '255,59,59' : '255,176,32'},${0.12 * flash})`); }
+    txt(ctx, shown, 70, y, { font: `${fs}px ${F.mono}`, color: cols[kind], shadow: cols[kind] + '99', blur: 8 }); y += step;
   }
   if (d.gauge && s >= d.gauge.at) { const gp = ease(seg(s, d.gauge.at, d.gauge.at + (d.gauge.dur || 2))), v = lerp(d.gauge.from, d.gauge.to, gp), n = 24, fill = Math.round(clamp(v / (d.gauge.max || 100)) * n);
     txt(ctx, `${d.gauge.label}`, 70, 1250, { font: `24px ${F.mono}`, color: '#39FF88' });
     txt(ctx, `[${'█'.repeat(fill)}${'░'.repeat(n - fill)}] ${Math.round(v)}${d.gauge.unit || '%'}`, 70, 1300, { font: `34px ${F.mono}`, color: v < (d.gauge.warnBelow ?? -1) ? '#FF3B3B' : '#FFB020' }); }
-  if (Math.floor(s * 2) % 2 === 0) txt(ctx, '█', 70, y, { font: `26px ${F.mono}`, color: '#39FF88' });
+  if (Math.floor(s * 2) % 2 === 0) txt(ctx, '█', 70, y, { font: `${fs}px ${F.mono}`, color: '#39FF88' });
   const g = ctx.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.7)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); scanlines(ctx, 0.2, 3);
 };
 
